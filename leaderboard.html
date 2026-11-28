@@ -2233,6 +2233,7 @@
 
           result.innerHTML = `<div class="notice notice-info"><b>${data.imported} builder${data.imported === 1 ? '' : 's'} imported.</b> ${tracks}.${problems}</div>`;
           await load();
+          renderMarksTable();
           if (state.admin.key) refreshAdminState().catch(() => {});
         } catch (error) {
           result.innerHTML = `<div class="notice notice-error">${esc(error.message)}</div>`;
