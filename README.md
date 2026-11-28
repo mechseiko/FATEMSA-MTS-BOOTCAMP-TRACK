@@ -4,10 +4,14 @@ Static pages on Vercel, data in Firebase Firestore. In class the tutor sets a
 code per track, students enter their email and that code, and the leaderboard
 updates immediately. No ticking names off a list, no student accounts.
 
+- **Live:** https://mts-bootcamp.vercel.app
 - **Landing page:** `index.html` (registration closed)
-- **Leaderboard + check-in:** `leaderboard.html`
+- **Leaderboard + check-in:** `leaderboard.html` → https://mts-bootcamp.vercel.app/leaderboard
 - **API:** `api/` (Vercel functions)
 - **Preview with sample builders:** `leaderboard.html?demo=1`
+
+The Vercel project is `mts-bootcamp` (team `amuda-abdulqoyum-s-projects`) and is
+connected to this repository, so pushing to `main` redeploys it.
 
 ## How it works
 
