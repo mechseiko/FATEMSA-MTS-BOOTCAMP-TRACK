@@ -1246,7 +1246,14 @@
 
     @media (max-width: 900px) {
       .attendance-grid { grid-template-columns: 1fr; }
-      .session-list { max-height: 220px; }
+      .session-list {
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-height: none;
+        padding-bottom: 0.4rem;
+      }
+      .session-btn { flex: 0 0 auto; min-width: 128px; }
       .track-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .track-cell:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
       .track-cell:nth-child(4) { border-top: 1px solid var(--line); }
@@ -2470,7 +2477,7 @@
             <p class="publish-note">
               ${state.demo ? '' : canPrefill
                 ? `<b>Next:</b> GitHub opens with the file filled in. Scroll down, commit to <code>${esc(REPO.branch)}</code>, and the table rebuilds in about a minute.`
-                : `<b>Next:</b> the CSV is on your clipboard. In the GitHub editor press Ctrl+A, paste, then commit. The table rebuilds in about a minute.`}
+                : `<b>Next:</b> open the file in GitHub, select all (Ctrl+A), paste the CSV, then commit. The table rebuilds in about a minute.`}
             </p>
             ${demoNote}
           </div>`;
