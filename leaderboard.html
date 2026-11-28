@@ -281,6 +281,7 @@
       border: 1px solid var(--line);
       border-radius: 18px;
       box-shadow: var(--shadow-lg);
+      overflow: hidden;
     }
 
     .sheet-head {
@@ -1024,67 +1025,156 @@
 
     .problems li { margin-bottom: 0.2rem; }
 
-    .attendance-grid {
-      display: grid;
-      grid-template-columns: 300px minmax(0, 1fr);
-      gap: 1.5rem;
-      align-items: start;
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
     }
 
-    .mini-title {
-      font-size: 0.78rem;
+    .checkin-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1rem 1.5rem;
+      align-items: center;
+      padding: 1.15rem 1.75rem;
+      border-bottom: 1px solid var(--line);
+      background: #f0fdfa;
+    }
+
+    .checkin-strip.is-live { background: #ecfdf5; }
+
+    .checkin-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.6rem;
+      color: var(--green-dark);
     }
 
-    .session-list {
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94a3b8;
+      flex-shrink: 0;
+    }
+
+    .checkin-strip.is-live .live-dot {
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
+    }
+
+    .checkin-copy h2 { font-size: 1.08rem; font-weight: 800; margin-top: 0.2rem; }
+
+    .checkin-sub { color: #475569; font-size: 0.83rem; margin-top: 0.15rem; max-width: 52ch; }
+
+    .checkin-form { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    .checkin-form input { width: 190px; }
+
+    .checkin-form input#checkinCode {
+      width: 152px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-weight: 700;
+    }
+
+    .checkin-form input::placeholder {
+      text-transform: none;
+      letter-spacing: normal;
+      color: #94a3b8;
+    }
+
+    .checkin-message { grid-column: 1 / -1; font-size: 0.85rem; color: #334155; }
+    .checkin-message.is-ok { color: var(--green-dark); font-weight: 700; }
+    .checkin-message.is-error { color: #b91c1c; font-weight: 600; }
+
+    .codes-service {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .code-meta { color: var(--muted); font-size: 0.78rem; }
+
+    .code-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 150px auto;
+      gap: 0.6rem;
+      align-items: end;
+      margin-bottom: 0.4rem;
+    }
+
+    .code-field {
       display: flex;
       flex-direction: column;
       gap: 0.3rem;
-      max-height: 380px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .code-field select, .code-field input { font-weight: 600; color: var(--ink); }
+
+    .code-form .btn { height: 40px; }
+
+    .codes-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin: 1rem 0 0.6rem;
+    }
+
+    @media (max-width: 760px) {
+      .code-form { grid-template-columns: 1fr 1fr; }
+      .code-form .btn { grid-column: 1 / -1; }
+    }
+
+    .code-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      max-height: 360px;
       overflow-y: auto;
       padding-right: 0.2rem;
     }
 
-    .session-btn {
+    .code-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.6rem;
-      text-align: left;
-      background: #ffffff;
+      gap: 0.75rem;
+      padding: 0.6rem 0.8rem;
       border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 0.55rem 0.7rem;
-      cursor: pointer;
-      font-size: 0.83rem;
-      font-weight: 700;
-      color: #334155;
+      border-radius: 10px;
+      background: #ffffff;
     }
 
-    .session-btn:hover { border-color: #cbd5e1; }
+    .code-row.is-open { border-color: #99f6e4; background: #f0fdfa; }
 
-    .session-btn[aria-pressed="true"] {
-      border-color: var(--navy);
-      background: var(--navy);
-      color: #ffffff;
-    }
+    .code-row .code-name { font-weight: 800; color: var(--navy); font-size: 0.88rem; }
 
-    .session-btn small {
-      display: block;
-      font-weight: 600;
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 0.1rem;
-    }
+    .code-row .code-sub { color: var(--muted); font-size: 0.75rem; display: block; }
 
-    .session-btn[aria-pressed="true"] small { color: #cbd5e1; }
+    .code-row-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
 
-    .session-state {
-      font-size: 0.7rem;
+    .code-pill {
+      font-size: 0.68rem;
       font-weight: 800;
       padding: 0.15rem 0.45rem;
       border-radius: 999px;
@@ -1093,55 +1183,43 @@
       white-space: nowrap;
     }
 
-    .session-state.logged { background: #ccfbf1; color: #115e59; }
+    .code-pill.is-open { background: #ccfbf1; color: #115e59; }
+    .code-pill.is-expired { background: #fef3c7; color: #92400e; }
 
-    .session-btn[aria-pressed="true"] .session-state { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
-
-    .checkin-toolbar {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 0.5rem;
-    }
-
-    .checkin-toolbar input { flex: 1 1 180px; width: auto; }
-
-    .checkin-meta {
+    .code-display {
+      margin-top: 1rem;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 1.1rem 1.25rem;
       display: flex;
       justify-content: space-between;
-      gap: 0.75rem;
-      font-size: 0.78rem;
-      color: var(--muted);
-      padding: 0 0.1rem 0.45rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .checkin-meta b { color: var(--navy); }
-
-    .builder-list {
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      max-height: 300px;
-      overflow-y: auto;
-      background: #ffffff;
-    }
-
-    .builder-row {
-      display: flex;
       align-items: center;
-      gap: 0.65rem;
-      padding: 0.45rem 0.75rem;
-      border-bottom: 1px solid var(--line-soft);
-      cursor: pointer;
-      font-size: 0.85rem;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
-    .builder-row:last-child { border-bottom: 0; }
-    .builder-row:hover { background: #f8fafc; }
-    .builder-row input { width: 16px; height: 16px; accent-color: var(--green); flex-shrink: 0; }
-    .builder-row .b-name { font-weight: 700; color: var(--navy); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .builder-row.is-off { display: none; }
+    .code-display .code-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      font-weight: 800;
+    }
+
+    .code-display .code-value {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      color: var(--yellow);
+      line-height: 1.1;
+      margin-top: 0.15rem;
+    }
+
+    .code-display .code-expiry { color: #cbd5e1; font-size: 0.78rem; margin-top: 0.2rem; }
+
+    .code-display-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
     .publish {
       margin-top: 1.25rem;
@@ -1245,15 +1323,11 @@
     /* ---------------------------------------------------------------- */
 
     @media (max-width: 900px) {
-      .attendance-grid { grid-template-columns: 1fr; }
-      .session-list {
-        flex-direction: row;
-        overflow-x: auto;
-        overflow-y: hidden;
-        max-height: none;
-        padding-bottom: 0.4rem;
-      }
-      .session-btn { flex: 0 0 auto; min-width: 128px; }
+      .checkin-strip { grid-template-columns: 1fr; }
+      .checkin-form { width: 100%; }
+      .checkin-form input { flex: 1 1 160px; width: auto; }
+      .checkin-form input#checkinCode { flex: 0 1 126px; }
+      .checkin-form .btn { flex: 1 1 100%; }
       .track-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .track-cell:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
       .track-cell:nth-child(4) { border-top: 1px solid var(--line); }
@@ -1332,11 +1406,11 @@
         <div>
           <p class="kicker">MTS Bootcamp '26</p>
           <h1>Cohort standings</h1>
-          <p class="lede">Attendance, weekly projects and activeness for every builder in the 2026 cohort. TAs log the sessions; the table scores itself.</p>
+          <p class="lede">Attendance, weekly projects and activeness for every builder in the 2026 cohort. Students check in with a class code; the table scores itself.</p>
         </div>
         <div class="masthead-actions">
           <button class="btn btn-accent" id="standingBtn" type="button">Find my standing</button>
-          <button class="btn btn-ghost" id="taBtn" type="button">TA console</button>
+          <button class="btn btn-ghost" id="taBtn" type="button">Tutor console</button>
         </div>
       </div>
 
@@ -1363,6 +1437,22 @@
 
   <main class="shell">
     <section class="sheet" aria-labelledby="tableTitle">
+      <div class="checkin-strip" id="checkinStrip" hidden>
+        <div class="checkin-copy">
+          <p class="checkin-eyebrow"><span class="live-dot" id="liveDot"></span><span id="checkinStatus">Checking the check-in service&hellip;</span></p>
+          <h2>In class right now?</h2>
+          <p class="checkin-sub">Enter the email you registered with and the class code your tutor shared in the Meet chat.</p>
+        </div>
+        <form class="checkin-form" id="checkinForm">
+          <label class="visually-hidden" for="checkinEmail">Registered email</label>
+          <input type="email" id="checkinEmail" placeholder="you@example.com" autocomplete="email" required />
+          <label class="visually-hidden" for="checkinCode">Class code</label>
+          <input type="text" id="checkinCode" placeholder="Class code" maxlength="8" autocomplete="off" spellcheck="false" required />
+          <button class="btn btn-primary" type="submit" id="checkinBtn">Check in</button>
+        </form>
+        <p class="checkin-message" id="checkinMessage" aria-live="polite"></p>
+      </div>
+
       <div class="sheet-head">
         <div>
           <h2 id="tableTitle">All builders</h2>
@@ -1404,7 +1494,7 @@
       <div id="statePanel" hidden></div>
 
       <p class="table-note">
-        Attendance is logged by TAs from each session's Meet list. Projects and activeness are entered after reviews. Everything updates within a minute of a commit.
+        Students check in during class with the code their tutor shares. Projects and activeness are entered after reviews. The table updates as soon as someone checks in.
         <span class="mobile-only">Under each name: proj = project points, act = activeness points.</span>
       </p>
     </section>
@@ -1425,7 +1515,7 @@
       <div class="how">
         <div class="how-cell">
           <h3>Live session <span>+3</span></h3>
-          <p>Every Saturday and Sunday session counts. Check-in lists are closed after the class ends.</p>
+          <p>Every Saturday and Sunday session counts. The code is shared in the Meet and closes after class.</p>
         </div>
         <div class="how-cell">
           <h3>Weekly project <span>TA</span></h3>
@@ -1480,66 +1570,81 @@
   <dialog id="taDialog" class="wide" aria-labelledby="taTitle">
     <div class="dialog-head">
       <div>
-        <h2 id="taTitle">TA console</h2>
-        <p id="repoLine">Publishing to the bootcamp repository.</p>
+        <h2 id="taTitle">Tutor console</h2>
+        <p id="repoLine">Connected to the attendance service.</p>
       </div>
       <button class="icon-btn" type="button" data-close aria-label="Close">&times;</button>
     </div>
 
-    <div class="tabs" role="tablist" aria-label="TA console sections">
-      <button class="tab" type="button" role="tab" id="tab-roster" aria-controls="panel-roster" aria-selected="true">Roster</button>
-      <button class="tab" type="button" role="tab" id="tab-attendance" aria-controls="panel-attendance" aria-selected="false">Attendance</button>
+    <div class="tabs" role="tablist" aria-label="Tutor console sections">
+      <button class="tab" type="button" role="tab" id="tab-codes" aria-controls="panel-codes" aria-selected="true">Check-in codes</button>
+      <button class="tab" type="button" role="tab" id="tab-roster" aria-controls="panel-roster" aria-selected="false">Roster</button>
       <button class="tab" type="button" role="tab" id="tab-marks" aria-controls="panel-marks" aria-selected="false">Projects &amp; activeness</button>
     </div>
 
     <div class="dialog-body">
-      <section id="panel-roster" role="tabpanel" aria-labelledby="tab-roster">
-        <p class="panel-lede">Paste the admitted list exactly as it came from admissions: <b>email, name, track</b> per row. Each email is turned into an anonymous id in your browser before anything is published, so the public repo never holds student emails.</p>
-        <label class="field-label" for="rosterInput">Admissions CSV</label>
-        <textarea id="rosterInput" rows="5" spellcheck="false" placeholder="aisha@example.com, Aisha Ibrahim, AI/ML"></textarea>
-        <div class="row-actions">
-          <button class="btn btn-primary" type="button" id="rosterPreviewBtn">Preview roster</button>
-          <span class="preview-line" id="rosterHint">A header row is optional. Commas or tabs both work.</span>
+      <section id="panel-codes" role="tabpanel" aria-labelledby="tab-codes">
+        <p class="panel-lede">When class starts, set a code for each track and read it in the Meet chat. Students enter their email and that code — nothing to tick.</p>
+
+        <div id="adminLock">
+          <label class="field-label" for="adminKeyInput">Teacher key</label>
+          <div class="row-actions">
+            <input type="password" id="adminKeyInput" placeholder="TEACHER_KEY from Vercel" autocomplete="off" />
+            <button class="btn btn-primary" type="button" id="unlockBtn">Unlock</button>
+          </div>
+          <p class="hint">Only the tutor needs this. It stays in this browser.</p>
         </div>
-        <div id="rosterPreview"></div>
-        <div id="rosterOutput"></div>
+
+        <div id="adminMessage" aria-live="polite"></div>
+
+        <div id="codesBody" hidden>
+          <div class="code-form">
+            <label class="code-field">Session
+              <select id="codeSession"></select>
+            </label>
+            <label class="code-field">Track
+              <select id="codeTrack">
+                <option>Hardware</option>
+                <option>AI/ML</option>
+                <option>Product Design</option>
+                <option>Web</option>
+                <option value="ALL">All tracks</option>
+              </select>
+            </label>
+            <label class="code-field">Code
+              <input type="text" id="codeValue" maxlength="8" placeholder="AI2026" autocomplete="off" spellcheck="false" />
+            </label>
+            <button class="btn btn-primary" type="button" id="setCodeBtn">Set code</button>
+          </div>
+          <p class="hint">Each track can be open at the same time. Setting a new code replaces that track's current one.</p>
+
+          <div class="codes-head">
+            <span id="codesRoster" class="code-meta"></span>
+          </div>
+          <div class="code-list" id="codeSessions"></div>
+          <div id="codeResult"></div>
+        </div>
       </section>
 
-      <section id="panel-attendance" role="tabpanel" aria-labelledby="tab-attendance" hidden>
-        <p class="panel-lede">Pick the session, tick everyone who was in the Meet, then publish. The file lists builder ids, so no emails appear in the repo.</p>
-        <div class="attendance-grid">
-          <div>
-            <div class="mini-title">Session</div>
-            <div class="session-list" id="sessionPicker"></div>
-          </div>
-          <div>
-            <div class="checkin-toolbar">
-              <input type="text" id="builderSearch" placeholder="Search builders" autocomplete="off" aria-label="Search builders" />
-              <button class="btn btn-quiet" type="button" id="selectAllBtn">Select all</button>
-              <button class="btn btn-quiet" type="button" id="clearBtn">Clear</button>
-            </div>
-            <div class="checkin-meta">
-              <span id="checkinCount">0 selected</span>
-              <span id="checkinSession"></span>
-            </div>
-            <div class="builder-list" id="builderList"></div>
-            <div class="row-actions">
-              <button class="btn btn-primary" type="button" id="attendanceGenerateBtn">Generate attendance file</button>
-              <span class="preview-line" id="attendanceHint">Each tick is worth 3 points.</span>
-            </div>
-            <div id="attendanceOutput"></div>
-          </div>
+      <section id="panel-roster" role="tabpanel" aria-labelledby="tab-roster" hidden>
+        <p class="panel-lede">Paste the admitted list once — <b>email, name, track</b> per row. The server stores only a hash of each email, so addresses never appear on the leaderboard.</p>
+        <label class="field-label" for="rosterInput">Admissions CSV</label>
+        <textarea id="rosterInput" rows="6" spellcheck="false" placeholder="aisha@example.com, Aisha Ibrahim, AI/ML"></textarea>
+        <div class="row-actions">
+          <button class="btn btn-primary" type="button" id="rosterImportBtn">Import roster</button>
+          <span class="preview-line">A header row is optional. Commas or tabs both work.</span>
         </div>
+        <div id="rosterResult"></div>
       </section>
 
       <section id="panel-marks" role="tabpanel" aria-labelledby="tab-marks" hidden>
-        <p class="panel-lede">Enter the points each builder earned for projects and weekly activeness. Leave a field at 0 if nothing has been marked yet. Generate the file, then commit it.</p>
+        <p class="panel-lede">Enter the points each builder earned for projects and weekly activeness, then save. Leave a field at 0 if nothing has been marked yet.</p>
         <div id="marksTable" class="marks-table"></div>
         <div class="row-actions">
-          <button class="btn btn-primary" type="button" id="marksGenerate">Generate marks file</button>
-          <span class="preview-line" id="marksHint">Saves every builder at once.</span>
+          <button class="btn btn-primary" type="button" id="marksSave">Save marks</button>
+          <span class="preview-line">Saves every builder at once.</span>
         </div>
-        <div id="marksOutput"></div>
+        <div id="marksResult"></div>
       </section>
     </div>
   </dialog>
@@ -1549,23 +1654,16 @@
       'use strict';
 
       const TRACKS = ['Hardware', 'AI/ML', 'Product Design', 'Web'];
-      const TRACK_ALIASES = {
-        hardware: 'Hardware', 'hardware & iot': 'Hardware', 'hardware and iot': 'Hardware', iot: 'Hardware',
-        'ai/ml': 'AI/ML', ai: 'AI/ML', aiml: 'AI/ML', ml: 'AI/ML', 'ai & machine learning': 'AI/ML', 'machine learning': 'AI/ML',
-        'product design': 'Product Design', 'product design (cad)': 'Product Design', product: 'Product Design', cad: 'Product Design',
-        web: 'Web', 'web & software': 'Web', software: 'Web',
-      };
-
       const state = {
         demo: false,
         data: null,
+        apiBase: '',
         filter: 'ALL',
         query: '',
         sort: { key: 'rank', dir: 1 },
         highlight: null,
-        attendance: { sessionId: null, selected: new Set() },
-        rosterDraft: null,
-        generated: new Set(),
+        consoleOpened: false,
+        admin: { key: '', state: null },
       };
 
       const $ = (selector, root = document) => root.querySelector(selector);
@@ -1608,11 +1706,6 @@
         return 't-other';
       }
 
-      function normalizeTrack(raw) {
-        const key = String(raw || '').trim().toLowerCase().replace(/\s+/g, ' ');
-        return TRACK_ALIASES[key] || (key ? String(raw).trim() : 'Unassigned');
-      }
-
       function normalizeEmail(email) {
         return String(email || '').trim().toLowerCase();
       }
@@ -1627,38 +1720,6 @@
           .map((byte) => byte.toString(16).padStart(2, '0'))
           .join('')
           .slice(0, 16);
-      }
-
-      function parseCsv(text) {
-        const rows = [];
-        let row = [];
-        let field = '';
-        let quoted = false;
-        for (let i = 0; i < text.length; i += 1) {
-          const char = text[i];
-          if (quoted) {
-            if (char === '"') {
-              if (text[i + 1] === '"') { field += '"'; i += 1; } else { quoted = false; }
-            } else {
-              field += char;
-            }
-          } else if (char === '"') {
-            quoted = true;
-          } else if (char === ',' || char === '\t') {
-            row.push(field); field = '';
-          } else if (char === '\n') {
-            row.push(field); rows.push(row); row = []; field = '';
-          } else if (char !== '\r') {
-            field += char;
-          }
-        }
-        if (field.length || row.length) { row.push(field); rows.push(row); }
-        return rows;
-      }
-
-      function csvCell(value) {
-        const text = String(value == null ? '' : value);
-        return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
       }
 
       async function copyText(text) {
@@ -1679,69 +1740,37 @@
         }
       }
 
-      function downloadText(filename, text) {
-        const blob = new Blob([text], { type: 'text/csv;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = filename;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      }
-
-      /* -------------------------------------------------------------- */
-      /* Repository coordinates for the commit links                    */
-      /* -------------------------------------------------------------- */
-
-      function repoInfo() {
-        const params = new URLSearchParams(location.search);
-        const override = params.get('repo');
-        if (override && override.includes('/')) {
-          const [owner, repo] = override.split('/');
-          return { owner, repo, branch: params.get('branch') || 'main' };
-        }
-
-        let owner = 'mechseiko';
-        let repo = 'FATEMSA-MTS-BOOTCAMP-TRACK';
-        const host = location.hostname;
-
-        if (host.endsWith('.github.io')) {
-          owner = host.split('.')[0];
-          const segment = location.pathname.split('/').filter(Boolean)[0];
-          if (segment && segment !== 'index.html' && segment !== 'leaderboard.html' && segment !== 'data') {
-            repo = segment;
-          } else {
-            repo = `${owner}.github.io`;
-          }
-        }
-
-        return { owner, repo, branch: params.get('branch') || 'main' };
-      }
-
-      const REPO = repoInfo();
-
-      function newFileUrl(path, content, message) {
-        const query = `filename=${encodeURIComponent(path)}&value=${encodeURIComponent(content)}&message=${encodeURIComponent(message)}`;
-        return `https://github.com/${REPO.owner}/${REPO.repo}/new/${REPO.branch}?${query}`;
-      }
-
-      function editFileUrl(path) {
-        return `https://github.com/${REPO.owner}/${REPO.repo}/edit/${REPO.branch}/${path}`;
-      }
-
       /* -------------------------------------------------------------- */
       /* Loading + rendering                                            */
       /* -------------------------------------------------------------- */
 
+      function apiUrl(path) {
+        return `${state.apiBase}${path}`;
+      }
+
       async function load() {
         const file = state.demo ? 'data/demo/leaderboard.demo.json' : 'data/leaderboard.json';
+        state.apiBase = (new URLSearchParams(location.search).get('api') || '').replace(/\/+$/, '');
+
         try {
-          const response = await fetch(`${file}?v=${Date.now()}`, { cache: 'no-store' });
+          let response = null;
+
+          if (!state.demo) {
+            try {
+              response = await fetch(apiUrl('/api/leaderboard'), { cache: 'no-store' });
+              if (!response.ok) response = null;
+            } catch (error) {
+              response = null;
+            }
+          }
+
+          if (!response) response = await fetch(`${file}?v=${Date.now()}`, { cache: 'no-store' });
+
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
           state.data = await response.json();
+
           render();
+          setupCheckin();
         } catch (error) {
           renderLoadError(error);
         }
@@ -1764,7 +1793,7 @@
             </div>
             <div class="state-actions">
               <button class="btn btn-primary" type="button" id="errorRetry">Try again</button>
-              <button class="btn btn-quiet" type="button" data-open-console>Open TA console</button>
+              <button class="btn btn-quiet" type="button" data-open-console>Open tutor console</button>
             </div>
           </div>`;
         $('#errorRetry').addEventListener('click', load);
@@ -1794,9 +1823,10 @@
         if (!students.length) renderEmptyState();
 
         const guide = $('#guideLink');
-        if (guide) guide.href = `https://github.com/${REPO.owner}/${REPO.repo}/blob/${REPO.branch}/README.md`;
+        if (guide) guide.href = 'https://github.com/quantum888914/FATEMSA-MTS-BOOTCAMP-TRACK/blob/main/README.md';
 
-        if (new URLSearchParams(location.search).get('console') === '1' && !$('#taDialog').open) {
+        if (!state.consoleOpened && new URLSearchParams(location.search).get('console') === '1' && !$('#taDialog').open) {
+          state.consoleOpened = true;
           openConsole();
         }
       }
@@ -1931,17 +1961,17 @@
         panel.innerHTML = `
           <div class="state-panel">
             <h3>The roster has not been imported yet</h3>
-            <p>This table is built from the files in the bootcamp repository, so it fills itself as soon as the first data lands. No Google Sheet, no separate dashboard.</p>
+            <p>This table reads from the attendance service, so it fills as soon as the roster is imported.</p>
             <ol class="steps">
-              <li><span class="step-num">1</span><span><b>Import the admitted list.</b> TA console &rarr; Roster. Emails are hashed in the browser, so nothing personal is published.</span></li>
-              <li><span class="step-num">2</span><span><b>Log each session.</b> Tick the builders who joined the Meet and publish the attendance file.</span></li>
+              <li><span class="step-num">1</span><span><b>Import the admitted list.</b> Tutor console &rarr; Roster. Emails are hashed in the browser, so nothing personal is published.</span></li>
+              <li><span class="step-num">2</span><span><b>Set a code per track.</b> Tutor console &rarr; Check-in codes. Students check themselves in from their phones in under a minute.</span></li>
               <li><span class="step-num">3</span><span><b>Let the table rebuild.</b> GitHub rebuilds it after every commit, usually inside a minute.</span></li>
             </ol>
             <div class="state-actions">
-              <button class="btn btn-primary" type="button" data-open-console>Open TA console</button>
+              <button class="btn btn-primary" type="button" data-open-console>Open tutor console</button>
               <a class="btn btn-quiet" href="?demo=1">Preview with sample data</a>
             </div>
-            <p class="state-foot small muted">Track leads can read the <a href="https://github.com/${REPO.owner}/${REPO.repo}/blob/${REPO.branch}/README.md">setup notes</a> before they start.</p>
+            <p class="state-foot small muted">Tutors can read the <a href="https://github.com/quantum888914/FATEMSA-MTS-BOOTCAMP-TRACK/blob/main/README.md">setup notes</a> before they start.</p>
           </div>`;
         wireConsoleButtons(panel);
       }
@@ -2014,13 +2044,35 @@
           tab.addEventListener('click', () => switchTab(tab.id.replace('tab-', '')));
         });
 
-        $('#rosterPreviewBtn').addEventListener('click', previewRoster);
-        $('#selectAllBtn').addEventListener('click', () => setAllVisible(true));
-        $('#clearBtn').addEventListener('click', () => setAllVisible(false));
-        $('#attendanceGenerateBtn').addEventListener('click', generateAttendance);
-        $('#marksGenerate').addEventListener('click', generateMarks);
-        $('#builderSearch').addEventListener('input', filterBuilderList);
-        $('#builderList').addEventListener('change', updateCheckinCount);
+        $('#rosterImportBtn').addEventListener('click', importRoster);
+        $('#marksSave').addEventListener('click', saveMarksToServer);
+
+        $('#checkinForm').addEventListener('submit', submitCheckin);
+        $('#checkinCode').addEventListener('input', (event) => {
+          event.target.value = event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        });
+        $('#unlockBtn').addEventListener('click', unlockAdmin);
+        $('#adminKeyInput').addEventListener('keydown', (event) => {
+          if (event.key === 'Enter') unlockAdmin();
+        });
+        $('#setCodeBtn').addEventListener('click', setSessionCode);
+        $('#codeValue').addEventListener('input', (event) => {
+          event.target.value = event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        });
+        $('#codeSessions').addEventListener('click', (event) => {
+          const close = event.target.closest('[data-close-code]');
+          if (close) closeCode(close.dataset.closeCode);
+        });
+        $('#codeResult').addEventListener('click', (event) => {
+          const button = event.target.closest('[data-copy-message], [data-copy-link]');
+          if (!button) return;
+          copyText(button.dataset.copyMessage || button.dataset.copyLink).then((ok) => {
+            if (!ok) return;
+            const original = button.textContent;
+            button.textContent = 'Copied';
+            setTimeout(() => { button.textContent = original; }, 1600);
+          });
+        });
 
         updateSortMarks();
         wireConsoleButtons(document);
@@ -2085,7 +2137,7 @@
         if (!student) {
           result.innerHTML = `
             <div class="notice notice-error">
-              That email is not in the roster yet. Use the address you registered with, or ask your track lead to confirm it.
+              That email is not in the roster yet. Use the address you registered with, or ask your tutor to confirm it.
             </div>`;
           return;
         }
@@ -2132,12 +2184,11 @@
       function openConsole() {
         if (!state.data) return;
         const dialog = $('#taDialog');
-        $('#repoLine').innerHTML = `Publishing to <code>${esc(REPO.owner)}/${esc(REPO.repo)}</code> &middot; branch ${esc(REPO.branch)}`;
-        renderSessionPicker();
-        renderBuilderList();
+        $('#repoLine').textContent = 'Connected to the attendance service.';
         renderMarksTable();
+        renderCodesTab();
         if (!dialog.open) dialog.showModal();
-        switchTab('roster');
+        switchTab('codes');
       }
 
       function switchTab(name) {
@@ -2145,240 +2196,308 @@
           const active = tab.id === `tab-${name}`;
           tab.setAttribute('aria-selected', String(active));
         });
-        ['roster', 'attendance', 'marks'].forEach((key) => {
+        ['roster', 'codes', 'marks'].forEach((key) => {
           $(`#panel-${key}`).hidden = key !== name;
         });
       }
 
       /* Roster ------------------------------------------------------- */
 
-      async function previewRoster() {
-        const text = $('#rosterInput').value;
-        const preview = $('#rosterPreview');
-        const output = $('#rosterOutput');
-        output.innerHTML = '';
+      async function importRoster() {
+        const csv = $('#rosterInput').value;
+        const result = $('#rosterResult');
 
-        if (!text.trim()) {
-          preview.innerHTML = '<div class="notice notice-warn">Paste the admissions list first.</div>';
+        if (!needsTeacherKey(result)) return;
+        if (!csv.trim()) {
+          result.innerHTML = '<div class="notice notice-warn">Paste the admissions list first.</div>';
           return;
         }
 
-        const rows = parseCsv(text)
-          .map((cells) => cells.map((cell) => cell.trim()))
-          .filter((cells) => cells.length && cells.some(Boolean))
-          .filter((cells) => !cells[0].startsWith('#'));
+        const button = $('#rosterImportBtn');
+        button.disabled = true;
+        result.innerHTML = '<div class="notice notice-info">Importing…</div>';
 
-        if (!rows.length) {
-          preview.innerHTML = '<div class="notice notice-warn">No rows found in that CSV.</div>';
-          return;
+        try {
+          const data = await apiFetch('/api/teacher/roster', {
+            method: 'POST',
+            headers: { 'x-teacher-key': state.admin.key },
+            body: JSON.stringify({ csv }),
+          });
+
+          const tracks = Object.entries(data.tracks || {})
+            .map(([track, count]) => `${count} ${esc(track)}`)
+            .join(' &middot; ');
+          const problems = (data.problems || []).length
+            ? `<ul class="problems">${data.problems.map((problem) => `<li>${esc(problem)}</li>`).join('')}</ul>`
+            : '';
+
+          result.innerHTML = `<div class="notice notice-info"><b>${data.imported} builder${data.imported === 1 ? '' : 's'} imported.</b> ${tracks}.${problems}</div>`;
+          await load();
+          if (state.admin.key) refreshAdminState().catch(() => {});
+        } catch (error) {
+          result.innerHTML = `<div class="notice notice-error">${esc(error.message)}</div>`;
+        } finally {
+          button.disabled = false;
         }
-
-        let columns = { email: 0, name: 1, track: 2 };
-        const header = rows[0].map((cell) => cell.toLowerCase());
-        const looksLikeHeader = !rows[0].some((cell) => cell.includes('@'))
-          && (header.some((cell) => cell.includes('mail')) || header.includes('name') || header.includes('track'));
-        if (looksLikeHeader) {
-          const emailAt = header.findIndex((cell) => cell.includes('mail'));
-          const nameAt = header.findIndex((cell) => cell.includes('name'));
-          const trackAt = header.findIndex((cell) => cell.includes('track'));
-          if (emailAt === -1 || nameAt === -1 || trackAt === -1) {
-            preview.innerHTML = '<div class="notice notice-warn">The header row needs an email, a name and a track column.</div>';
-            return;
-          }
-          columns = { email: emailAt, name: nameAt, track: trackAt };
-          rows.shift();
-        }
-
-        const problems = [];
-        const entries = [];
-        const seen = new Set();
-
-        for (const [index, cells] of rows.entries()) {
-          const email = normalizeEmail(cells[columns.email]);
-          const name = (cells[columns.name] || '').trim();
-          const track = normalizeTrack(cells[columns.track]);
-
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            problems.push(`Row ${index + 1}: "${cells[columns.email] || ''}" is not an email.`);
-            continue;
-          }
-          if (!name) {
-            problems.push(`Row ${index + 1}: ${email} has no name.`);
-            continue;
-          }
-          if (seen.has(email)) {
-            problems.push(`Row ${index + 1}: ${email} appears twice.`);
-            continue;
-          }
-          seen.add(email);
-          entries.push({ email, name, track });
-        }
-
-        if (!entries.length) {
-          preview.innerHTML = `<div class="notice notice-error">No usable rows. ${esc(problems[0] || '')}</div>`;
-          return;
-        }
-
-        const hashed = await Promise.all(entries.map(async (entry) => ({
-          ...entry,
-          id: await hashEmail(entry.email),
-        })));
-
-        state.rosterDraft = hashed;
-
-        const counts = new Map();
-        for (const entry of hashed) counts.set(entry.track, (counts.get(entry.track) || 0) + 1);
-        const summary = [...counts.entries()].map(([track, count]) => `${count} ${track}`).join(' &middot; ');
-
-        preview.innerHTML = `
-          <div class="notice notice-info">
-            <b>${hashed.length} builder${hashed.length === 1 ? '' : 's'} ready.</b> ${summary}.
-          </div>
-          ${problems.length ? `<ul class="problems">${problems.slice(0, 6).map((problem) => `<li>${esc(problem)}</li>`).join('')}${problems.length > 6 ? `<li>and ${problems.length - 6} more&hellip;</li>` : ''}</ul>` : ''}`;
-
-        const rowsOut = hashed
-          .slice()
-          .sort((a, b) => a.track.localeCompare(b.track) || a.name.localeCompare(b.name))
-          .map((entry) => [entry.id, csvCell(entry.name), csvCell(entry.track)].join(','));
-
-        const content = [
-          '# MTS Bootcamp \'26 roster - generated from the admissions list.',
-          '# Emails are hashed; do not paste addresses into this file.',
-          'id,name,track',
-          ...rowsOut,
-        ].join('\n');
-
-        showPublish('#rosterOutput', {
-          path: 'data/roster.csv',
-          content,
-          message: 'Import the MTS 26 roster',
-          exists: (state.data.students || []).length > 0,
-        });
       }
 
-      /* Attendance --------------------------------------------------- */
+      /* Check-in service (students) ---------------------------------- */
 
-      function renderSessionPicker() {
-        const picker = $('#sessionPicker');
+      async function apiFetch(path, options = {}) {
+        const response = await fetch(apiUrl(path), {
+          ...options,
+          headers: { 'content-type': 'application/json', ...(options.headers || {}) },
+        });
+
+        let data = null;
+        try {
+          data = await response.json();
+        } catch (error) {
+          data = null;
+        }
+
+        if (!response.ok) {
+          const error = new Error(data?.message || data?.error || `Check-in service error (${response.status}).`);
+          error.status = response.status;
+          throw error;
+        }
+        return data || {};
+      }
+
+      function setupCheckin() {
+        const strip = $('#checkinStrip');
+        if (state.demo) {
+          strip.hidden = true;
+          return;
+        }
+
+        strip.hidden = false;
+        const prefill = new URLSearchParams(location.search).get('code');
+        if (prefill) {
+          $('#checkinCode').value = prefill.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+        }
+        $('#checkinEmail').focus({ preventScroll: true });
+        refreshCheckinStatus();
+      }
+
+      async function refreshCheckinStatus() {
+        const strip = $('#checkinStrip');
+        try {
+          const status = await apiFetch('/api/status');
+          const open = status.open || [];
+          if (open.length) {
+            const labels = [...new Set(open.map((entry) => entry.label))];
+            const tracks = [...new Set(open.map((entry) => entry.track))];
+            strip.classList.add('is-live');
+            $('#checkinStatus').textContent = `Check-in open · ${tracks.join(', ')} · ${labels.join(', ')}`;
+          } else {
+            strip.classList.remove('is-live');
+            $('#checkinStatus').textContent = 'No session open right now · your tutor shares a code in class';
+          }
+        } catch (error) {
+          strip.classList.remove('is-live');
+          $('#checkinStatus').textContent = 'Check-in is unavailable right now · try again in a moment';
+        }
+      }
+
+      async function submitCheckin(event) {
+        event.preventDefault();
+        const button = $('#checkinBtn');
+        const message = $('#checkinMessage');
+        const email = $('#checkinEmail').value.trim();
+        const code = $('#checkinCode').value.trim();
+
+        message.className = 'checkin-message';
+        message.textContent = 'Checking your code…';
+        button.disabled = true;
+
+        try {
+          const data = await apiFetch('/api/checkin', {
+            method: 'POST',
+            body: JSON.stringify({ email, code }),
+          });
+
+          const extra = data.total !== null && data.total !== undefined
+            ? ` You now have ${fmt(data.total)} points${data.rank ? ` · #${data.rank}` : ''}.`
+            : '';
+          message.className = 'checkin-message is-ok';
+          message.textContent = `${data.message}${extra}`;
+          $('#checkinCode').value = '';
+          await load();
+          refreshCheckinStatus();
+        } catch (error) {
+          message.className = 'checkin-message is-error';
+          message.textContent = error.message;
+        } finally {
+          button.disabled = false;
+        }
+      }
+
+      /* TA console: session codes ------------------------------------ */
+
+      function needsTeacherKey(target) {
+        if (state.admin.key) return true;
+        if (target) {
+          target.innerHTML = '<div class="notice notice-warn">Unlock with the teacher key on the Check-in codes tab first.</div>';
+        }
+        switchTab('codes');
+        return false;
+      }
+
+      function renderCodesTab() {
+        const select = $('#codeSession');
         const sessions = state.data.sessions || [];
-        const selected = state.attendance.sessionId;
 
-        picker.innerHTML = sessions.map((session) => `
-          <button class="session-btn" type="button" data-session="${esc(session.id)}" aria-pressed="${session.id === selected}">
-            <span>${esc(session.short)}<small>${fmtSessionDate(session.date)}</small></span>
-            <span class="session-state${session.recorded ? ' logged' : ''}">
-              ${session.recorded ? `${session.checkins}` : 'not logged'}
-            </span>
-          </button>`).join('');
+        if (select.options.length !== sessions.length) {
+          select.innerHTML = sessions.map((session) => `
+            <option value="${esc(session.id)}">${esc(session.label)} · ${fmtSessionDate(session.date)}</option>
+          `).join('');
 
-        picker.onclick = (event) => {
-          const button = event.target.closest('[data-session]');
-          if (!button) return;
-          selectSession(button.dataset.session);
-        };
+          const now = Date.now();
+          const upcoming = sessions.find((session) => new Date(`${session.date}T23:59:59`).getTime() >= now);
+          select.value = (upcoming || sessions[sessions.length - 1]).id;
+        }
 
-        if (!selected && sessions.length) {
-          const next = sessions.find((session) => !session.recorded) || sessions[sessions.length - 1];
-          selectSession(next.id);
+        if (state.admin.key) {
+          $('#adminKeyInput').value = state.admin.key;
+          unlockAdmin(true);
+        } else {
+          $('#adminLock').hidden = false;
+          $('#codesBody').hidden = true;
         }
       }
 
-      function selectSession(sessionId) {
-        state.attendance.sessionId = sessionId;
-        const selected = new Set();
+      async function unlockAdmin(silent = false) {
+        const input = $('#adminKeyInput');
+        const key = (input.value || '').trim() || state.admin.key;
+        const message = $('#adminMessage');
 
-        for (const student of state.data.students || []) {
-          if ((student.sessions || []).includes(sessionId)) selected.add(student.id);
-        }
-        state.attendance.selected = selected;
-
-        $$('#sessionPicker [data-session]').forEach((button) => {
-          button.setAttribute('aria-pressed', String(button.dataset.session === sessionId));
-        });
-
-        const session = (state.data.sessions || []).find((item) => item.id === sessionId);
-        $('#checkinSession').textContent = session ? session.label : '';
-        $('#attendanceOutput').innerHTML = '';
-
-        renderBuilderList();
-      }
-
-      function renderBuilderList() {
-        const list = $('#builderList');
-        const students = (state.data.students || []).slice()
-          .sort((a, b) => a.name.localeCompare(b.name));
-
-        if (!students.length) {
-          list.innerHTML = '<div class="empty-inline">Import the roster first.</div>';
-          updateCheckinCount();
+        if (!key) {
+          if (!silent) message.innerHTML = '<div class="notice notice-warn">Enter the teacher key.</div>';
           return;
         }
 
-        list.innerHTML = students.map((student) => `
-          <label class="builder-row" data-name="${esc(student.name.toLowerCase())}">
-            <input type="checkbox" value="${esc(student.id)}" ${state.attendance.selected.has(student.id) ? 'checked' : ''} />
-            <span class="b-name">${esc(student.name)}</span>
-            <span class="tag ${trackClass(student.track)}">${esc(student.track)}</span>
-          </label>`).join('');
+        if (!silent) message.innerHTML = '<div class="notice notice-info">Unlocking…</div>';
 
-        filterBuilderList();
-        updateCheckinCount();
+        try {
+          const data = await apiFetch('/api/teacher/state', { headers: { 'x-teacher-key': key } });
+          state.admin.key = key;
+          state.admin.state = data;
+          sessionStorage.setItem('mts-teacher-key', key);
+          input.value = key;
+          $('#adminLock').hidden = true;
+          $('#codesBody').hidden = false;
+          message.innerHTML = '';
+          renderCodeSessions();
+        } catch (error) {
+          state.admin.key = '';
+          sessionStorage.removeItem('mts-teacher-key');
+          $('#adminLock').hidden = false;
+          $('#codesBody').hidden = true;
+          message.innerHTML = `<div class="notice notice-error">${esc(error.message)}</div>`;
+        }
       }
 
-      function filterBuilderList() {
-        const needle = $('#builderSearch').value.trim().toLowerCase();
-        $$('#builderList .builder-row').forEach((row) => {
-          row.classList.toggle('is-off', Boolean(needle) && !row.dataset.name.includes(needle));
-        });
-      }
-
-      function updateCheckinCount() {
-        $$('#builderList input:checked').forEach((input) => state.attendance.selected.add(input.value));
-        $$('#builderList input:not(:checked)').forEach((input) => state.attendance.selected.delete(input.value));
-        const count = state.attendance.selected.size;
-        const total = (state.data.students || []).length;
-        $('#checkinCount').innerHTML = `<b>${count}</b> selected of ${total}`;
-      }
-
-      function setAllVisible(checked) {
-        $$('#builderList .builder-row').forEach((row) => {
-          if (row.classList.contains('is-off')) return;
-          const input = $('input', row);
-          input.checked = checked;
-        });
-        updateCheckinCount();
-      }
-
-      function generateAttendance() {
-        const sessionId = state.attendance.sessionId;
-        const output = $('#attendanceOutput');
-        if (!sessionId) {
-          output.innerHTML = '<div class="notice notice-warn">Pick a session first.</div>';
+      function renderCodeSessions() {
+        const data = state.admin.state;
+        const list = $('#codeSessions');
+        if (!data) {
+          list.innerHTML = '';
           return;
         }
 
-        const session = (state.data.sessions || []).find((item) => item.id === sessionId);
-        const selected = (state.data.students || [])
-          .filter((student) => state.attendance.selected.has(student.id))
-          .sort((a, b) => a.name.localeCompare(b.name));
+        $('#codesRoster').textContent = data.students
+          ? `${data.students} builder${data.students === 1 ? '' : 's'} on the roster`
+          : 'Roster is empty — import it from the Roster tab.';
 
-        if (!selected.length) {
-          output.innerHTML = '<div class="notice notice-warn">Nobody is ticked for this session yet.</div>';
+        if (!data.codes.length) {
+          list.innerHTML = '<div class="empty-inline">No code is open. Set one above when class starts.</div>';
           return;
         }
 
-        const content = [
-          `# ${session.label} - ${fmtSessionDate(session.date)}`,
-          `# ${selected.length} check-in${selected.length === 1 ? '' : 's'}, ${state.data.attendancePoints} points each`,
-          ...selected.map((student) => student.id),
-        ].join('\n');
+        list.innerHTML = data.codes.map((record) => `
+          <div class="code-row is-open">
+            <div>
+              <span class="code-name">${esc(record.track)} &middot; ${esc(record.label)}</span>
+              <span class="code-sub">Code <b>${esc(record.code)}</b> &middot; ${record.checkins} checked in &middot; until ${fmtDate(record.expiresAt)}</span>
+            </div>
+            <div class="code-row-actions">
+              <span class="code-pill is-open">Open</span>
+              <button class="btn btn-quiet" type="button" data-close-code="${esc(record.code)}">Close</button>
+            </div>
+          </div>`).join('');
+      }
 
-        showPublish('#attendanceOutput', {
-          path: `data/attendance/${sessionId}.csv`,
-          content,
-          message: `Attendance for ${session.short} (${session.date})`,
-          exists: Boolean(session.recorded),
-        });
+      async function refreshAdminState() {
+        const data = await apiFetch('/api/teacher/state', { headers: { 'x-teacher-key': state.admin.key } });
+        state.admin.state = data;
+        renderCodeSessions();
+      }
+
+      async function setSessionCode() {
+        if (!needsTeacherKey($('#adminMessage'))) return;
+
+        const sessionId = $('#codeSession').value;
+        const track = $('#codeTrack').value;
+        const code = $('#codeValue').value.trim().toUpperCase();
+        const result = $('#codeResult');
+
+        if (!/^[A-Z0-9]{4,8}$/.test(code)) {
+          result.innerHTML = '<div class="notice notice-warn">Use 4 to 8 letters or numbers, for example AI2026.</div>';
+          return;
+        }
+
+        const button = $('#setCodeBtn');
+        button.disabled = true;
+        result.innerHTML = '<div class="notice notice-info">Setting the code…</div>';
+
+        try {
+          const data = await apiFetch('/api/teacher/code', {
+            method: 'POST',
+            headers: { 'x-teacher-key': state.admin.key },
+            body: JSON.stringify({ sessionId, track, code }),
+          });
+          await refreshAdminState();
+
+          const link = `${location.origin}${location.pathname}?code=${data.code}`;
+          const message = `MTS check-in is open for ${data.track} · ${data.label}. Open ${location.origin}${location.pathname} and enter code ${data.code} with your registration email.`;
+
+          result.innerHTML = `
+            <div class="code-display">
+              <div>
+                <div class="code-label">${esc(data.track)} code</div>
+                <div class="code-value">${esc(data.code)}</div>
+                <div class="code-expiry">${esc(data.label)} &middot; until ${fmtDate(data.expiresAt)}</div>
+              </div>
+              <div class="code-display-actions">
+                <button class="btn btn-accent" type="button" data-copy-message="${esc(message)}">Copy message</button>
+                <button class="btn btn-quiet" type="button" data-copy-link="${esc(link)}">Copy link</button>
+              </div>
+            </div>`;
+          $('#codeValue').value = '';
+          $('#checkinMessage').textContent = '';
+          refreshCheckinStatus();
+        } catch (error) {
+          result.innerHTML = `<div class="notice notice-error">${esc(error.message)}</div>`;
+        } finally {
+          button.disabled = false;
+        }
+      }
+
+      async function closeCode(code) {
+        const result = $('#codeResult');
+        try {
+          await apiFetch('/api/teacher/close', {
+            method: 'POST',
+            headers: { 'x-teacher-key': state.admin.key },
+            body: JSON.stringify({ code }),
+          });
+          result.innerHTML = '<div class="notice notice-info">Code closed. It stops working immediately.</div>';
+          await refreshAdminState();
+          refreshCheckinStatus();
+        } catch (error) {
+          result.innerHTML = `<div class="notice notice-error">${esc(error.message)}</div>`;
+        }
       }
 
       /* Marks -------------------------------------------------------- */
@@ -2410,94 +2529,45 @@
             </div>`).join('')}`;
       }
 
-      function generateMarks() {
+      async function saveMarksToServer() {
+        const result = $('#marksResult');
+        if (!needsTeacherKey(result)) return;
+
         const inputs = $$('#marksTable input');
+        if (!inputs.length) {
+          result.innerHTML = '<div class="notice notice-warn">Import the roster first.</div>';
+          return;
+        }
+
+        const entries = [];
         const byId = new Map();
 
         for (const input of inputs) {
           const id = input.dataset.id;
-          if (!byId.has(id)) byId.set(id, { projects: 0, activeness: 0 });
+          if (!byId.has(id)) {
+            byId.set(id, { id, projects: 0, activeness: 0 });
+            entries.push(byId.get(id));
+          }
           const value = Math.max(0, Math.min(999, Number(input.value) || 0));
           byId.get(id)[input.dataset.field] = Math.round(value * 10) / 10;
         }
 
-        const rows = (state.data.students || [])
-          .slice()
-          .sort((a, b) => a.name.localeCompare(b.name))
-          .map((student) => {
-            const marks = byId.get(student.id) || { projects: 0, activeness: 0 };
-            return [student.id, fmt(marks.projects), fmt(marks.activeness)].join(',');
+        const button = $('#marksSave');
+        button.disabled = true;
+        result.innerHTML = '<div class="notice notice-info">Saving…</div>';
+
+        try {
+          const data = await apiFetch('/api/teacher/marks', {
+            method: 'POST',
+            headers: { 'x-teacher-key': state.admin.key },
+            body: JSON.stringify({ entries }),
           });
-
-        const content = [
-          '# Marks by track leads - projects and activeness.',
-          'id,projects,activeness',
-          ...rows,
-        ].join('\n');
-
-        showPublish('#marksOutput', {
-          path: 'data/marks.csv',
-          content,
-          message: 'Update project and activeness marks',
-          exists: true,
-        });
-      }
-
-      /* Publish panel ------------------------------------------------ */
-
-      function showPublish(targetSelector, { path, content, message, exists }) {
-        const target = $(targetSelector);
-        const filename = path.split('/').pop();
-        const encoded = encodeURIComponent(content);
-        const known = exists || state.generated.has(path);
-        const canPrefill = !known && encoded.length < 6500 && !state.demo;
-        const url = canPrefill
-          ? newFileUrl(path, content, message)
-          : editFileUrl(path);
-
-        // A session file that was just handed to GitHub should not be offered
-        // as a brand-new file again before the next rebuild.
-        if (!known && !state.demo) state.generated.add(path);
-
-        const demoNote = state.demo
-          ? '<div class="notice notice-warn">Publishing is disabled while you are previewing sample data.</div>'
-          : '';
-
-        target.innerHTML = `
-          <div class="publish">
-            <div class="publish-head">
-              <code>${esc(path)}</code>
-              <div class="publish-actions">
-                <button class="btn btn-quiet" type="button" data-copy>Copy CSV</button>
-                <button class="btn btn-quiet" type="button" data-download>Download</button>
-                ${state.demo ? '' : `<a class="btn btn-accent" href="${url}" target="_blank" rel="noopener">${canPrefill ? 'Open commit page' : 'Open file in GitHub'}</a>`}
-              </div>
-            </div>
-            <pre>${esc(content)}</pre>
-            <p class="publish-note">
-              ${state.demo ? '' : canPrefill
-                ? `<b>Next:</b> GitHub opens with the file filled in. Scroll down, commit to <code>${esc(REPO.branch)}</code>, and the table rebuilds in about a minute.`
-                : `<b>Next:</b> open the file in GitHub, select all (Ctrl+A), paste the CSV, then commit. The table rebuilds in about a minute.`}
-            </p>
-            ${demoNote}
-          </div>`;
-
-        const copyButton = $('[data-copy]', target);
-        copyButton.addEventListener('click', async () => {
-          const ok = await copyText(content);
-          copyButton.textContent = ok ? 'Copied' : 'Copy failed';
-          setTimeout(() => { copyButton.textContent = 'Copy CSV'; }, 1800);
-        });
-
-        $('[data-download]', target).addEventListener('click', () => downloadText(filename, content));
-
-        if (known && !state.demo) {
-          copyText(content).then((ok) => {
-            if (ok) {
-              const note = $('.publish-note', target);
-              note.insertAdjacentHTML('afterbegin', '<span class="tag t-hardware" style="margin-right:.4rem">copied</span>');
-            }
-          });
+          result.innerHTML = `<div class="notice notice-info">Saved marks for ${data.saved} builder${data.saved === 1 ? '' : 's'}.</div>`;
+          await load();
+        } catch (error) {
+          result.innerHTML = `<div class="notice notice-error">${esc(error.message)}</div>`;
+        } finally {
+          button.disabled = false;
         }
       }
 
@@ -2507,6 +2577,7 @@
 
       document.addEventListener('DOMContentLoaded', () => {
         state.demo = new URLSearchParams(location.search).get('demo') === '1';
+        state.admin.key = sessionStorage.getItem('mts-teacher-key') || '';
         if (state.demo) $('#demoBar').hidden = false;
         bindEvents();
         load();

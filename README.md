@@ -1,124 +1,156 @@
-# MTS Bootcamp '26 — site and live standings
+# MTS Bootcamp '26 — site, check-in API and live standings
 
-The bootcamp landing page and a live attendance/leaderboard portal that runs
-entirely from this repository. No Google Sheet, no Apps Script, no separate
-dashboard to keep in sync.
+Static pages on Vercel, data in Firebase Firestore. In class the tutor sets a
+code per track, students enter their email and that code, and the leaderboard
+updates immediately. No ticking names off a list, no student accounts.
 
-| Page | What it is |
-| --- | --- |
-| `index.html` | Public bootcamp page. Registration is closed. |
-| `leaderboard.html` | Live standings for builders, plus the TA console used to publish data. |
-| `data/` | The source of truth: roster, session calendar, attendance and marks. |
-| `scripts/build-leaderboard.mjs` | Rebuilds `data/leaderboard.json` from the CSV files. |
-| `.github/workflows/leaderboard.yml` | Runs that build on every commit to `main`. |
+- **Landing page:** `index.html` (registration closed)
+- **Leaderboard + check-in:** `leaderboard.html`
+- **API:** `api/` (Vercel functions)
+- **Preview with sample builders:** `leaderboard.html?demo=1`
 
 ## How it works
 
-Data lives in plain CSV files. A GitHub Action turns them into
-`data/leaderboard.json` after every commit, and `leaderboard.html` renders it.
-The whole loop takes about a minute.
+```
+Tutor picks session + track, types a code
+        │  POST /api/teacher/code   (teacher key)
+        ▼
+Firestore /codes/{CODE}  →  session, track, expiry
+        │
+Tutor reads the code in the Meet chat
+        │
+Student enters email + code
+        │  POST /api/checkin
+        ▼
+API checks the code, the roster and for duplicates
+        │
+Firestore /attendance/{session}__{track}__{student}
+        │
+GET /api/leaderboard  →  the table on the page
+```
 
-```
-data/roster.csv ─┐
-data/attendance/*.csv ─┼─> Action: node scripts/build-leaderboard.mjs ─> data/leaderboard.json ─> leaderboard.html
-data/marks.csv ──┘
-data/sessions.json ┘
-```
+Four tracks can have a code open at the same time. A student can only use the
+code for their own track, can only check in once per session, and only while
+the code is open.
 
 ## One-time setup
 
-1. **Turn on GitHub Pages.** Repository → Settings → Pages → Source:
-   *Deploy from a branch* → branch `main`, folder `/ (root)` → Save.
-   The site appears at `https://<your-username>.github.io/FATEMSA-MTS-BOOTCAMP-TRACK/`.
-2. **Preview the design** with fictional builders:
-   `…/leaderboard.html?demo=1` (nothing in preview mode is published).
-3. **Import the roster.** Open `leaderboard.html` → **TA console** → Roster,
-   paste the admissions CSV (`email,name,track`), press **Preview roster**,
-   then **Open commit page** and commit. Builders appear in the table after the
-   Action finishes.
+### 1. Firebase
 
-Only a person with write access to the repository can publish, which is what
-you want: TAs sign in to GitHub and commit. Students only read.
+1. Create a project at console.firebase.google.com and add **Firestore**
+   (production mode).
+2. Paste `firestore.rules` into Firestore → Rules and publish. The browser
+   never touches Firestore, so clients are denied everything; the API uses the
+   Admin SDK.
+3. Project settings → Service accounts → **Generate new private key**. Keep the
+   JSON file out of the repository.
+4. Base64 the JSON:
+   - PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes('service-account.json'))`
+   - macOS/Linux: `base64 -w0 service-account.json`
 
-**Who can publish.** Invite each TA under Settings → Collaborators, or let one
-TA publish for all four tracks. Publishing only needs a browser and a GitHub
-login; the console works on a phone. Attendance is taken from the Meet
-participant list rather than a student-facing code, so there is no backend to
-deploy, no code to leak, and no way for a builder to check in from home.
+### 2. Vercel
 
-## Every session
+1. **New Project → Import** this repository. Vercel detects the static pages
+   and the `api/` functions; no build command is needed.
+2. Add environment variables:
+   - `TEACHER_KEY` — a long random string. The tutor types this once in the
+     console; it is never stored in the repo.
+   - `FIREBASE_SERVICE_ACCOUNT_BASE64` — the string from step 1.4.
+3. Deploy. Open `https://<project>.vercel.app/api/leaderboard`; it should
+   return JSON with `"builders": 0`.
 
-1. Open **TA console → Attendance**.
-2. Pick the session. Anyone already logged is pre-ticked.
-3. Tick the builders who were in the Meet. Use the search box to find names.
-4. Press **Generate attendance file**.
-5. First time for a session: **Open commit page**, then commit on GitHub.
-   Correcting a session that already exists: the CSV is copied to your
-   clipboard — open the file on GitHub, select all, paste, commit.
+The GitHub Pages build is paused while the site moves to Vercel. The separate
+`fatemsa-bootcamp-backend` repository is not needed for this setup.
 
-Each tick is 3 points. A builder cannot score twice for the same session.
+### 3. First run
 
-## Marks
+1. Open `leaderboard.html` → **Tutor console** → teacher key → **Roster**.
+2. Paste the admissions list (`email,name,track`) and press **Import roster**.
+   Emails are hashed by the API; Firestore stores `id, name, track` only.
+3. Still in the console, pick the session and track, type a code such as
+   `AI2026`, and press **Set code**.
+4. Read the code in the Meet chat, or press **Copy message** / **Copy link**.
+   Students open the leaderboard and check in.
 
-**TA console → Projects & activeness**, type each builder's points, generate,
-paste over `data/marks.csv` on GitHub, commit. You can also edit
-`data/marks.csv` directly if you prefer CSV:
-
-```
-id,projects,activeness
-9f2a...c1,17,15
-```
-
-- `projects` — points for weekly milestones and the capstone.
-- `activeness` — weekly participation, typically +5 per active week.
-
-Attendance points are separate and come from the attendance files, so there is
-nothing to keep in sync by hand.
+**Projects & activeness** works the same way: type the points and press
+**Save marks**.
 
 ## Scoring
 
 | Source | Points |
 | --- | --- |
-| Live session attendance | +3 per session, 12 sessions (36 available) |
-| Projects | Set by the track lead |
-| Activeness | Set by the track lead |
+| Live session check-in | +3 per session, 12 sessions (36 available) |
+| Projects | Set by the tutor |
+| Activeness | Set by the tutor |
 
-`total = attendance + projects + activeness`. Ties are broken by attendance,
-then projects, then name. Ranks are recalculated on every build.
+`total = attendance + projects + activeness`. Ties break on attendance, then
+projects, then name.
 
-## Privacy
+## Data model
 
-The repository is public, so it never contains student email addresses:
+```
+students/{emailHash}                 name, track
+codes/{CODE}                         sessionId, track, label, date, expiresAt
+attendance/{session}__{track}__{id}  studentId, sessionId, track, at
+marks/{emailHash}                    projects, activeness
+```
 
-- Roster emails are hashed to a 16-character id **in the browser** before the
-  file is generated. `data/roster.csv` only holds `id,name,track`.
-- A student's lookup on the page hashes the typed address locally and compares
-  ids; the address is never sent anywhere.
-- Names and tracks are public — that is the point of a leaderboard.
+The attendance document id is deterministic, so a second check-in fails at the
+database level instead of relying on a read-then-write race.
+
+## Privacy and cheating
+
+- Emails are hashed to a 16-character id before storage; the public API only
+  ever returns names, tracks and points.
+- Codes are 4–8 characters and expire (3 hours by default). They are meant to
+  be read aloud in a live class.
+- A code is bound to one track and one session, and the API rejects a student
+  whose roster track does not match.
+- The teacher key is the only secret in the UI. It is kept in `sessionStorage`
+  and never written to Firestore.
+
+## Working locally
+
+```bash
+npm install
+TEACHER_KEY=dev npm run dev:api        # http://localhost:3000, file store
+python -m http.server 8123             # static pages
+
+# open http://localhost:8123/leaderboard.html?api=http://localhost:3000
+```
+
+Without `FIREBASE_SERVICE_ACCOUNT_BASE64` the API writes to `.data/db.json`,
+so the whole flow can be tested offline. `?api=` overrides the API origin; on
+Vercel it is same-origin and needs nothing.
 
 ## Files
 
 ```
-index.html                     bootcamp page
-leaderboard.html               standings + TA console
-data/sessions.json             the 12 session dates and points rules
-data/roster.csv                id,name,track (created by the first import)
-data/attendance/<SESSION>.csv  one builder id per line, file name = session id
-data/marks.csv                 id,projects,activeness
-data/leaderboard.json          generated, do not edit by hand
-data/demo/…                    generated sample data for ?demo=1
+index.html                 bootcamp page
+leaderboard.html           standings, student check-in, tutor console
+api/checkin.js             POST check-in
+api/status.js              open sessions (no codes)
+api/leaderboard.js         standings payload
+api/teacher/code.js        set a code for session + track
+api/teacher/close.js       close a code
+api/teacher/state.js       open codes and counts
+api/teacher/roster.js      import admissions CSV
+api/teacher/marks.js       save projects + activeness
+lib/store.js               Firestore, or a JSON file for local runs
+lib/score.js               points, ranks, track summaries
+lib/sessions.js            the 12 sessions and the four tracks
+firestore.rules            deny all client access
 ```
 
 ## Troubleshooting
 
-- **"The standings file could not be loaded"** — Pages is off, or the first
-  build has not run yet. Check Settings → Pages, then the Actions tab.
-- **A commit did not change the table** — the Action only runs on pushes to
-  `main` that touch `data/` or `scripts/`. Check the Actions tab for the run.
-- **A student cannot find their standing** — the email they typed does not match
-  the roster. Re-import the full roster with the corrected address.
-- **Attendance for the wrong session** — edit that session's file in
-  `data/attendance/` and remove the line, then commit.
-- **Working locally** — serve the folder (`python -m http.server`) rather than
-  opening the HTML from disk, otherwise the browser blocks the JSON fetch.
-  Run `node scripts/build-leaderboard.mjs` to refresh the data after editing CSVs.
+- **"Wrong teacher key"** — the key in the console must match `TEACHER_KEY` on
+  Vercel exactly.
+- **"That code is not active"** — it was closed, replaced by a newer code for
+  the same track, or it expired.
+- **"That code is for the X track"** — the student's roster track does not
+  match; use that track's code or fix the roster.
+- **"Email is not on the admitted list"** — re-import the roster with the
+  address the student actually registered with.
+- **Import succeeds but the table is empty** — check that the deploy has the
+  Firebase env var; `/api/leaderboard` returns the same data the page shows.
