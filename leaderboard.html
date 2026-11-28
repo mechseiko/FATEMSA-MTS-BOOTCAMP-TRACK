@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cohort Standings | MTS Bootcamp '26</title>
+  <meta name="description" content="Live attendance, project and activeness standings for the FATEMSA MTS Bootcamp 2026 cohort." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0a1128;
+      --navy-light: #162447;
+      --yellow: #facc15;
+      --yellow-hover: #eab308;
+      --green: #0d9488;
+      --green-dark: #0f766e;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-soft: #f1f5f9;
+      --radius: 12px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 4px 6px -1px rgba(10, 17, 40, 0.1), 0 2px 4px -2px rgba(10, 17, 40, 0.06);
+      --shadow-lg: 0 24px 48px -24px rgba(10, 17, 40, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .display {
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: -0.015em;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    [hidden] { display: none !important; }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 0.85rem; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: var(--line-soft);
+      border-radius: 4px;
+      padding: 0.08em 0.35em;
+    }
+
+    /* ---------------------------------------------------------------- */
+    /* Top bar                                                          */
+    /* ---------------------------------------------------------------- */
+
+    .top-bar {
+      background: #050914;
+      color: #94a3b8;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      padding: 0.5rem 1.25rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .top-bar span { color: var(--yellow); font-weight: 700; }
+
+    .demo-bar {
+      background: var(--yellow);
+      color: var(--navy);
+      font-size: 0.85rem;
+      padding: 0.55rem 1.25rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .demo-bar a { color: var(--navy); font-weight: 800; }
+
+    /* ---------------------------------------------------------------- */
+    /* Masthead                                                         */
+    /* ---------------------------------------------------------------- */
+
+    .masthead {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 82% 8%, #1e293b 0%, var(--navy) 62%);
+      color: #ffffff;
+      padding: 1.75rem 1.25rem 8rem;
+    }
+
+    .masthead::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 26px 26px;
+      pointer-events: none;
+    }
+
+    .masthead-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .home-link:hover { color: #ffffff; }
+
+    .masthead-main {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 1.75rem;
+    }
+
+    .kicker {
+      color: var(--yellow);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .masthead h1 {
+      font-size: clamp(2.1rem, 5.2vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.02;
+      margin-top: 0.5rem;
+    }
+
+    .lede {
+      color: #cbd5e1;
+      max-width: 54ch;
+      margin-top: 0.9rem;
+      font-size: 1rem;
+    }
+
+    .masthead-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.35rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.62rem 1rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-accent {
+      background: var(--yellow);
+      color: var(--navy);
+      box-shadow: 0 4px 14px rgba(250, 204, 21, 0.32);
+    }
+
+    .btn-accent:hover { background: var(--yellow-hover); }
+
+    .btn-primary { background: var(--navy); color: #ffffff; }
+    .btn-primary:hover { background: var(--navy-light); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); border-color: #ffffff; }
+
+    .btn-quiet {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: var(--line);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-quiet:hover { border-color: #cbd5e1; background: #f8fafc; }
+
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .stat { padding-right: 1.25rem; }
+
+    .stat + .stat {
+      padding-left: 1.5rem;
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .stat-value {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-value small {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-left: 0.15rem;
+    }
+
+    .stat-label {
+      color: #94a3b8;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 0.4rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* ---------------------------------------------------------------- */
+    /* Sheet                                                            */
+    /* ---------------------------------------------------------------- */
+
+    .shell {
+      max-width: 1120px;
+      margin: -5.25rem auto 0;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sheet {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      padding: 1.6rem 1.75rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sheet-head h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .sheet-meta {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .linkish {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: inherit;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .field-search {
+      position: relative;
+    }
+
+    .field-search svg {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .field-search input {
+      width: 230px;
+      max-width: 100%;
+      padding: 0.55rem 0.8rem 0.55rem 2.35rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      font-size: 0.88rem;
+    }
+
+    input[type="text"], input[type="email"], input[type="number"], textarea, select {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      background: #ffffff;
+      width: 100%;
+      font-size: 0.9rem;
+    }
+
+    .chips {
+      display: flex;
+      gap: 0.2rem;
+      padding: 0.25rem;
+      background: var(--line-soft);
+      border-radius: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 0;
+      background: transparent;
+      padding: 0.42rem 0.7rem;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip:hover { color: var(--navy); }
+
+    .chip[aria-pressed="true"] {
+      background: #ffffff;
+      color: var(--navy);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
+    }
+
+    .chip-count {
+      color: var(--muted);
+      font-weight: 600;
+      margin-left: 0.25rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .count-line {
+      padding: 0.7rem 1.75rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      border-bottom: 1px solid var(--line-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ---------------------------------------------------------------- */
+    /* Table                                                            */
+    /* ---------------------------------------------------------------- */
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 0.7rem 1rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    thead th button {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    thead th button:hover { color: var(--navy); }
+
+    .sort-mark {
+      display: inline-block;
+      width: 0.7em;
+      color: var(--green);
+      font-size: 0.85em;
+    }
+
+    tbody td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--line-soft);
+      vertical-align: middle;
+    }
+
+    tbody tr { animation: row-in 0.32s ease both; animation-delay: calc(var(--i, 0) * 16ms); }
+
+    tbody tr:hover { background: #f9fbfd; }
+
+    @keyframes row-in {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .c-rank { width: 64px; }
+    .c-track { width: 132px; }
+    .c-sessions { width: 132px; }
+    .c-num { width: 92px; text-align: right; }
+    .c-total { width: 132px; text-align: right; }
+
+    .rank {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .r1 .rank { color: var(--navy); font-size: 1.85rem; line-height: 1; }
+    .r2 .rank, .r3 .rank { color: var(--navy); font-size: 1.35rem; }
+
+    .r1 td { padding-top: 1.15rem; padding-bottom: 1.15rem; }
+
+    .r1 td:first-child { box-shadow: inset 3px 0 0 var(--yellow); }
+
+    .r1 .name { font-size: 1.06rem; }
+
+    .name {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 0.97rem;
+    }
+
+    .mobile-meta {
+      display: none;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-top: 0.15rem;
+    }
+
+    .mobile-only { display: none; }
+
+    .tag {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .t-hardware { background: #ecfdf5; color: #047857; }
+    .t-ai { background: #fffbeb; color: #b45309; }
+    .t-product { background: #fff7ed; color: #c2410c; }
+    .t-web { background: #eff6ff; color: #1d4ed8; }
+    .t-other { background: var(--line-soft); color: #475569; }
+
+    .sessions-cell { font-variant-numeric: tabular-nums; }
+
+    .sessions-cell .num { font-weight: 800; color: var(--navy); }
+
+    .sessions-cell .dim { color: var(--muted); font-weight: 600; }
+
+    .sessions-cell .sub {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .num-cell.is-zero { color: #cbd5e1; }
+
+    .total {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar {
+      display: block;
+      height: 4px;
+      background: var(--line);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 0.35rem;
+      width: 100%;
+    }
+
+    .c-total .bar {
+      width: 84px;
+      margin-left: auto;
+    }
+
+    .bar > i {
+      display: block;
+      height: 100%;
+      background: var(--green);
+      border-radius: 2px;
+    }
+
+    .is-found { background: #fefce8; }
+    .is-found td:first-child { box-shadow: inset 3px 0 0 var(--yellow); }
+
+    .table-note {
+      padding: 0.9rem 1.75rem 1.15rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .sheet.is-empty .controls,
+    .sheet.is-empty .count-line,
+    .sheet.is-empty .table-note { display: none; }
+
+    /* ---------------------------------------------------------------- */
+    /* Empty + error states                                             */
+    /* ---------------------------------------------------------------- */
+
+    .state-panel {
+      padding: 2.75rem 1.75rem 2.25rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .state-panel h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .state-panel p { color: #475569; font-size: 0.92rem; }
+
+    .steps {
+      list-style: none;
+      margin: 1.5rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .steps li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 0.85rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .steps b { color: var(--navy); }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--yellow);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .state-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .state-foot { margin-top: 1rem; }
+
+    /* ---------------------------------------------------------------- */
+    /* Sections below the sheet                                         */
+    /* ---------------------------------------------------------------- */
+
+    .section {
+      max-width: 1120px;
+      margin: 2.75rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 { font-size: 1.3rem; font-weight: 800; }
+    .section-head p { color: var(--muted); font-size: 0.85rem; }
+
+    .track-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .track-cell { padding: 1.2rem 1.25rem; }
+    .track-cell + .track-cell { border-left: 1px solid var(--line); }
+
+    .track-name {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--navy);
+    }
+
+    .track-avg {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-top: 0.35rem;
+      color: var(--green-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track-avg small {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-left: 0.2rem;
+    }
+
+    .track-bar {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--line);
+      overflow: hidden;
+      margin: 0.55rem 0 0.7rem;
+    }
+
+    .track-bar > i { display: block; height: 100%; background: var(--navy); }
+
+    .track-foot {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .track-foot b { color: #334155; }
+
+    .how {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .how-cell { padding: 1.25rem 1.4rem; }
+    .how-cell + .how-cell { border-left: 1px solid var(--line); }
+
+    .how-cell h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      align-items: baseline;
+    }
+
+    .how-cell h3 span {
+      color: var(--green-dark);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .how-cell p {
+      color: #475569;
+      font-size: 0.84rem;
+      margin-top: 0.35rem;
+    }
+
+    /* ---------------------------------------------------------------- */
+    /* Footer                                                           */
+    /* ---------------------------------------------------------------- */
+
+    footer {
+      background: var(--green);
+      color: #ffffff;
+      margin-top: 3.5rem;
+      padding: 2.25rem 1.5rem;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .footer-inner p { font-size: 0.85rem; opacity: 0.92; margin-top: 0.15rem; }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .footer-links a { color: #ffffff; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.45); padding-bottom: 1px; }
+    .footer-links a:hover { border-bottom-color: #ffffff; }
+
+    .copyright {
+      background: #042f2c;
+      color: #94a3b8;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.78rem;
+    }
+
+    /* ---------------------------------------------------------------- */
+    /* Dialogs                                                          */
+    /* ---------------------------------------------------------------- */
+
+    dialog {
+      border: 0;
+      padding: 0;
+      margin: auto;
+      border-radius: 16px;
+      width: min(560px, 94vw);
+      max-height: 90vh;
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 30px 60px rgba(5, 9, 20, 0.4);
+    }
+
+    dialog.wide { width: min(1040px, 96vw); }
+
+    dialog::backdrop {
+      background: rgba(5, 9, 20, 0.62);
+      backdrop-filter: blur(2px);
+    }
+
+    .dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.35rem 1.6rem 1.1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dialog-head h2 { font-size: 1.3rem; font-weight: 800; }
+    .dialog-head p { color: var(--muted); font-size: 0.84rem; margin-top: 0.2rem; }
+
+    .dialog-body {
+      padding: 1.4rem 1.6rem 1.6rem;
+      overflow-y: auto;
+      max-height: calc(90vh - 92px);
+    }
+
+    dialog.wide .dialog-body { max-height: calc(90vh - 138px); }
+
+    .icon-btn {
+      background: none;
+      border: 0;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0.15rem 0.35rem;
+      border-radius: 6px;
+    }
+
+    .icon-btn:hover { background: var(--line-soft); color: var(--navy); }
+
+    .lookup { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .lookup input { flex: 1 1 240px; width: auto; }
+
+    .hint { color: var(--muted); font-size: 0.78rem; margin-top: 0.6rem; }
+
+    .result {
+      margin-top: 1.35rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .result-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.15rem;
+      background: var(--line-soft);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .result-rank {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .result-rank small {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .result-total {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-total small {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 0.25rem;
+    }
+
+    .breakdown { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .breakdown td { padding: 0.6rem 1.15rem; border-bottom: 1px solid var(--line-soft); }
+    .breakdown td:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .breakdown tr:last-child td { border-bottom: 0; }
+
+    .result-foot {
+      padding: 0.85rem 1.15rem;
+      background: #f8fafc;
+      border-top: 1px solid var(--line);
+      font-size: 0.84rem;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .notice {
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.85rem;
+      margin-top: 0.9rem;
+    }
+
+    .notice-error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .notice-warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+    .notice-info { background: #f0fdfa; color: #115e59; border: 1px solid #99f6e4; }
+
+    /* ---------------------------------------------------------------- */
+    /* TA console                                                       */
+    /* ---------------------------------------------------------------- */
+
+    .tabs {
+      display: flex;
+      gap: 0.2rem;
+      padding: 0 1.6rem;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tab {
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 0.85rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab:hover { color: var(--navy); }
+
+    .tab[aria-selected="true"] { color: var(--navy); border-bottom-color: var(--yellow); }
+
+    .panel-lede {
+      color: #475569;
+      font-size: 0.88rem;
+      margin-bottom: 1.1rem;
+      max-width: 76ch;
+    }
+
+    .panel-lede b { color: var(--navy); }
+
+    .field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+
+    .preview-line {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preview-line b { color: var(--navy); }
+
+    .problems {
+      margin: 0.6rem 0 0;
+      padding-left: 1.1rem;
+      font-size: 0.8rem;
+      color: #b45309;
+    }
+
+    .problems li { margin-bottom: 0.2rem; }
+
+    .attendance-grid {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .mini-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .session-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+
+    .session-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .session-btn:hover { border-color: #cbd5e1; }
+
+    .session-btn[aria-pressed="true"] {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .session-btn small {
+      display: block;
+      font-weight: 600;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    .session-btn[aria-pressed="true"] small { color: #cbd5e1; }
+
+    .session-state {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      background: var(--line-soft);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .session-state.logged { background: #ccfbf1; color: #115e59; }
+
+    .session-btn[aria-pressed="true"] .session-state { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+
+    .checkin-toolbar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .checkin-toolbar input { flex: 1 1 180px; width: auto; }
+
+    .checkin-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 0 0.1rem 0.45rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .checkin-meta b { color: var(--navy); }
+
+    .builder-list {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      max-height: 300px;
+      overflow-y: auto;
+      background: #ffffff;
+    }
+
+    .builder-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.45rem 0.75rem;
+      border-bottom: 1px solid var(--line-soft);
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .builder-row:last-child { border-bottom: 0; }
+    .builder-row:hover { background: #f8fafc; }
+    .builder-row input { width: 16px; height: 16px; accent-color: var(--green); flex-shrink: 0; }
+    .builder-row .b-name { font-weight: 700; color: var(--navy); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .builder-row.is-off { display: none; }
+
+    .publish {
+      margin-top: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .publish-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 0.7rem 0.9rem;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .publish-head code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--navy);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 0.2rem 0.45rem;
+      border-radius: 6px;
+    }
+
+    .publish-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .publish pre {
+      margin: 0;
+      padding: 0.9rem;
+      background: var(--navy);
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      line-height: 1.55;
+      max-height: 170px;
+      overflow: auto;
+      white-space: pre;
+    }
+
+    .publish-note {
+      padding: 0.7rem 0.9rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    .publish-note b { color: var(--navy); }
+
+    .marks-table {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      max-height: 340px;
+      overflow-y: auto;
+    }
+
+    .marks-head, .marks-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px 110px;
+      gap: 0.75rem;
+      align-items: center;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    .marks-head {
+      position: sticky;
+      top: 0;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      z-index: 1;
+    }
+
+    .marks-row { border-bottom: 1px solid var(--line-soft); }
+    .marks-row:last-child { border-bottom: 0; }
+
+    .marks-row .b-name { font-weight: 700; color: var(--navy); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .marks-row .b-track { color: var(--muted); font-size: 0.75rem; font-weight: 600; }
+    .marks-row input { width: 100%; text-align: right; padding: 0.35rem 0.5rem; font-variant-numeric: tabular-nums; }
+
+    .empty-inline {
+      padding: 2rem 1rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* ---------------------------------------------------------------- */
+    /* Responsive                                                       */
+    /* ---------------------------------------------------------------- */
+
+    @media (max-width: 900px) {
+      .attendance-grid { grid-template-columns: 1fr; }
+      .session-list { max-height: 220px; }
+      .track-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .track-cell:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
+      .track-cell:nth-child(4) { border-top: 1px solid var(--line); }
+      .how { grid-template-columns: 1fr; }
+      .how-cell + .how-cell { border-left: 0; border-top: 1px solid var(--line); }
+    }
+
+    @media (max-width: 760px) {
+      .c-track, .c-num { display: none; }
+      th.c-track, th.c-num { display: none; }
+      .mobile-meta, .mobile-only { display: block; }
+      .mobile-only { margin-top: 0.4rem; }
+      .c-rank { width: 46px; }
+      thead th { padding: 0.6rem 0.75rem; }
+      tbody td { padding: 0.75rem; }
+      .sheet-head { padding: 1.25rem 1.1rem 1rem; }
+      .count-line, .table-note { padding-left: 1.1rem; padding-right: 1.1rem; }
+      .state-panel { padding: 2rem 1.1rem; }
+      .field-search input { width: 100%; }
+      .controls { width: 100%; }
+      .field-search { flex: 1 1 100%; }
+      .masthead { padding-bottom: 7rem; }
+      .masthead-actions { width: 100%; }
+      .masthead-actions .btn { flex: 1 1 auto; }
+      .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0; }
+      .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+      .stat:nth-child(3), .stat:nth-child(4) { padding-top: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+      .stat:nth-child(4) { padding-left: 1.5rem; }
+      .shell { margin-top: -4.5rem; }
+    }
+
+    @media (max-width: 560px) {
+      .marks-head, .marks-row { grid-template-columns: minmax(0, 1fr) 74px 74px; gap: 0.4rem; }
+      .c-rank { width: 38px; }
+      .c-sessions { width: 74px; }
+      .c-total { width: 74px; }
+      thead th { padding: 0.55rem 0.5rem; font-size: 0.64rem; letter-spacing: 0.03em; }
+      tbody td { padding: 0.65rem 0.5rem; }
+      .c-total .bar { width: 52px; }
+      .sessions-cell .sub { display: none; }
+      .mobile-meta { font-size: 0.7rem; }
+      .total { font-size: 1.02rem; }
+      .r1 .rank { font-size: 1.5rem; }
+      .track-grid { grid-template-columns: 1fr; }
+      .track-cell + .track-cell { border-left: 0; border-top: 1px solid var(--line); }
+      .dialog-body { padding: 1.1rem; }
+      .dialog-head { padding: 1.1rem; }
+      .tabs { padding: 0 0.6rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      tbody tr { animation: none; }
+      * { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-bar" id="demoBar" hidden>
+    <span><strong>Sample data.</strong> These builders are fictional, shown to preview the table.</span>
+    <a href="leaderboard.html">Open the real table</a>
+  </div>
+
+  <div class="top-bar">
+    FACULTY OF TECHNOLOGY MUSLIM STUDENTS' ASSOCIATION (FATEMSA) &bull; <span>MTS 3.0 INCUBATOR</span>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="home-link" href="index.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        Bootcamp home
+      </a>
+
+      <div class="masthead-main">
+        <div>
+          <p class="kicker">MTS Bootcamp '26</p>
+          <h1>Cohort standings</h1>
+          <p class="lede">Attendance, weekly projects and activeness for every builder in the 2026 cohort. TAs log the sessions; the table scores itself.</p>
+        </div>
+        <div class="masthead-actions">
+          <button class="btn btn-accent" id="standingBtn" type="button">Find my standing</button>
+          <button class="btn btn-ghost" id="taBtn" type="button">TA console</button>
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat">
+          <div class="stat-value" id="statBuilders">&mdash;</div>
+          <div class="stat-label">Builders admitted</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="statSessions">&mdash;</div>
+          <div class="stat-label">Sessions logged</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="statCheckins">&mdash;</div>
+          <div class="stat-label">Check-ins recorded</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="statTop">&mdash;</div>
+          <div class="stat-label">Leading score</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="sheet" aria-labelledby="tableTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 id="tableTitle">All builders</h2>
+          <p class="sheet-meta">
+            <span id="metaLine">Loading the latest data&hellip;</span>
+            <button class="linkish" id="reloadBtn" type="button">Refresh</button>
+          </p>
+        </div>
+        <div class="controls">
+          <div class="field-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="text" id="searchInput" placeholder="Search builders" autocomplete="off" aria-label="Search builders by name" />
+          </div>
+          <div class="chips" id="trackChips" role="group" aria-label="Filter by track"></div>
+        </div>
+      </div>
+
+      <div class="count-line" id="countLine" aria-live="polite">Loading&hellip;</div>
+
+      <div class="table-wrap" id="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="c-rank"><button type="button" data-sort="rank">Rank<span class="sort-mark" aria-hidden="true"></span></button></th>
+              <th><button type="button" data-sort="name">Builder<span class="sort-mark" aria-hidden="true"></span></button></th>
+              <th class="c-track"><button type="button" data-sort="track">Track<span class="sort-mark" aria-hidden="true"></span></button></th>
+              <th class="c-sessions"><button type="button" data-sort="attendanceCount">Sessions<span class="sort-mark" aria-hidden="true"></span></button></th>
+              <th class="c-num"><button type="button" data-sort="projectPts">Projects<span class="sort-mark" aria-hidden="true"></span></button></th>
+              <th class="c-num"><button type="button" data-sort="activenessPts">Activeness<span class="sort-mark" aria-hidden="true"></span></button></th>
+              <th class="c-total"><button type="button" data-sort="total">Total<span class="sort-mark" aria-hidden="true"></span></button></th>
+            </tr>
+          </thead>
+          <tbody id="boardBody">
+            <tr><td colspan="7" class="empty-inline">Loading the table&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="statePanel" hidden></div>
+
+      <p class="table-note">
+        Attendance is logged by TAs from each session's Meet list. Projects and activeness are entered after reviews. Everything updates within a minute of a commit.
+        <span class="mobile-only">Under each name: proj = project points, act = activeness points.</span>
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="trackTitle">
+      <div class="section-head">
+        <h2 id="trackTitle">Track standings</h2>
+        <p>Average points per builder</p>
+      </div>
+      <div class="track-grid" id="trackGrid"></div>
+    </section>
+
+    <section class="section" aria-labelledby="howTitle">
+      <div class="section-head">
+        <h2 id="howTitle">How points work</h2>
+        <p>12 sessions &bull; 36 attendance points available</p>
+      </div>
+      <div class="how">
+        <div class="how-cell">
+          <h3>Live session <span>+3</span></h3>
+          <p>Every Saturday and Sunday session counts. Check-in lists are closed after the class ends.</p>
+        </div>
+        <div class="how-cell">
+          <h3>Weekly project <span>TA</span></h3>
+          <p>Milestones and the capstone, marked by the track lead after each review.</p>
+        </div>
+        <div class="how-cell">
+          <h3>Activeness <span>+5</span></h3>
+          <p>Weekly participation: questions, build logs, helping others in the track group.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h2>Questions about your points?</h2>
+        <p>Talk to your track lead first. For everything else, reach the coordination team.</p>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+2347063517865">Coordinator &middot; 0706 351 7865</a>
+        <a href="tel:+2348142335693">Technical lead &middot; 0814 233 5693</a>
+        <a href="index.html">Bootcamp home</a>
+        <a href="https://github.com/mechseiko/FATEMSA-MTS-BOOTCAMP-TRACK/blob/main/README.md" id="guideLink">TA setup guide</a>
+      </div>
+    </div>
+  </footer>
+  <div class="copyright">
+    &copy; 2026 Faculty of Technology Muslim Students' Association (FATEMSA) &bull; Obafemi Awolowo University, Ile-Ife
+  </div>
+
+  <!-- Find my standing -->
+  <dialog id="standingDialog" aria-labelledby="standingTitle">
+    <div class="dialog-head">
+      <div>
+        <h2 id="standingTitle">Find your standing</h2>
+        <p>Enter the email address you registered with.</p>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Close">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <form class="lookup" id="standingForm">
+        <input type="email" id="standingEmail" placeholder="you@example.com" autocomplete="email" required aria-label="Registered email" />
+        <button class="btn btn-primary" type="submit">Show my points</button>
+      </form>
+      <p class="hint" id="lookupHint">Your email is hashed in this browser. It never leaves this page.</p>
+      <div id="standingResult" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <!-- TA console -->
+  <dialog id="taDialog" class="wide" aria-labelledby="taTitle">
+    <div class="dialog-head">
+      <div>
+        <h2 id="taTitle">TA console</h2>
+        <p id="repoLine">Publishing to the bootcamp repository.</p>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Close">&times;</button>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="TA console sections">
+      <button class="tab" type="button" role="tab" id="tab-roster" aria-controls="panel-roster" aria-selected="true">Roster</button>
+      <button class="tab" type="button" role="tab" id="tab-attendance" aria-controls="panel-attendance" aria-selected="false">Attendance</button>
+      <button class="tab" type="button" role="tab" id="tab-marks" aria-controls="panel-marks" aria-selected="false">Projects &amp; activeness</button>
+    </div>
+
+    <div class="dialog-body">
+      <section id="panel-roster" role="tabpanel" aria-labelledby="tab-roster">
+        <p class="panel-lede">Paste the admitted list exactly as it came from admissions: <b>email, name, track</b> per row. Each email is turned into an anonymous id in your browser before anything is published, so the public repo never holds student emails.</p>
+        <label class="field-label" for="rosterInput">Admissions CSV</label>
+        <textarea id="rosterInput" rows="5" spellcheck="false" placeholder="aisha@example.com, Aisha Ibrahim, AI/ML"></textarea>
+        <div class="row-actions">
+          <button class="btn btn-primary" type="button" id="rosterPreviewBtn">Preview roster</button>
+          <span class="preview-line" id="rosterHint">A header row is optional. Commas or tabs both work.</span>
+        </div>
+        <div id="rosterPreview"></div>
+        <div id="rosterOutput"></div>
+      </section>
+
+      <section id="panel-attendance" role="tabpanel" aria-labelledby="tab-attendance" hidden>
+        <p class="panel-lede">Pick the session, tick everyone who was in the Meet, then publish. The file lists builder ids, so no emails appear in the repo.</p>
+        <div class="attendance-grid">
+          <div>
+            <div class="mini-title">Session</div>
+            <div class="session-list" id="sessionPicker"></div>
+          </div>
+          <div>
+            <div class="checkin-toolbar">
+              <input type="text" id="builderSearch" placeholder="Search builders" autocomplete="off" aria-label="Search builders" />
+              <button class="btn btn-quiet" type="button" id="selectAllBtn">Select all</button>
+              <button class="btn btn-quiet" type="button" id="clearBtn">Clear</button>
+            </div>
+            <div class="checkin-meta">
+              <span id="checkinCount">0 selected</span>
+              <span id="checkinSession"></span>
+            </div>
+            <div class="builder-list" id="builderList"></div>
+            <div class="row-actions">
+              <button class="btn btn-primary" type="button" id="attendanceGenerateBtn">Generate attendance file</button>
+              <span class="preview-line" id="attendanceHint">Each tick is worth 3 points.</span>
+            </div>
+            <div id="attendanceOutput"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-marks" role="tabpanel" aria-labelledby="tab-marks" hidden>
+        <p class="panel-lede">Enter the points each builder earned for projects and weekly activeness. Leave a field at 0 if nothing has been marked yet. Generate the file, then commit it.</p>
+        <div id="marksTable" class="marks-table"></div>
+        <div class="row-actions">
+          <button class="btn btn-primary" type="button" id="marksGenerate">Generate marks file</button>
+          <span class="preview-line" id="marksHint">Saves every builder at once.</span>
+        </div>
+        <div id="marksOutput"></div>
+      </section>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const TRACKS = ['Hardware', 'AI/ML', 'Product Design', 'Web'];
+      const TRACK_ALIASES = {
+        hardware: 'Hardware', 'hardware & iot': 'Hardware', 'hardware and iot': 'Hardware', iot: 'Hardware',
+        'ai/ml': 'AI/ML', ai: 'AI/ML', aiml: 'AI/ML', ml: 'AI/ML', 'ai & machine learning': 'AI/ML', 'machine learning': 'AI/ML',
+        'product design': 'Product Design', 'product design (cad)': 'Product Design', product: 'Product Design', cad: 'Product Design',
+        web: 'Web', 'web & software': 'Web', software: 'Web',
+      };
+
+      const state = {
+        demo: false,
+        data: null,
+        filter: 'ALL',
+        query: '',
+        sort: { key: 'rank', dir: 1 },
+        highlight: null,
+        attendance: { sessionId: null, selected: new Set() },
+        rosterDraft: null,
+        generated: new Set(),
+      };
+
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+      /* -------------------------------------------------------------- */
+      /* Utilities                                                      */
+      /* -------------------------------------------------------------- */
+
+      function esc(value) {
+        return String(value).replace(/[&<>"']/g, (char) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+        }[char]));
+      }
+
+      function fmt(value) {
+        const number = Number(value) || 0;
+        return Number.isInteger(number) ? String(number) : number.toFixed(1);
+      }
+
+      function fmtDate(iso) {
+        try {
+          return new Date(iso).toLocaleString('en-GB', {
+            day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
+          });
+        } catch (error) {
+          return 'just now';
+        }
+      }
+
+      function fmtSessionDate(date) {
+        return new Date(`${date}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+      }
+
+      function trackClass(track) {
+        if (track === 'Hardware') return 't-hardware';
+        if (track === 'AI/ML') return 't-ai';
+        if (track === 'Product Design') return 't-product';
+        if (track === 'Web') return 't-web';
+        return 't-other';
+      }
+
+      function normalizeTrack(raw) {
+        const key = String(raw || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        return TRACK_ALIASES[key] || (key ? String(raw).trim() : 'Unassigned');
+      }
+
+      function normalizeEmail(email) {
+        return String(email || '').trim().toLowerCase();
+      }
+
+      async function hashEmail(email) {
+        if (!window.crypto || !window.crypto.subtle) {
+          throw new Error('Hashing needs a secure page (https:// or localhost).');
+        }
+        const bytes = new TextEncoder().encode(normalizeEmail(email));
+        const digest = await crypto.subtle.digest('SHA-256', bytes);
+        return Array.from(new Uint8Array(digest))
+          .map((byte) => byte.toString(16).padStart(2, '0'))
+          .join('')
+          .slice(0, 16);
+      }
+
+      function parseCsv(text) {
+        const rows = [];
+        let row = [];
+        let field = '';
+        let quoted = false;
+        for (let i = 0; i < text.length; i += 1) {
+          const char = text[i];
+          if (quoted) {
+            if (char === '"') {
+              if (text[i + 1] === '"') { field += '"'; i += 1; } else { quoted = false; }
+            } else {
+              field += char;
+            }
+          } else if (char === '"') {
+            quoted = true;
+          } else if (char === ',' || char === '\t') {
+            row.push(field); field = '';
+          } else if (char === '\n') {
+            row.push(field); rows.push(row); row = []; field = '';
+          } else if (char !== '\r') {
+            field += char;
+          }
+        }
+        if (field.length || row.length) { row.push(field); rows.push(row); }
+        return rows;
+      }
+
+      function csvCell(value) {
+        const text = String(value == null ? '' : value);
+        return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+      }
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (error) {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          let ok = false;
+          try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+          area.remove();
+          return ok;
+        }
+      }
+
+      function downloadText(filename, text) {
+        const blob = new Blob([text], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      /* -------------------------------------------------------------- */
+      /* Repository coordinates for the commit links                    */
+      /* -------------------------------------------------------------- */
+
+      function repoInfo() {
+        const params = new URLSearchParams(location.search);
+        const override = params.get('repo');
+        if (override && override.includes('/')) {
+          const [owner, repo] = override.split('/');
+          return { owner, repo, branch: params.get('branch') || 'main' };
+        }
+
+        let owner = 'mechseiko';
+        let repo = 'FATEMSA-MTS-BOOTCAMP-TRACK';
+        const host = location.hostname;
+
+        if (host.endsWith('.github.io')) {
+          owner = host.split('.')[0];
+          const segment = location.pathname.split('/').filter(Boolean)[0];
+          if (segment && segment !== 'index.html' && segment !== 'leaderboard.html' && segment !== 'data') {
+            repo = segment;
+          } else {
+            repo = `${owner}.github.io`;
+          }
+        }
+
+        return { owner, repo, branch: params.get('branch') || 'main' };
+      }
+
+      const REPO = repoInfo();
+
+      function newFileUrl(path, content, message) {
+        const query = `filename=${encodeURIComponent(path)}&value=${encodeURIComponent(content)}&message=${encodeURIComponent(message)}`;
+        return `https://github.com/${REPO.owner}/${REPO.repo}/new/${REPO.branch}?${query}`;
+      }
+
+      function editFileUrl(path) {
+        return `https://github.com/${REPO.owner}/${REPO.repo}/edit/${REPO.branch}/${path}`;
+      }
+
+      /* -------------------------------------------------------------- */
+      /* Loading + rendering                                            */
+      /* -------------------------------------------------------------- */
+
+      async function load() {
+        const file = state.demo ? 'data/demo/leaderboard.demo.json' : 'data/leaderboard.json';
+        try {
+          const response = await fetch(`${file}?v=${Date.now()}`, { cache: 'no-store' });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          state.data = await response.json();
+          render();
+        } catch (error) {
+          renderLoadError(error);
+        }
+      }
+
+      function renderLoadError(error) {
+        $('#countLine').textContent = 'The data file did not load.';
+        $('#boardBody').innerHTML = '';
+        $('#tableWrap').hidden = true;
+        const panel = $('#statePanel');
+        panel.hidden = false;
+        panel.innerHTML = `
+          <div class="state-panel">
+            <h3>The standings file could not be loaded</h3>
+            <p>The page asked for <code>${esc(state.demo ? 'data/demo/leaderboard.demo.json' : 'data/leaderboard.json')}</code> and got ${esc(error.message)}.</p>
+            <div class="notice notice-warn">
+              If you opened this file straight from disk, serve the folder over HTTP instead
+              (for example <code>python -m http.server</code>). On GitHub Pages this normally
+              means the first build has not run yet.
+            </div>
+            <div class="state-actions">
+              <button class="btn btn-primary" type="button" id="errorRetry">Try again</button>
+              <button class="btn btn-quiet" type="button" data-open-console>Open TA console</button>
+            </div>
+          </div>`;
+        $('#errorRetry').addEventListener('click', load);
+        wireConsoleButtons(panel);
+      }
+
+      function render() {
+        const data = state.data;
+        const students = data.students || [];
+
+        $('#statBuilders').textContent = data.stats.builders;
+        $('#statSessions').innerHTML = `${data.stats.sessionsHeld}<small>/${data.totalSessions}</small>`;
+        $('#statCheckins').textContent = data.stats.checkins;
+        $('#statTop').innerHTML = `${fmt(data.stats.topScore)}<small>pts</small>`;
+        $('#metaLine').textContent = students.length
+          ? `Updated ${fmtDate(data.generatedAt)}`
+          : 'Waiting for the first roster import';
+
+        renderChips();
+        renderTable();
+        renderTracks();
+        renderCount();
+
+        $('#tableWrap').hidden = students.length === 0;
+        $('#statePanel').hidden = students.length !== 0;
+        $('.sheet').classList.toggle('is-empty', students.length === 0);
+        if (!students.length) renderEmptyState();
+
+        const guide = $('#guideLink');
+        if (guide) guide.href = `https://github.com/${REPO.owner}/${REPO.repo}/blob/${REPO.branch}/README.md`;
+
+        if (new URLSearchParams(location.search).get('console') === '1' && !$('#taDialog').open) {
+          openConsole();
+        }
+      }
+
+      function renderChips() {
+        const students = state.data.students || [];
+        const counts = new Map();
+        for (const student of students) counts.set(student.track, (counts.get(student.track) || 0) + 1);
+
+        const present = TRACKS.concat([...counts.keys()].filter((track) => !TRACKS.includes(track)))
+          .filter((track) => counts.has(track));
+
+        const options = [{ key: 'ALL', label: 'All', count: students.length }]
+          .concat(present.map((track) => ({ key: track, label: track, count: counts.get(track) })));
+
+        $('#trackChips').innerHTML = options.map((option) => `
+          <button class="chip" type="button" data-track="${esc(option.key)}"
+            aria-pressed="${state.filter === option.key}">
+            ${esc(option.label)}<span class="chip-count">${option.count}</span>
+          </button>`).join('');
+      }
+
+      function visibleStudents() {
+        const needle = state.query.trim().toLowerCase();
+        return (state.data.students || []).filter((student) => {
+          if (state.filter !== 'ALL' && student.track !== state.filter) return false;
+          if (needle && !student.name.toLowerCase().includes(needle)) return false;
+          return true;
+        });
+      }
+
+      function sortedStudents(students) {
+        const { key, dir } = state.sort;
+        return students.slice().sort((a, b) => {
+          if (key === 'name' || key === 'track') {
+            return a[key].localeCompare(b[key]) * dir;
+          }
+          if (key === 'rank') return (a.rank - b.rank) * dir;
+          return ((a[key] || 0) - (b[key] || 0)) * dir || a.rank - b.rank;
+        });
+      }
+
+      function renderTable() {
+        const students = sortedStudents(visibleStudents());
+        const maxTotal = Math.max(1, ...(state.data.students || []).map((student) => student.total));
+        const body = $('#boardBody');
+
+        if (!students.length) {
+          body.innerHTML = `<tr><td colspan="7" class="empty-inline">
+            No builder matches this filter. <button class="linkish" type="button" id="resetFilters">Clear filters</button>
+          </td></tr>`;
+          const reset = $('#resetFilters');
+          if (reset) reset.addEventListener('click', () => {
+            state.filter = 'ALL';
+            state.query = '';
+            $('#searchInput').value = '';
+            renderChips(); renderTable(); renderCount();
+          });
+          return;
+        }
+
+        body.innerHTML = students.map((student, index) => rowHtml(student, index, maxTotal)).join('');
+
+        $$('#boardBody tr').forEach((row) => {
+          if (row.dataset.id && row.dataset.id === state.highlight) row.classList.add('is-found');
+        });
+      }
+
+      function rowHtml(student, index, maxTotal) {
+        const width = Math.max(3, Math.round((student.total / maxTotal) * 100));
+        const rankClass = student.rank <= 3 ? ` r${student.rank}` : '';
+        const mobileMeta = `${esc(student.track)} &middot; ${fmt(student.projectPts)} proj &middot; ${fmt(student.activenessPts)} act`;
+        return `
+          <tr class="rank-row${rankClass}" data-id="${esc(student.id)}" style="--i:${Math.min(index, 12)}">
+            <td class="c-rank"><span class="rank">${student.rank}</span></td>
+            <td class="c-name">
+              <div class="name">${esc(student.name)}</div>
+              <div class="mobile-meta">${mobileMeta}</div>
+            </td>
+            <td class="c-track"><span class="tag ${trackClass(student.track)}">${esc(student.track)}</span></td>
+            <td class="c-sessions">
+              <span class="sessions-cell">
+                <span class="num">${student.attendanceCount}</span><span class="dim"> / ${state.data.totalSessions}</span>
+                <span class="sub">+${fmt(student.attendancePts)} pts</span>
+              </span>
+            </td>
+            <td class="c-num"><span class="num-cell${student.projectPts ? '' : ' is-zero'}">${fmt(student.projectPts)}</span></td>
+            <td class="c-num"><span class="num-cell${student.activenessPts ? '' : ' is-zero'}">${fmt(student.activenessPts)}</span></td>
+            <td class="c-total">
+              <span class="total">${fmt(student.total)}</span>
+              <span class="bar"><i style="width:${width}%"></i></span>
+            </td>
+          </tr>`;
+      }
+
+      function renderCount() {
+        const total = (state.data.students || []).length;
+        const shown = visibleStudents().length;
+        const parts = [];
+        parts.push(shown === total ? `${total} builder${total === 1 ? '' : 's'}` : `${shown} of ${total} builders`);
+        if (state.data.stats.sessionsHeld) {
+          parts.push(`${state.data.stats.sessionsHeld} of ${state.data.totalSessions} sessions logged`);
+        }
+        if (state.query.trim()) parts.push(`matching "${state.query.trim()}"`);
+        $('#countLine').textContent = parts.join(' \u00b7 ');
+      }
+
+      function renderTracks() {
+        const tracks = state.data.tracks || [];
+        const grid = $('#trackGrid');
+
+        if (!tracks.length) {
+          grid.innerHTML = '';
+          return;
+        }
+
+        const maxAverage = Math.max(1, ...tracks.map((track) => track.average));
+        grid.innerHTML = tracks.map((track) => `
+          <div class="track-cell">
+            <div class="track-name">${esc(track.name)}</div>
+            <div class="track-avg">${fmt(track.average)}<small>avg pts</small></div>
+            <div class="track-bar"><i style="width:${Math.round((track.average / maxAverage) * 100)}%"></i></div>
+            <div class="track-foot">
+              ${track.leader ? `Top: <b>${esc(track.leader.name)}</b> &middot; ${fmt(track.leader.total)} pts` : 'No builders yet'}
+              <br>${track.builders} builder${track.builders === 1 ? '' : 's'} &middot; ${fmt(track.points)} pts total
+            </div>
+          </div>`).join('');
+      }
+
+      function renderEmptyState() {
+        const panel = $('#statePanel');
+        panel.innerHTML = `
+          <div class="state-panel">
+            <h3>The roster has not been imported yet</h3>
+            <p>This table is built from the files in the bootcamp repository, so it fills itself as soon as the first data lands. No Google Sheet, no separate dashboard.</p>
+            <ol class="steps">
+              <li><span class="step-num">1</span><span><b>Import the admitted list.</b> TA console &rarr; Roster. Emails are hashed in the browser, so nothing personal is published.</span></li>
+              <li><span class="step-num">2</span><span><b>Log each session.</b> Tick the builders who joined the Meet and publish the attendance file.</span></li>
+              <li><span class="step-num">3</span><span><b>Let the table rebuild.</b> GitHub rebuilds it after every commit, usually inside a minute.</span></li>
+            </ol>
+            <div class="state-actions">
+              <button class="btn btn-primary" type="button" data-open-console>Open TA console</button>
+              <a class="btn btn-quiet" href="?demo=1">Preview with sample data</a>
+            </div>
+            <p class="state-foot small muted">Track leads can read the <a href="https://github.com/${REPO.owner}/${REPO.repo}/blob/${REPO.branch}/README.md">setup notes</a> before they start.</p>
+          </div>`;
+        wireConsoleButtons(panel);
+      }
+
+      /* -------------------------------------------------------------- */
+      /* Events                                                         */
+      /* -------------------------------------------------------------- */
+
+      function wireConsoleButtons(root = document) {
+        $$('[data-open-console]', root).forEach((button) => {
+          button.addEventListener('click', openConsole);
+        });
+      }
+
+      function bindEvents() {
+        $('#searchInput').addEventListener('input', (event) => {
+          state.query = event.target.value;
+          renderTable();
+          renderCount();
+        });
+
+        $('#trackChips').addEventListener('click', (event) => {
+          const chip = event.target.closest('[data-track]');
+          if (!chip) return;
+          state.filter = chip.dataset.track;
+          renderChips();
+          renderTable();
+          renderCount();
+        });
+
+        $$('thead [data-sort]').forEach((button) => {
+          button.addEventListener('click', () => {
+            const key = button.dataset.sort;
+            if (state.sort.key === key) {
+              state.sort.dir *= -1;
+            } else {
+              state.sort = { key, dir: key === 'rank' || key === 'name' || key === 'track' ? 1 : -1 };
+            }
+            renderTable();
+            updateSortMarks();
+          });
+        });
+
+        $('#reloadBtn').addEventListener('click', load);
+        $('#standingBtn').addEventListener('click', () => {
+          $('#standingResult').innerHTML = '';
+          $('#standingEmail').value = '';
+          $('#lookupHint').textContent = state.demo
+            ? 'Preview mode: try aisha.ibrahim@example.com to see a result.'
+            : 'Your email is hashed in this browser. It never leaves this page.';
+          const dialog = $('#standingDialog');
+          if (!dialog.open) dialog.showModal();
+          setTimeout(() => $('#standingEmail').focus(), 50);
+        });
+        $('#taBtn').addEventListener('click', openConsole);
+
+        $('#standingForm').addEventListener('submit', submitStanding);
+        $('#standingResult').addEventListener('click', (event) => {
+          if (event.target.closest('[data-find-in-table]')) {
+            $('#standingDialog').close();
+            focusStudent(event.target.closest('[data-find-in-table]').dataset.findInTable);
+          }
+        });
+
+        $$('dialog [data-close]').forEach((button) => {
+          button.addEventListener('click', () => button.closest('dialog').close());
+        });
+
+        $$('#taDialog .tab').forEach((tab) => {
+          tab.addEventListener('click', () => switchTab(tab.id.replace('tab-', '')));
+        });
+
+        $('#rosterPreviewBtn').addEventListener('click', previewRoster);
+        $('#selectAllBtn').addEventListener('click', () => setAllVisible(true));
+        $('#clearBtn').addEventListener('click', () => setAllVisible(false));
+        $('#attendanceGenerateBtn').addEventListener('click', generateAttendance);
+        $('#marksGenerate').addEventListener('click', generateMarks);
+        $('#builderSearch').addEventListener('input', filterBuilderList);
+        $('#builderList').addEventListener('change', updateCheckinCount);
+
+        updateSortMarks();
+        wireConsoleButtons(document);
+      }
+
+      function updateSortMarks() {
+        $$('thead [data-sort]').forEach((button) => {
+          const mark = $('.sort-mark', button);
+          mark.textContent = button.dataset.sort === state.sort.key
+            ? (state.sort.dir === 1 ? '\u2191' : '\u2193')
+            : '';
+        });
+        $$('thead th').forEach((th) => th.removeAttribute('aria-sort'));
+        const active = $(`thead [data-sort="${state.sort.key}"]`);
+        if (active) {
+          active.closest('th').setAttribute('aria-sort', state.sort.dir === 1 ? 'ascending' : 'descending');
+        }
+      }
+
+      function focusStudent(id) {
+        const student = (state.data.students || []).find((item) => item.id === id);
+        if (student) {
+          const needle = state.query.trim().toLowerCase();
+          if (state.filter !== 'ALL' && state.filter !== student.track) state.filter = 'ALL';
+          if (needle && !student.name.toLowerCase().includes(needle)) {
+            state.query = '';
+            $('#searchInput').value = '';
+          }
+          renderChips();
+          renderCount();
+        }
+
+        state.highlight = id;
+        renderTable();
+        const row = document.querySelector(`#boardBody tr[data-id="${CSS.escape(id)}"]`);
+        if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      /* -------------------------------------------------------------- */
+      /* Find my standing                                               */
+      /* -------------------------------------------------------------- */
+
+      async function submitStanding(event) {
+        event.preventDefault();
+        const result = $('#standingResult');
+        const email = $('#standingEmail').value.trim();
+        if (!email) return;
+
+        result.innerHTML = '<p class="hint">Checking the roster&hellip;</p>';
+
+        let id;
+        try {
+          id = await hashEmail(email);
+        } catch (error) {
+          result.innerHTML = `<div class="notice notice-error">${esc(error.message)}</div>`;
+          return;
+        }
+
+        const students = state.data.students || [];
+        const student = students.find((item) => item.id === id);
+
+        if (!student) {
+          result.innerHTML = `
+            <div class="notice notice-error">
+              That email is not in the roster yet. Use the address you registered with, or ask your track lead to confirm it.
+            </div>`;
+          return;
+        }
+
+        const ahead = students.find((item) => item.rank === student.rank - 1);
+        const gap = ahead ? Math.round((ahead.total - student.total) * 10) / 10 : 0;
+        const behind = Math.max(0, students.length - student.rank);
+
+        let foot;
+        if (!ahead) {
+          foot = 'You are leading the cohort. Keep the streak going.';
+        } else if (gap === 0) {
+          foot = `Level on points with ${esc(ahead.name)}. The tie-break is attendance.`;
+        } else {
+          foot = `${fmt(gap)} point${gap === 1 ? '' : 's'} behind ${esc(ahead.name)}.`;
+        }
+
+        result.innerHTML = `
+          <div class="result">
+            <div class="result-head">
+              <div>
+                <div class="result-rank">#${student.rank}<small>${esc(student.track)}</small></div>
+                <div class="name" style="margin-top:.35rem">${esc(student.name)}</div>
+              </div>
+              <div class="result-total">${fmt(student.total)}<small>total points</small></div>
+            </div>
+            <table class="breakdown">
+              <tr><td>Attendance &middot; ${student.attendanceCount} of ${state.data.totalSessions} sessions</td><td>+${fmt(student.attendancePts)}</td></tr>
+              <tr><td>Projects</td><td>${fmt(student.projectPts)}</td></tr>
+              <tr><td>Activeness</td><td>${fmt(student.activenessPts)}</td></tr>
+              <tr><td><strong>Total</strong></td><td><strong>${fmt(student.total)}</strong></td></tr>
+            </table>
+            <div class="result-foot">
+              <span>${foot}${behind ? ` ${behind} builder${behind === 1 ? '' : 's'} behind you.` : ''}</span>
+              <button class="linkish" type="button" data-find-in-table="${esc(student.id)}">Show me in the table</button>
+            </div>
+          </div>`;
+      }
+
+      /* -------------------------------------------------------------- */
+      /* TA console                                                     */
+      /* -------------------------------------------------------------- */
+
+      function openConsole() {
+        if (!state.data) return;
+        const dialog = $('#taDialog');
+        $('#repoLine').innerHTML = `Publishing to <code>${esc(REPO.owner)}/${esc(REPO.repo)}</code> &middot; branch ${esc(REPO.branch)}`;
+        renderSessionPicker();
+        renderBuilderList();
+        renderMarksTable();
+        if (!dialog.open) dialog.showModal();
+        switchTab('roster');
+      }
+
+      function switchTab(name) {
+        $$('#taDialog .tab').forEach((tab) => {
+          const active = tab.id === `tab-${name}`;
+          tab.setAttribute('aria-selected', String(active));
+        });
+        ['roster', 'attendance', 'marks'].forEach((key) => {
+          $(`#panel-${key}`).hidden = key !== name;
+        });
+      }
+
+      /* Roster ------------------------------------------------------- */
+
+      async function previewRoster() {
+        const text = $('#rosterInput').value;
+        const preview = $('#rosterPreview');
+        const output = $('#rosterOutput');
+        output.innerHTML = '';
+
+        if (!text.trim()) {
+          preview.innerHTML = '<div class="notice notice-warn">Paste the admissions list first.</div>';
+          return;
+        }
+
+        const rows = parseCsv(text)
+          .map((cells) => cells.map((cell) => cell.trim()))
+          .filter((cells) => cells.length && cells.some(Boolean))
+          .filter((cells) => !cells[0].startsWith('#'));
+
+        if (!rows.length) {
+          preview.innerHTML = '<div class="notice notice-warn">No rows found in that CSV.</div>';
+          return;
+        }
+
+        let columns = { email: 0, name: 1, track: 2 };
+        const header = rows[0].map((cell) => cell.toLowerCase());
+        const looksLikeHeader = !rows[0].some((cell) => cell.includes('@'))
+          && (header.some((cell) => cell.includes('mail')) || header.includes('name') || header.includes('track'));
+        if (looksLikeHeader) {
+          const emailAt = header.findIndex((cell) => cell.includes('mail'));
+          const nameAt = header.findIndex((cell) => cell.includes('name'));
+          const trackAt = header.findIndex((cell) => cell.includes('track'));
+          if (emailAt === -1 || nameAt === -1 || trackAt === -1) {
+            preview.innerHTML = '<div class="notice notice-warn">The header row needs an email, a name and a track column.</div>';
+            return;
+          }
+          columns = { email: emailAt, name: nameAt, track: trackAt };
+          rows.shift();
+        }
+
+        const problems = [];
+        const entries = [];
+        const seen = new Set();
+
+        for (const [index, cells] of rows.entries()) {
+          const email = normalizeEmail(cells[columns.email]);
+          const name = (cells[columns.name] || '').trim();
+          const track = normalizeTrack(cells[columns.track]);
+
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            problems.push(`Row ${index + 1}: "${cells[columns.email] || ''}" is not an email.`);
+            continue;
+          }
+          if (!name) {
+            problems.push(`Row ${index + 1}: ${email} has no name.`);
+            continue;
+          }
+          if (seen.has(email)) {
+            problems.push(`Row ${index + 1}: ${email} appears twice.`);
+            continue;
+          }
+          seen.add(email);
+          entries.push({ email, name, track });
+        }
+
+        if (!entries.length) {
+          preview.innerHTML = `<div class="notice notice-error">No usable rows. ${esc(problems[0] || '')}</div>`;
+          return;
+        }
+
+        const hashed = await Promise.all(entries.map(async (entry) => ({
+          ...entry,
+          id: await hashEmail(entry.email),
+        })));
+
+        state.rosterDraft = hashed;
+
+        const counts = new Map();
+        for (const entry of hashed) counts.set(entry.track, (counts.get(entry.track) || 0) + 1);
+        const summary = [...counts.entries()].map(([track, count]) => `${count} ${track}`).join(' &middot; ');
+
+        preview.innerHTML = `
+          <div class="notice notice-info">
+            <b>${hashed.length} builder${hashed.length === 1 ? '' : 's'} ready.</b> ${summary}.
+          </div>
+          ${problems.length ? `<ul class="problems">${problems.slice(0, 6).map((problem) => `<li>${esc(problem)}</li>`).join('')}${problems.length > 6 ? `<li>and ${problems.length - 6} more&hellip;</li>` : ''}</ul>` : ''}`;
+
+        const rowsOut = hashed
+          .slice()
+          .sort((a, b) => a.track.localeCompare(b.track) || a.name.localeCompare(b.name))
+          .map((entry) => [entry.id, csvCell(entry.name), csvCell(entry.track)].join(','));
+
+        const content = [
+          '# MTS Bootcamp \'26 roster - generated from the admissions list.',
+          '# Emails are hashed; do not paste addresses into this file.',
+          'id,name,track',
+          ...rowsOut,
+        ].join('\n');
+
+        showPublish('#rosterOutput', {
+          path: 'data/roster.csv',
+          content,
+          message: 'Import the MTS 26 roster',
+          exists: (state.data.students || []).length > 0,
+        });
+      }
+
+      /* Attendance --------------------------------------------------- */
+
+      function renderSessionPicker() {
+        const picker = $('#sessionPicker');
+        const sessions = state.data.sessions || [];
+        const selected = state.attendance.sessionId;
+
+        picker.innerHTML = sessions.map((session) => `
+          <button class="session-btn" type="button" data-session="${esc(session.id)}" aria-pressed="${session.id === selected}">
+            <span>${esc(session.short)}<small>${fmtSessionDate(session.date)}</small></span>
+            <span class="session-state${session.recorded ? ' logged' : ''}">
+              ${session.recorded ? `${session.checkins}` : 'not logged'}
+            </span>
+          </button>`).join('');
+
+        picker.onclick = (event) => {
+          const button = event.target.closest('[data-session]');
+          if (!button) return;
+          selectSession(button.dataset.session);
+        };
+
+        if (!selected && sessions.length) {
+          const next = sessions.find((session) => !session.recorded) || sessions[sessions.length - 1];
+          selectSession(next.id);
+        }
+      }
+
+      function selectSession(sessionId) {
+        state.attendance.sessionId = sessionId;
+        const selected = new Set();
+
+        for (const student of state.data.students || []) {
+          if ((student.sessions || []).includes(sessionId)) selected.add(student.id);
+        }
+        state.attendance.selected = selected;
+
+        $$('#sessionPicker [data-session]').forEach((button) => {
+          button.setAttribute('aria-pressed', String(button.dataset.session === sessionId));
+        });
+
+        const session = (state.data.sessions || []).find((item) => item.id === sessionId);
+        $('#checkinSession').textContent = session ? session.label : '';
+        $('#attendanceOutput').innerHTML = '';
+
+        renderBuilderList();
+      }
+
+      function renderBuilderList() {
+        const list = $('#builderList');
+        const students = (state.data.students || []).slice()
+          .sort((a, b) => a.name.localeCompare(b.name));
+
+        if (!students.length) {
+          list.innerHTML = '<div class="empty-inline">Import the roster first.</div>';
+          updateCheckinCount();
+          return;
+        }
+
+        list.innerHTML = students.map((student) => `
+          <label class="builder-row" data-name="${esc(student.name.toLowerCase())}">
+            <input type="checkbox" value="${esc(student.id)}" ${state.attendance.selected.has(student.id) ? 'checked' : ''} />
+            <span class="b-name">${esc(student.name)}</span>
+            <span class="tag ${trackClass(student.track)}">${esc(student.track)}</span>
+          </label>`).join('');
+
+        filterBuilderList();
+        updateCheckinCount();
+      }
+
+      function filterBuilderList() {
+        const needle = $('#builderSearch').value.trim().toLowerCase();
+        $$('#builderList .builder-row').forEach((row) => {
+          row.classList.toggle('is-off', Boolean(needle) && !row.dataset.name.includes(needle));
+        });
+      }
+
+      function updateCheckinCount() {
+        $$('#builderList input:checked').forEach((input) => state.attendance.selected.add(input.value));
+        $$('#builderList input:not(:checked)').forEach((input) => state.attendance.selected.delete(input.value));
+        const count = state.attendance.selected.size;
+        const total = (state.data.students || []).length;
+        $('#checkinCount').innerHTML = `<b>${count}</b> selected of ${total}`;
+      }
+
+      function setAllVisible(checked) {
+        $$('#builderList .builder-row').forEach((row) => {
+          if (row.classList.contains('is-off')) return;
+          const input = $('input', row);
+          input.checked = checked;
+        });
+        updateCheckinCount();
+      }
+
+      function generateAttendance() {
+        const sessionId = state.attendance.sessionId;
+        const output = $('#attendanceOutput');
+        if (!sessionId) {
+          output.innerHTML = '<div class="notice notice-warn">Pick a session first.</div>';
+          return;
+        }
+
+        const session = (state.data.sessions || []).find((item) => item.id === sessionId);
+        const selected = (state.data.students || [])
+          .filter((student) => state.attendance.selected.has(student.id))
+          .sort((a, b) => a.name.localeCompare(b.name));
+
+        if (!selected.length) {
+          output.innerHTML = '<div class="notice notice-warn">Nobody is ticked for this session yet.</div>';
+          return;
+        }
+
+        const content = [
+          `# ${session.label} - ${fmtSessionDate(session.date)}`,
+          `# ${selected.length} check-in${selected.length === 1 ? '' : 's'}, ${state.data.attendancePoints} points each`,
+          ...selected.map((student) => student.id),
+        ].join('\n');
+
+        showPublish('#attendanceOutput', {
+          path: `data/attendance/${sessionId}.csv`,
+          content,
+          message: `Attendance for ${session.short} (${session.date})`,
+          exists: Boolean(session.recorded),
+        });
+      }
+
+      /* Marks -------------------------------------------------------- */
+
+      function renderMarksTable() {
+        const table = $('#marksTable');
+        const students = (state.data.students || []).slice()
+          .sort((a, b) => a.name.localeCompare(b.name));
+
+        if (!students.length) {
+          table.innerHTML = '<div class="empty-inline">Import the roster first.</div>';
+          return;
+        }
+
+        table.innerHTML = `
+          <div class="marks-head">
+            <span>Builder</span><span style="text-align:right">Projects</span><span style="text-align:right">Activeness</span>
+          </div>
+          ${students.map((student) => `
+            <div class="marks-row">
+              <span>
+                <span class="b-name">${esc(student.name)}</span>
+                <span class="b-track"> ${esc(student.track)}</span>
+              </span>
+              <input type="number" min="0" step="1" inputmode="numeric" value="${student.projectPts}"
+                data-id="${esc(student.id)}" data-field="projects" aria-label="Project points for ${esc(student.name)}" />
+              <input type="number" min="0" step="1" inputmode="numeric" value="${student.activenessPts}"
+                data-id="${esc(student.id)}" data-field="activeness" aria-label="Activeness points for ${esc(student.name)}" />
+            </div>`).join('')}`;
+      }
+
+      function generateMarks() {
+        const inputs = $$('#marksTable input');
+        const byId = new Map();
+
+        for (const input of inputs) {
+          const id = input.dataset.id;
+          if (!byId.has(id)) byId.set(id, { projects: 0, activeness: 0 });
+          const value = Math.max(0, Math.min(999, Number(input.value) || 0));
+          byId.get(id)[input.dataset.field] = Math.round(value * 10) / 10;
+        }
+
+        const rows = (state.data.students || [])
+          .slice()
+          .sort((a, b) => a.name.localeCompare(b.name))
+          .map((student) => {
+            const marks = byId.get(student.id) || { projects: 0, activeness: 0 };
+            return [student.id, fmt(marks.projects), fmt(marks.activeness)].join(',');
+          });
+
+        const content = [
+          '# Marks by track leads - projects and activeness.',
+          'id,projects,activeness',
+          ...rows,
+        ].join('\n');
+
+        showPublish('#marksOutput', {
+          path: 'data/marks.csv',
+          content,
+          message: 'Update project and activeness marks',
+          exists: true,
+        });
+      }
+
+      /* Publish panel ------------------------------------------------ */
+
+      function showPublish(targetSelector, { path, content, message, exists }) {
+        const target = $(targetSelector);
+        const filename = path.split('/').pop();
+        const encoded = encodeURIComponent(content);
+        const known = exists || state.generated.has(path);
+        const canPrefill = !known && encoded.length < 6500 && !state.demo;
+        const url = canPrefill
+          ? newFileUrl(path, content, message)
+          : editFileUrl(path);
+
+        // A session file that was just handed to GitHub should not be offered
+        // as a brand-new file again before the next rebuild.
+        if (!known && !state.demo) state.generated.add(path);
+
+        const demoNote = state.demo
+          ? '<div class="notice notice-warn">Publishing is disabled while you are previewing sample data.</div>'
+          : '';
+
+        target.innerHTML = `
+          <div class="publish">
+            <div class="publish-head">
+              <code>${esc(path)}</code>
+              <div class="publish-actions">
+                <button class="btn btn-quiet" type="button" data-copy>Copy CSV</button>
+                <button class="btn btn-quiet" type="button" data-download>Download</button>
+                ${state.demo ? '' : `<a class="btn btn-accent" href="${url}" target="_blank" rel="noopener">${canPrefill ? 'Open commit page' : 'Open file in GitHub'}</a>`}
+              </div>
+            </div>
+            <pre>${esc(content)}</pre>
+            <p class="publish-note">
+              ${state.demo ? '' : canPrefill
+                ? `<b>Next:</b> GitHub opens with the file filled in. Scroll down, commit to <code>${esc(REPO.branch)}</code>, and the table rebuilds in about a minute.`
+                : `<b>Next:</b> the CSV is on your clipboard. In the GitHub editor press Ctrl+A, paste, then commit. The table rebuilds in about a minute.`}
+            </p>
+            ${demoNote}
+          </div>`;
+
+        const copyButton = $('[data-copy]', target);
+        copyButton.addEventListener('click', async () => {
+          const ok = await copyText(content);
+          copyButton.textContent = ok ? 'Copied' : 'Copy failed';
+          setTimeout(() => { copyButton.textContent = 'Copy CSV'; }, 1800);
+        });
+
+        $('[data-download]', target).addEventListener('click', () => downloadText(filename, content));
+
+        if (known && !state.demo) {
+          copyText(content).then((ok) => {
+            if (ok) {
+              const note = $('.publish-note', target);
+              note.insertAdjacentHTML('afterbegin', '<span class="tag t-hardware" style="margin-right:.4rem">copied</span>');
+            }
+          });
+        }
+      }
+
+      /* -------------------------------------------------------------- */
+      /* Boot                                                           */
+      /* -------------------------------------------------------------- */
+
+      document.addEventListener('DOMContentLoaded', () => {
+        state.demo = new URLSearchParams(location.search).get('demo') === '1';
+        if (state.demo) $('#demoBar').hidden = false;
+        bindEvents();
+        load();
+      });
+    })();
+  </script>
+</body>
+</html>

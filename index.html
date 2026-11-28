@@ -176,6 +176,57 @@
       transform: translateY(-2px);
     }
 
+    .hero-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Closed registration state: deliberately inert, not a fake link */
+    .hero-btn--closed {
+      background: rgba(255, 255, 255, 0.07);
+      color: #94a3b8;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .hero-btn--closed:hover {
+      background: rgba(255, 255, 255, 0.07);
+      transform: none;
+    }
+
+    .hero-btn--ghost {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: none;
+    }
+
+    .hero-btn--ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: #ffffff;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .hero-note {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
     /* CONTAINER */
     .container {
       max-width: 1080px;
@@ -630,9 +681,19 @@
         <div class="badge-chip"><span class="chip-label">TUITION</span> 100% FREE</div>
       </div>
 
-      <a href="https://bit.ly/4ePmu2O" target="_blank" class="hero-btn">
-        Register Now (Google Form) &rarr;
-      </a>
+      <div class="hero-actions">
+        <span class="hero-btn hero-btn--closed" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          </svg>
+          Registration Ended
+        </span>
+        <a href="leaderboard.html" class="hero-btn hero-btn--ghost">
+          View Live Leaderboard
+        </a>
+      </div>
+      <p class="hero-note">Applications for the 2026 cohort are closed. Admitted builders can follow their attendance and standings on the cohort leaderboard.</p>
     </div>
   </header>
 

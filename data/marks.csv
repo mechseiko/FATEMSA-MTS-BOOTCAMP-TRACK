@@ -1,0 +1,9 @@
+# Marks awarded by track leads. Edit through the TA console on leaderboard.html,
+# or directly here if you are comfortable with CSV.
+#
+# Columns: id,projects,activeness
+#   projects    - points for weekly milestones and the capstone (0 or more)
+#   activeness  - points for weekly participation, typically +5 per active week
+#
+# Attendance points are NOT stored here. They come from data/attendance/*.csv.
+id,projects,activeness

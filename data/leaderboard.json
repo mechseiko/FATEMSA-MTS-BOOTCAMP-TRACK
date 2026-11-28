@@ -1,0 +1,131 @@
+{
+  "demo": false,
+  "cohort": "MTS Bootcamp '26",
+  "generatedAt": "2026-11-28T12:44:14.553Z",
+  "attendancePoints": 3,
+  "totalSessions": 12,
+  "stats": {
+    "builders": 0,
+    "sessionsHeld": 0,
+    "totalSessions": 12,
+    "checkins": 0,
+    "averagePoints": 0,
+    "topScore": 0,
+    "topName": ""
+  },
+  "sessions": [
+    {
+      "id": "W1_SAT",
+      "label": "Week 1 - Saturday",
+      "short": "W1 Sat",
+      "date": "2026-11-21",
+      "week": 1,
+      "recorded": false,
+      "checkins": 0
+    },
+    {
+      "id": "W1_SUN",
+      "label": "Week 1 - Sunday",
+      "short": "W1 Sun",
+      "date": "2026-11-22",
+      "week": 1,
+      "recorded": false,
+      "checkins": 0
+    },
+    {
+      "id": "W2_SAT",
+      "label": "Week 2 - Saturday",
+      "short": "W2 Sat",
+      "date": "2026-11-28",
+      "week": 2,
+      "recorded": false,
+      "checkins": 0
+    },
+    {
+      "id": "W2_SUN",
+      "label": "Week 2 - Sunday",
+      "short": "W2 Sun",
+      "date": "2026-11-29",
+      "week": 2,
+      "recorded": false,
+      "checkins": 0
+    },
+    {
+      "id": "W3_SAT",
+      "label": "Week 3 - Saturday",
+      "short": "W3 Sat",
+      "date": "2026-12-05",
+      "week": 3,
+      "recorded": false,
+      "checkins": 0
+    },
+    {
+      "id": "W3_SUN",
+      "label": "Week 3 - Sunday",
+      "short": "W3 Sun",
+      "date": "2026-12-06",
+      "week": 3,
+      "recorded": false,
+      "checkins": 0
+    },
+    {
+      "id": "W4_SAT",
+      "label": "Week 4 - Saturday",
+      "short": "W4 Sat",
+      "date": "2026-12-12",
+      "week": 4,
+      "recorded": false,
+      "checkins": 0
+    },
+    {
+      "id": "W4_SUN",
+      "label": "Week 4 - Sunday",
+      "short": "W4 Sun",
+      "date": "2026-12-13",
+      "week": 4,
+      "recorded": false,
+      "checkins": 0
+    },
+    {
+      "id": "W5_SAT",
+      "label": "Week 5 - Saturday",
+      "short": "W5 Sat",
+      "date": "2026-12-19",
+      "week": 5,
+      "recorded": false,
+      "checkins": 0
+    },
+    {
+      "id": "W5_SUN",
+      "label": "Week 5 - Sunday",
+      "short": "W5 Sun",
+      "date": "2026-12-20",
+      "week": 5,
+      "recorded": false,
+      "checkins": 0
+    },
+    {
+      "id": "W6_SAT",
+      "label": "Week 6 - Saturday",
+      "short": "W6 Sat",
+      "date": "2026-12-26",
+      "week": 6,
+      "recorded": false,
+      "checkins": 0
+    },
+    {
+      "id": "W6_SUN",
+      "label": "Week 6 - Sunday",
+      "short": "W6 Sun",
+      "date": "2026-12-27",
+      "week": 6,
+      "recorded": false,
+      "checkins": 0
+    }
+  ],
+  "tracks": [],
+  "students": [],
+  "warnings": [
+    "data/roster.csv does not exist yet. Import the roster from the TA console."
+  ]
+}

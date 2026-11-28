@@ -1,0 +1,47 @@
+name: Rebuild standings
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - 'scripts/**'
+      - '.github/workflows/leaderboard.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: standings-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build the standings file
+        run: node scripts/build-leaderboard.mjs
+
+      - name: Commit the rebuilt data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/leaderboard.json data/demo/leaderboard.demo.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed, the table is already up to date."
+            exit 0
+          fi
+          git commit -m 'chore: rebuild standings'
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push

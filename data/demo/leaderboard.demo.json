@@ -1,0 +1,615 @@
+{
+  "demo": true,
+  "cohort": "MTS Bootcamp '26",
+  "generatedAt": "2026-11-28T12:44:14.575Z",
+  "attendancePoints": 3,
+  "totalSessions": 12,
+  "stats": {
+    "builders": 28,
+    "sessionsHeld": 4,
+    "totalSessions": 12,
+    "checkins": 80,
+    "averagePoints": 26.2,
+    "topScore": 44,
+    "topName": "Aisha Ibrahim"
+  },
+  "sessions": [
+    {
+      "id": "W1_SAT",
+      "label": "Week 1 - Saturday",
+      "short": "W1 Sat",
+      "date": "2026-11-21",
+      "week": 1,
+      "recorded": true,
+      "checkins": 21
+    },
+    {
+      "id": "W1_SUN",
+      "label": "Week 1 - Sunday",
+      "short": "W1 Sun",
+      "date": "2026-11-22",
+      "week": 1,
+      "recorded": true,
+      "checkins": 17
+    },
+    {
+      "id": "W2_SAT",
+      "label": "Week 2 - Saturday",
+      "short": "W2 Sat",
+      "date": "2026-11-28",
+      "week": 2,
+      "recorded": true,
+      "checkins": 20
+    },
+    {
+      "id": "W2_SUN",
+      "label": "Week 2 - Sunday",
+      "short": "W2 Sun",
+      "date": "2026-11-29",
+      "week": 2,
+      "recorded": true,
+      "checkins": 22
+    },
+    {
+      "id": "W3_SAT",
+      "label": "Week 3 - Saturday",
+      "short": "W3 Sat",
+      "date": "2026-12-05",
+      "week": 3,
+      "recorded": false,
+      "checkins": 0
+    },
+    {
+      "id": "W3_SUN",
+      "label": "Week 3 - Sunday",
+      "short": "W3 Sun",
+      "date": "2026-12-06",
+      "week": 3,
+      "recorded": false,
+      "checkins": 0
+    },
+    {
+      "id": "W4_SAT",
+      "label": "Week 4 - Saturday",
+      "short": "W4 Sat",
+      "date": "2026-12-12",
+      "week": 4,
+      "recorded": false,
+      "checkins": 0
+    },
+    {
+      "id": "W4_SUN",
+      "label": "Week 4 - Sunday",
+      "short": "W4 Sun",
+      "date": "2026-12-13",
+      "week": 4,
+      "recorded": false,
+      "checkins": 0
+    },
+    {
+      "id": "W5_SAT",
+      "label": "Week 5 - Saturday",
+      "short": "W5 Sat",
+      "date": "2026-12-19",
+      "week": 5,
+      "recorded": false,
+      "checkins": 0
+    },
+    {
+      "id": "W5_SUN",
+      "label": "Week 5 - Sunday",
+      "short": "W5 Sun",
+      "date": "2026-12-20",
+      "week": 5,
+      "recorded": false,
+      "checkins": 0
+    },
+    {
+      "id": "W6_SAT",
+      "label": "Week 6 - Saturday",
+      "short": "W6 Sat",
+      "date": "2026-12-26",
+      "week": 6,
+      "recorded": false,
+      "checkins": 0
+    },
+    {
+      "id": "W6_SUN",
+      "label": "Week 6 - Sunday",
+      "short": "W6 Sun",
+      "date": "2026-12-27",
+      "week": 6,
+      "recorded": false,
+      "checkins": 0
+    }
+  ],
+  "tracks": [
+    {
+      "name": "Hardware",
+      "builders": 7,
+      "points": 176,
+      "average": 25.1,
+      "leader": {
+        "name": "Musa Bello",
+        "total": 40
+      }
+    },
+    {
+      "name": "AI/ML",
+      "builders": 7,
+      "points": 234,
+      "average": 33.4,
+      "leader": {
+        "name": "Aisha Ibrahim",
+        "total": 44
+      }
+    },
+    {
+      "name": "Product Design",
+      "builders": 7,
+      "points": 153,
+      "average": 21.9,
+      "leader": {
+        "name": "Ifeoma Obi",
+        "total": 35
+      }
+    },
+    {
+      "name": "Web",
+      "builders": 7,
+      "points": 171,
+      "average": 24.4,
+      "leader": {
+        "name": "Victory Eze",
+        "total": 35
+      }
+    }
+  ],
+  "students": [
+    {
+      "id": "01f75937a92b3817",
+      "name": "Aisha Ibrahim",
+      "track": "AI/ML",
+      "sessions": [
+        "W1_SAT",
+        "W1_SUN",
+        "W2_SAT",
+        "W2_SUN"
+      ],
+      "attendanceCount": 4,
+      "attendancePts": 12,
+      "projectPts": 17,
+      "activenessPts": 15,
+      "total": 44,
+      "rank": 1
+    },
+    {
+      "id": "4aac890cc1fee0d6",
+      "name": "Musa Bello",
+      "track": "Hardware",
+      "sessions": [
+        "W1_SUN",
+        "W2_SAT",
+        "W2_SUN"
+      ],
+      "attendanceCount": 3,
+      "attendancePts": 9,
+      "projectPts": 16,
+      "activenessPts": 15,
+      "total": 40,
+      "rank": 2
+    },
+    {
+      "id": "7def750ee91d58fd",
+      "name": "Khadijah Sulaiman",
+      "track": "AI/ML",
+      "sessions": [
+        "W2_SAT",
+        "W2_SUN"
+      ],
+      "attendanceCount": 2,
+      "attendancePts": 6,
+      "projectPts": 16,
+      "activenessPts": 15,
+      "total": 37,
+      "rank": 3
+    },
+    {
+      "id": "8dbd653d465037ce",
+      "name": "Emmanuel Nwachukwu",
+      "track": "AI/ML",
+      "sessions": [
+        "W1_SAT",
+        "W1_SUN",
+        "W2_SAT"
+      ],
+      "attendanceCount": 3,
+      "attendancePts": 9,
+      "projectPts": 12,
+      "activenessPts": 15,
+      "total": 36,
+      "rank": 4
+    },
+    {
+      "id": "6ae527307fb49b27",
+      "name": "Halima Abubakar",
+      "track": "AI/ML",
+      "sessions": [
+        "W1_SAT",
+        "W1_SUN",
+        "W2_SAT",
+        "W2_SUN"
+      ],
+      "attendanceCount": 4,
+      "attendancePts": 12,
+      "projectPts": 3,
+      "activenessPts": 20,
+      "total": 35,
+      "rank": 5
+    },
+    {
+      "id": "4e142996c1b735c2",
+      "name": "Ifeoma Obi",
+      "track": "Product Design",
+      "sessions": [
+        "W1_SAT",
+        "W1_SUN",
+        "W2_SUN"
+      ],
+      "attendanceCount": 3,
+      "attendancePts": 9,
+      "projectPts": 11,
+      "activenessPts": 15,
+      "total": 35,
+      "rank": 6
+    },
+    {
+      "id": "2133eebd96a12f89",
+      "name": "Victory Eze",
+      "track": "Web",
+      "sessions": [
+        "W1_SUN",
+        "W2_SAT",
+        "W2_SUN"
+      ],
+      "attendanceCount": 3,
+      "attendancePts": 9,
+      "projectPts": 6,
+      "activenessPts": 20,
+      "total": 35,
+      "rank": 7
+    },
+    {
+      "id": "279fd708c27ae1e2",
+      "name": "Nneka Uche",
+      "track": "Product Design",
+      "sessions": [
+        "W1_SAT",
+        "W2_SAT"
+      ],
+      "attendanceCount": 2,
+      "attendancePts": 6,
+      "projectPts": 11,
+      "activenessPts": 15,
+      "total": 32,
+      "rank": 8
+    },
+    {
+      "id": "3a99428261408053",
+      "name": "Habeeb Raji",
+      "track": "Web",
+      "sessions": [
+        "W1_SAT",
+        "W2_SAT",
+        "W2_SUN"
+      ],
+      "attendanceCount": 3,
+      "attendancePts": 9,
+      "projectPts": 2,
+      "activenessPts": 20,
+      "total": 31,
+      "rank": 9
+    },
+    {
+      "id": "257c773e111b828a",
+      "name": "Zainab Lawal",
+      "track": "Hardware",
+      "sessions": [
+        "W2_SAT",
+        "W2_SUN"
+      ],
+      "attendanceCount": 2,
+      "attendancePts": 6,
+      "projectPts": 9,
+      "activenessPts": 15,
+      "total": 30,
+      "rank": 10
+    },
+    {
+      "id": "b33ce97366583597",
+      "name": "Precious Nwosu",
+      "track": "Product Design",
+      "sessions": [
+        "W1_SAT",
+        "W1_SUN",
+        "W2_SAT",
+        "W2_SUN"
+      ],
+      "attendanceCount": 4,
+      "attendancePts": 12,
+      "projectPts": 11,
+      "activenessPts": 5,
+      "total": 28,
+      "rank": 11
+    },
+    {
+      "id": "1c3e853ee99b637e",
+      "name": "Ruqayyah Bello",
+      "track": "AI/ML",
+      "sessions": [
+        "W1_SUN",
+        "W2_SAT",
+        "W2_SUN"
+      ],
+      "attendanceCount": 3,
+      "attendancePts": 9,
+      "projectPts": 9,
+      "activenessPts": 10,
+      "total": 28,
+      "rank": 12
+    },
+    {
+      "id": "df09213da81d09ab",
+      "name": "Peace Chukwu",
+      "track": "Web",
+      "sessions": [
+        "W1_SAT",
+        "W1_SUN",
+        "W2_SAT",
+        "W2_SUN"
+      ],
+      "attendanceCount": 4,
+      "attendancePts": 12,
+      "projectPts": 10,
+      "activenessPts": 5,
+      "total": 27,
+      "rank": 13
+    },
+    {
+      "id": "8157b71f5890ec74",
+      "name": "Bilal Ogunleye",
+      "track": "Web",
+      "sessions": [
+        "W1_SAT",
+        "W1_SUN",
+        "W2_SUN"
+      ],
+      "attendanceCount": 3,
+      "attendancePts": 9,
+      "projectPts": 8,
+      "activenessPts": 10,
+      "total": 27,
+      "rank": 14
+    },
+    {
+      "id": "599447f5eaaf873b",
+      "name": "Daniel Okoro",
+      "track": "AI/ML",
+      "sessions": [
+        "W1_SAT",
+        "W2_SAT",
+        "W2_SUN"
+      ],
+      "attendanceCount": 3,
+      "attendancePts": 9,
+      "projectPts": 8,
+      "activenessPts": 10,
+      "total": 27,
+      "rank": 15
+    },
+    {
+      "id": "e83bf17e5294d707",
+      "name": "Tobi Adeyemi",
+      "track": "AI/ML",
+      "sessions": [
+        "W1_SAT",
+        "W1_SUN"
+      ],
+      "attendanceCount": 2,
+      "attendancePts": 6,
+      "projectPts": 16,
+      "activenessPts": 5,
+      "total": 27,
+      "rank": 16
+    },
+    {
+      "id": "48d23dd105724614",
+      "name": "Ibrahim Yusuf",
+      "track": "Hardware",
+      "sessions": [
+        "W1_SAT",
+        "W1_SUN",
+        "W2_SAT"
+      ],
+      "attendanceCount": 3,
+      "attendancePts": 9,
+      "projectPts": 16,
+      "activenessPts": 0,
+      "total": 25,
+      "rank": 17
+    },
+    {
+      "id": "9d277fe32e24e512",
+      "name": "Fatima Sani",
+      "track": "Hardware",
+      "sessions": [
+        "W1_SUN",
+        "W2_SAT",
+        "W2_SUN"
+      ],
+      "attendanceCount": 3,
+      "attendancePts": 9,
+      "projectPts": 5,
+      "activenessPts": 10,
+      "total": 24,
+      "rank": 18
+    },
+    {
+      "id": "8babaa2a540a63bf",
+      "name": "Yusuf Aliyu",
+      "track": "Product Design",
+      "sessions": [
+        "W1_SAT",
+        "W1_SUN",
+        "W2_SAT",
+        "W2_SUN"
+      ],
+      "attendanceCount": 4,
+      "attendancePts": 12,
+      "projectPts": 5,
+      "activenessPts": 5,
+      "total": 22,
+      "rank": 19
+    },
+    {
+      "id": "d6c298e9c3fd9c4e",
+      "name": "Farhan Ola",
+      "track": "Web",
+      "sessions": [
+        "W1_SAT",
+        "W2_SAT",
+        "W2_SUN"
+      ],
+      "attendanceCount": 3,
+      "attendancePts": 9,
+      "projectPts": 2,
+      "activenessPts": 10,
+      "total": 21,
+      "rank": 20
+    },
+    {
+      "id": "d72b4765aa7ca974",
+      "name": "Ayomide Adebayo",
+      "track": "Hardware",
+      "sessions": [
+        "W1_SAT",
+        "W1_SUN"
+      ],
+      "attendanceCount": 2,
+      "attendancePts": 6,
+      "projectPts": 5,
+      "activenessPts": 10,
+      "total": 21,
+      "rank": 21
+    },
+    {
+      "id": "5f12337a38a11783",
+      "name": "Chinedu Eze",
+      "track": "Hardware",
+      "sessions": [
+        "W1_SAT",
+        "W2_SAT",
+        "W2_SUN"
+      ],
+      "attendanceCount": 3,
+      "attendancePts": 9,
+      "projectPts": 11,
+      "activenessPts": 0,
+      "total": 20,
+      "rank": 22
+    },
+    {
+      "id": "0c8217bd9cd192b5",
+      "name": "Saheed Lawal",
+      "track": "Web",
+      "sessions": [
+        "W1_SAT",
+        "W1_SUN",
+        "W2_SAT",
+        "W2_SUN"
+      ],
+      "attendanceCount": 4,
+      "attendancePts": 12,
+      "projectPts": 5,
+      "activenessPts": 0,
+      "total": 17,
+      "rank": 23
+    },
+    {
+      "id": "a404b3691a78be29",
+      "name": "Olamide Ajayi",
+      "track": "Hardware",
+      "sessions": [
+        "W1_SUN",
+        "W2_SUN"
+      ],
+      "attendanceCount": 2,
+      "attendancePts": 6,
+      "projectPts": 0,
+      "activenessPts": 10,
+      "total": 16,
+      "rank": 24
+    },
+    {
+      "id": "bcb4d03ab3c5e3ea",
+      "name": "Abdulrahman Musa",
+      "track": "Product Design",
+      "sessions": [
+        "W1_SAT"
+      ],
+      "attendanceCount": 1,
+      "attendancePts": 3,
+      "projectPts": 7,
+      "activenessPts": 5,
+      "total": 15,
+      "rank": 25
+    },
+    {
+      "id": "e56f61b04f5ea948",
+      "name": "Sodiq Aremu",
+      "track": "Product Design",
+      "sessions": [
+        "W1_SAT",
+        "W2_SAT",
+        "W2_SUN"
+      ],
+      "attendanceCount": 3,
+      "attendancePts": 9,
+      "projectPts": 4,
+      "activenessPts": 0,
+      "total": 13,
+      "rank": 26
+    },
+    {
+      "id": "8c26f06e020d3f66",
+      "name": "Grace Adeleke",
+      "track": "Web",
+      "sessions": [
+        "W1_SAT",
+        "W2_SUN"
+      ],
+      "attendanceCount": 2,
+      "attendancePts": 6,
+      "projectPts": 2,
+      "activenessPts": 5,
+      "total": 13,
+      "rank": 27
+    },
+    {
+      "id": "93c9bfb420064b07",
+      "name": "Temitope Balogun",
+      "track": "Product Design",
+      "sessions": [
+        "W1_SAT",
+        "W2_SUN"
+      ],
+      "attendanceCount": 2,
+      "attendancePts": 6,
+      "projectPts": 2,
+      "activenessPts": 0,
+      "total": 8,
+      "rank": 28
+    }
+  ],
+  "warnings": []
+}
