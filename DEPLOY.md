@@ -16,6 +16,28 @@ site actually works.
 
 ---
 
+## Fast path — Firebase and Vercel already exist
+
+If the Firebase project and Firestore database are already created and Vercel is
+already deployed (the situation today), you only need these five steps. Render
+is **not** used.
+
+1. **Firebase** → gear → **Project settings** → **Service accounts** →
+   **Generate new private key**. A `.json` file downloads to your computer.
+   Keep it there; it does **not** go into the repository.
+2. Turn that file into one line of base64 (commands in 1.5 below).
+3. **Vercel** → `mts-bootcamp` → **Settings → Environment Variables** → add
+   `FIREBASE_SERVICE_ACCOUNT_BASE64` with that string (Production) → Save.
+4. **Deployments** → latest → **⋯ → Redeploy** (or push any commit).
+5. **Roster** → `/leaderboard` → Tutor console → teacher key → Roster tab →
+   paste the CSV → **Import roster**.
+
+Then set a code per track and the site is live. Sections 1 and 2 below are the
+full version of these steps with screenshots-in-words; section 4 (Render) can
+be skipped entirely.
+
+---
+
 ## 0. What runs where
 
 ```
