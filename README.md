@@ -37,47 +37,19 @@ Four tracks can have a code open at the same time. A student can only use the
 code for their own track, can only check in once per session, and only while
 the code is open.
 
-## One-time setup
+## Setup
 
-### 1. Firebase
+The complete, click-by-click runbook is **[DEPLOY.md](DEPLOY.md)** — Firebase,
+Vercel, the optional Render API, and the first roster import.
 
-1. Create a project at console.firebase.google.com and add **Firestore**
-   (production mode).
-2. Paste `firestore.rules` into Firestore → Rules and publish. The browser
-   never touches Firestore, so clients are denied everything; the API uses the
-   Admin SDK.
-3. Project settings → Service accounts → **Generate new private key**. Keep the
-   JSON file out of the repository.
-4. Base64 the JSON:
-   - PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes('service-account.json'))`
-   - macOS/Linux: `base64 -w0 service-account.json`
+Short version:
 
-### 2. Vercel
-
-1. **New Project → Import** this repository. Vercel detects the static pages
-   and the `api/` functions; no build command is needed.
-2. Add environment variables:
-   - `TEACHER_KEY` — a long random string. The tutor types this once in the
-     console; it is never stored in the repo.
-   - `FIREBASE_SERVICE_ACCOUNT_BASE64` — the string from step 1.4.
-3. Deploy. Open `https://<project>.vercel.app/api/leaderboard`; it should
-   return JSON with `"builders": 0`.
-
-The GitHub Pages build is paused while the site moves to Vercel. The separate
-`fatemsa-bootcamp-backend` repository is not needed for this setup.
-
-### 3. First run
-
-1. Open `leaderboard.html` → **Tutor console** → teacher key → **Roster**.
-2. Paste the admissions list (`email,name,track`) and press **Import roster**.
-   Emails are hashed by the API; Firestore stores `id, name, track` only.
-3. Still in the console, pick the session and track, type a code such as
-   `AI2026`, and press **Set code**.
-4. Read the code in the Meet chat, or press **Copy message** / **Copy link**.
-   Students open the leaderboard and check in.
-
-**Projects & activeness** works the same way: type the points and press
-**Save marks**.
+1. **Firebase** — create a project, Firestore in production mode, publish
+   `firestore.rules`, generate a service account key and base64 it.
+2. **Vercel** — import this repository, set `TEACHER_KEY` and
+   `FIREBASE_SERVICE_ACCOUNT_BASE64`, deploy.
+3. **First run** — `/leaderboard` → Tutor console → Roster → paste the
+   admissions CSV → Import. Then set a code per track and share it.
 
 ## Scoring
 
@@ -132,6 +104,10 @@ Vercel it is same-origin and needs nothing.
 ```
 index.html                 bootcamp page
 leaderboard.html           standings, student check-in, tutor console
+DEPLOY.md                  the full Firebase + Vercel + Render runbook
+server.mjs                 standalone API server (Render / local)
+render.yaml                Render blueprint
+vercel.json                Vercel routing and function limits
 api/checkin.js             POST check-in
 api/status.js              open sessions (no codes)
 api/leaderboard.js         standings payload
@@ -144,6 +120,7 @@ lib/store.js               Firestore, or a JSON file for local runs
 lib/score.js               points, ranks, track summaries
 lib/sessions.js            the 12 sessions and the four tracks
 firestore.rules            deny all client access
+data/config.json           optional external API URL (Render)
 ```
 
 ## Troubleshooting

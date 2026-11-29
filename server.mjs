@@ -1,17 +1,24 @@
 /**
- * Local API server that mimics the Vercel functions, for development only.
- *   TEACHER_KEY=dev node scripts/dev-api.mjs
- * Uses the file store unless Firebase credentials are set.
+ * Standalone API server.
+ *
+ * This is the same code the Vercel functions run, mounted on a plain Node HTTP
+ * server so it can also run on Render (or locally):
+ *
+ *   TEACHER_KEY=dev node server.mjs
+ *
+ * Storage: Firebase Firestore when FIREBASE_SERVICE_ACCOUNT_BASE64 (or
+ * FIREBASE_SERVICE_ACCOUNT) is set, otherwise the local .data/db.json file.
  */
 import http from 'node:http';
-import checkin from '../api/checkin.js';
-import status from '../api/status.js';
-import leaderboard from '../api/leaderboard.js';
-import teacherCode from '../api/teacher/code.js';
-import teacherClose from '../api/teacher/close.js';
-import teacherState from '../api/teacher/state.js';
-import teacherRoster from '../api/teacher/roster.js';
-import teacherMarks from '../api/teacher/marks.js';
+import checkin from './api/checkin.js';
+import status from './api/status.js';
+import leaderboard from './api/leaderboard.js';
+import teacherCode from './api/teacher/code.js';
+import teacherClose from './api/teacher/close.js';
+import teacherState from './api/teacher/state.js';
+import teacherRoster from './api/teacher/roster.js';
+import teacherMarks from './api/teacher/marks.js';
+import { storeMode } from './lib/store.js';
 
 const PORT = Number(process.env.PORT || 3000);
 
@@ -24,6 +31,11 @@ const routes = new Map([
   ['/api/teacher/state', teacherState],
   ['/api/teacher/roster', teacherRoster],
   ['/api/teacher/marks', teacherMarks],
+  ['/api/health', async (req, res) => {
+    res.statusCode = 200;
+    res.setHeader('content-type', 'application/json');
+    res.end(JSON.stringify({ ok: true, store: storeMode, time: new Date().toISOString() }));
+  }],
 ]);
 
 const server = http.createServer(async (req, res) => {
@@ -60,7 +72,7 @@ const server = http.createServer(async (req, res) => {
     if (!res.headersSent) {
       res.statusCode = 500;
       res.setHeader('content-type', 'application/json');
-      res.end(JSON.stringify({ error: 'Server error', detail: error.message }));
+      res.end(JSON.stringify({ error: 'Server error' }));
     } else {
       res.end();
     }
@@ -68,6 +80,6 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`dev api on http://localhost:${PORT}`);
-  console.log(`teacher key: ${process.env.TEACHER_KEY ? 'set' : 'NOT set (admin routes are open)'}`);
+  console.log(`MTS check-in API on :${PORT} (store: ${storeMode})`);
+  console.log(`teacher key: ${process.env.TEACHER_KEY ? 'set' : 'NOT set (teacher routes are open)'}`);
 });

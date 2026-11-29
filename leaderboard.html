@@ -1750,7 +1750,18 @@
 
       async function load() {
         const file = state.demo ? 'data/demo/leaderboard.demo.json' : 'data/leaderboard.json';
-        state.apiBase = (new URLSearchParams(location.search).get('api') || '').replace(/\/+$/, '');
+
+        // Same-origin by default (Vercel). data/config.json can point the page
+        // at a separately hosted API, and ?api= overrides both for testing.
+        let configured = '';
+        try {
+          const configResponse = await fetch(`data/config.json?v=${Date.now()}`, { cache: 'no-store' });
+          if (configResponse.ok) configured = (await configResponse.json()).apiBase || '';
+        } catch (error) {
+          configured = '';
+        }
+
+        state.apiBase = (new URLSearchParams(location.search).get('api') || configured || '').replace(/\/+$/, '');
 
         try {
           let response = null;

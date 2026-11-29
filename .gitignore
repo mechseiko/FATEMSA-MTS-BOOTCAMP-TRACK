@@ -1,8 +1,7 @@
-﻿node_modules/
+node_modules/
 .data/
 private/
 .DS_Store
 Thumbs.db
-
 .vercel/
 service-account*.json
