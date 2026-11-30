@@ -114,7 +114,7 @@
       margin-bottom: 0.3rem;
     }
 
-    input[type="text"], input[type="password"], input[type="file"], select, textarea {
+    input[type="text"], input[type="email"], input[type="password"], input[type="file"], select, textarea {
       width: 100%;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
@@ -159,6 +159,40 @@
     .form-row { display: flex; gap: 0.75rem; align-items: end; flex-wrap: wrap; }
     .form-row label { flex: 1 1 180px; }
     .form-row .btn { flex: 0 0 auto; }
+
+    .add-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.9fr) auto;
+      gap: 0.6rem;
+      align-items: end;
+    }
+
+    .add-grid .btn { height: 40px; }
+
+    .roster-list {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .roster-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.5rem 0.8rem;
+      border-bottom: 1px solid var(--soft);
+      font-size: 0.85rem;
+    }
+
+    .roster-item:last-child { border-bottom: 0; }
+    .roster-item strong { color: var(--navy); }
+    .roster-item .track { color: var(--muted); font-size: 0.75rem; font-weight: 600; }
+
+    @media (max-width: 640px) {
+      .add-grid { grid-template-columns: 1fr; }
+      .add-grid .btn { width: 100%; }
+    }
 
     .unlock-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
     .unlock-row input { flex: 1 1 220px; width: auto; }
@@ -385,14 +419,33 @@
 
       <section class="card" id="panel-roster" role="tabpanel" aria-labelledby="tab-roster" hidden>
         <h2>Roster</h2>
-        <p class="lede">Upload or paste the admitted list. Email and track are required; name is optional (it is made from the email if missing). CSV and JSON both work.</p>
+        <p class="lede">Add one student, or upload the whole admitted list. Email and track are required; name is optional and is made from the email if you leave it blank.</p>
 
+        <h3 style="margin-top:0">Add one student</h3>
+        <div class="add-grid">
+          <label>
+            <span class="field-label">Email</span>
+            <input type="email" id="addEmail" placeholder="student@example.com" autocomplete="off" />
+          </label>
+          <label>
+            <span class="field-label">Name (optional)</span>
+            <input type="text" id="addName" placeholder="Aisha Ibrahim" autocomplete="off" />
+          </label>
+          <label>
+            <span class="field-label">Track</span>
+            <select id="addTrack"></select>
+          </label>
+          <button class="btn btn-primary" type="button" id="addStudentBtn">Add student</button>
+        </div>
+        <div id="addResult"></div>
+
+        <h3>Bulk import</h3>
         <div class="file-row">
           <input type="file" id="rosterFile" accept=".csv,.json,application/json,text/csv" />
           <span class="hint">CSV: email,name,track · JSON: a list of students</span>
         </div>
 
-        <textarea id="rosterText" rows="8" placeholder='[
+        <textarea id="rosterText" rows="7" placeholder='[
   { "email": "aisha@example.com", "name": "Aisha Ibrahim", "track": "AI/ML" },
   { "email": "musa@example.com", "track": "Hardware" }
 ]'></textarea>
@@ -402,7 +455,9 @@
           <button class="btn btn-quiet" type="button" id="clearRosterBtn">Clear</button>
         </div>
         <div id="rosterResult"></div>
-        <div id="rosterStats" class="hint" style="margin-top:0.6rem"></div>
+
+        <h3>Current roster <span id="rosterCount" class="hint"></span></h3>
+        <div id="rosterList" class="roster-list"><div class="empty">No students yet.</div></div>
       </section>
 
       <section class="card" id="panel-marks" role="tabpanel" aria-labelledby="tab-marks" hidden>
@@ -430,7 +485,7 @@
 
       const state = {
         apiBase: '',
-        key: sessionStorage.getItem('mts-teacher-key') || '',
+        key: sessionStorage.getItem('mts-tutor-key') || '',
         sessions: [],
         tracks: [],
         admin: null,
@@ -536,6 +591,10 @@
         $('#trackSelect').innerHTML = state.tracks.map((track) => `
           <option value="${esc(track)}">${esc(track)}</option>
         `).join('');
+
+        $('#addTrack').innerHTML = state.tracks.map((track) => `
+          <option value="${esc(track)}">${esc(track)}</option>
+        `).join('');
       }
 
       async function unlock(key, { silent = false } = {}) {
@@ -544,10 +603,10 @@
         if (!silent) message.textContent = 'Checking…';
 
         try {
-          const data = await apiFetch('/api/teacher/state', { headers: { 'x-teacher-key': key } });
+          const data = await apiFetch('/api/teacher/state', { headers: { 'x-tutor-key': key } });
           state.key = key;
           state.admin = data;
-          sessionStorage.setItem('mts-teacher-key', key);
+          sessionStorage.setItem('mts-tutor-key', key);
           $('#unlockCard').hidden = true;
           $('#console').hidden = false;
           setStatus(true, `${data.students} builder${data.students === 1 ? '' : 's'} · ${data.codes.length} code${data.codes.length === 1 ? '' : 's'} open`);
@@ -555,7 +614,7 @@
           await loadMarks();
         } catch (error) {
           state.key = '';
-          sessionStorage.removeItem('mts-teacher-key');
+          sessionStorage.removeItem('mts-tutor-key');
           $('#unlockCard').hidden = false;
           $('#console').hidden = true;
           setStatus(false, 'Locked');
@@ -568,10 +627,10 @@
 
       async function refreshState() {
         if (!state.key) return;
-        state.admin = await apiFetch('/api/teacher/state', { headers: { 'x-teacher-key': state.key } });
+        state.admin = await apiFetch('/api/teacher/state', { headers: { 'x-tutor-key': state.key } });
         setStatus(true, `${state.admin.students} builder${state.admin.students === 1 ? '' : 's'} · ${state.admin.codes.length} code${state.admin.codes.length === 1 ? '' : 's'} open`);
         renderCodes();
-        $('#rosterStats').textContent = `${state.admin.students} builders on the roster.`;
+        $('#rosterCount').textContent = `${state.admin.students} student${state.admin.students === 1 ? '' : 's'}`;
       }
 
       function renderCodes() {
@@ -610,7 +669,7 @@
         try {
           const data = await apiFetch('/api/teacher/code', {
             method: 'POST',
-            headers: { 'x-teacher-key': state.key },
+            headers: { 'x-tutor-key': state.key },
             body: JSON.stringify({
               sessionId: $('#sessionSelect').value,
               track: $('#trackSelect').value,
@@ -655,7 +714,7 @@
         try {
           await apiFetch('/api/teacher/close', {
             method: 'POST',
-            headers: { 'x-teacher-key': state.key },
+            headers: { 'x-tutor-key': state.key },
             body: JSON.stringify({ code }),
           });
           $('#codeResult').innerHTML = '<div class="notice info">Code closed.</div>';
@@ -702,7 +761,7 @@
               result.innerHTML = `<div class="notice info">Importing ${Math.min(index + chunk.length, list.length)} of ${list.length}…</div>`;
               const data = await apiFetch('/api/teacher/roster', {
                 method: 'POST',
-                headers: { 'x-teacher-key': state.key },
+                headers: { 'x-tutor-key': state.key },
                 body: JSON.stringify({ students: chunk }),
               });
               imported += data.imported;
@@ -714,7 +773,7 @@
           } else {
             const data = await apiFetch('/api/teacher/roster', {
               method: 'POST',
-              headers: { 'x-teacher-key': state.key },
+              headers: { 'x-tutor-key': state.key },
               body: JSON.stringify({ csv: text }),
             });
             imported = data.imported;
@@ -739,6 +798,56 @@
         }
       }
 
+      function renderRoster() {
+        const list = $('#rosterList');
+        const students = state.students.slice().sort((a, b) => a.name.localeCompare(b.name));
+        $('#rosterCount').textContent = `${students.length} student${students.length === 1 ? '' : 's'}`;
+
+        if (!students.length) {
+          list.innerHTML = '<div class="empty">No students yet. Add one above or import the list.</div>';
+          return;
+        }
+
+        list.innerHTML = students.map((student) => `
+          <div class="roster-item">
+            <strong>${esc(student.name)}</strong>
+            <span class="track">${esc(student.track)}</span>
+          </div>`).join('');
+      }
+
+      async function addStudent() {
+        const email = $('#addEmail').value.trim();
+        const name = $('#addName').value.trim();
+        const track = $('#addTrack').value;
+        const result = $('#addResult');
+        const button = $('#addStudentBtn');
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          result.innerHTML = '<div class="notice warn">Enter a valid email address.</div>';
+          return;
+        }
+
+        button.disabled = true;
+        result.innerHTML = '<div class="notice info">Saving…</div>';
+
+        try {
+          const data = await apiFetch('/api/teacher/roster', {
+            method: 'POST',
+            headers: { 'x-tutor-key': state.key },
+            body: JSON.stringify({ students: [{ email, name, track }] }),
+          });
+          result.innerHTML = `<div class="notice info">${data.imported} student saved. <strong>${esc(name || email)}</strong> · ${esc(track)}</div>`;
+          $('#addEmail').value = '';
+          $('#addName').value = '';
+          await refreshState();
+          await loadMarks();
+        } catch (error) {
+          result.innerHTML = `<div class="notice error">${esc(error.message)}</div>`;
+        } finally {
+          button.disabled = false;
+        }
+      }
+
       async function loadMarks() {
         const table = $('#marksTable');
         try {
@@ -746,11 +855,14 @@
           state.students = data.students || [];
         } catch (error) {
           table.innerHTML = `<div class="empty">Could not load students: ${esc(error.message)}</div>`;
+          renderRoster();
           return;
         }
 
+        renderRoster();
+
         if (!state.students.length) {
-          table.innerHTML = '<div class="empty">No builders yet. Import the roster first.</div>';
+          table.innerHTML = '<div class="empty">No students yet. Import or add one on the Roster tab.</div>';
           return;
         }
 
@@ -793,7 +905,7 @@
           for (let index = 0; index < entries.length; index += 400) {
             const data = await apiFetch('/api/teacher/marks', {
               method: 'POST',
-              headers: { 'x-teacher-key': state.key },
+              headers: { 'x-tutor-key': state.key },
               body: JSON.stringify({ entries: entries.slice(index, index + 400) }),
             });
             saved += data.saved;
@@ -831,6 +943,7 @@
         });
 
         $('#generateBtn').addEventListener('click', generateCode);
+        $('#addStudentBtn').addEventListener('click', addStudent);
         $('#importBtn').addEventListener('click', importRoster);
         $('#clearRosterBtn').addEventListener('click', () => {
           $('#rosterText').value = '';

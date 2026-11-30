@@ -4,7 +4,7 @@
  * This is the same code the Vercel functions run, mounted on a plain Node HTTP
  * server so it can also run on Render (or locally):
  *
- *   TEACHER_KEY=dev node server.mjs
+ *   TUTOR_KEY=dev node server.mjs
  *
  * Storage: Firebase Firestore when FIREBASE_SERVICE_ACCOUNT_BASE64 (or
  * FIREBASE_SERVICE_ACCOUNT) is set, otherwise the local .data/db.json file.
@@ -83,5 +83,5 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, () => {
   console.log(`MTS check-in API on :${PORT} (store: ${storeMode})`);
-  console.log(`teacher key: ${process.env.TEACHER_KEY ? 'set' : 'NOT set (teacher routes are open)'}`);
+  console.log(`tutor key: ${process.env.TUTOR_KEY ? 'set' : 'NOT set (teacher routes are open)'}`);
 });

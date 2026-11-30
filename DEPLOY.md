@@ -145,10 +145,10 @@ Before pressing Deploy, add these under **Environment Variables**:
 
 | Name | Value | Environments |
 | --- | --- | --- |
-| `TEACHER_KEY` | a long random string, e.g. `mts-` + 18 random characters | Production, Preview |
+| `TUTOR_KEY` | a long random string, e.g. `mts-` + 18 random characters | Production, Preview |
 | `FIREBASE_SERVICE_ACCOUNT_BASE64` | the long base64 string from 1.5 | Production, Preview |
 
-`TEACHER_KEY` is what the tutor types into the console. It is never stored in
+`TUTOR_KEY` is what the tutor types into the console. It is never stored in
 the repository and never written to Firestore.
 
 ### 2.3 Deploy
@@ -173,7 +173,7 @@ npm i -g vercel
 vercel login
 cd path/to/repo
 vercel link            # creates/links the project
-vercel env add TEACHER_KEY production
+vercel env add TUTOR_KEY production
 vercel env add FIREBASE_SERVICE_ACCOUNT_BASE64 production
 vercel --prod
 ```
@@ -195,7 +195,7 @@ Everything below happens on the live site; no code changes.
 ### 3.1 Open the tutor console
 
 1. Go to `https://<project>.vercel.app/tutor`.
-2. Enter the tutor password (`TEACHER_KEY`) and press **Unlock**.
+2. Enter the tutor password (`TUTOR_KEY`) and press **Unlock**.
 
 You should see the session picker and "0 builders on the roster".
 
@@ -272,7 +272,7 @@ functions) and a Render blueprint.
 2. Connect the same GitHub repository.
 3. Render reads `render.yaml` and proposes `mts-checkin-api` (free plan).
 4. Set the environment variables:
-   - `TEACHER_KEY` — use the same value as Vercel (or a new one; the tutor must
+   - `TUTOR_KEY` — use the same value as Vercel (or a new one; the tutor must
      type whichever key this service uses).
    - `FIREBASE_SERVICE_ACCOUNT_BASE64` — the same base64 string.
 5. **Apply**. The first build installs `firebase-admin` and starts
@@ -303,7 +303,7 @@ To go back to the Vercel API, set `apiBase` to `""` and push.
   that takes roughly 30–60 seconds. Open the tutor console a few minutes before
   class to wake it.
 - Disk is ephemeral, which is fine: all data is in Firestore.
-- CORS is open (`*`) so the Vercel page can call it. The teacher key still
+- CORS is open (`*`) so the Vercel page can call it. The tutor key still
   protects every write.
 
 ---
@@ -333,7 +333,7 @@ build). Change both if the calendar moves.
 
 | Symptom | Cause and fix |
 | --- | --- |
-| `Wrong teacher key` | The console key and `TEACHER_KEY` differ. Update the env var and redeploy, or retype the key. |
+| `Wrong tutor key` | The console key and `TUTOR_KEY` differ. Update the env var and redeploy, or retype the key. |
 | `Server error` / 500 on import | Usually Firebase is not configured: check `FIREBASE_SERVICE_ACCOUNT_BASE64` in Vercel → Settings → Environment Variables, then redeploy. Check Functions logs. |
 | `/api/leaderboard` returns 500 | Same as above, or the service account belongs to another project. Regenerate the key from the correct Firebase project. |
 | `5 NOT_FOUND` or `permission denied` in logs | Firestore database was not created, or the service account is from a different project. Open the service-account JSON, read `project_id`, and make sure **that** project has a Firestore **Native mode** database named `(default)`. |
@@ -363,7 +363,7 @@ build). Change both if the calendar moves.
 
 ```bash
 npm install
-TEACHER_KEY=dev npm run dev:api     # http://localhost:3000, file store
+TUTOR_KEY=dev npm run dev:api     # http://localhost:3000, file store
 python -m http.server 8123          # static pages
 
 # http://localhost:8123/leaderboard.html?api=http://localhost:3000

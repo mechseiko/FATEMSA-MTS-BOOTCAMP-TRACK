@@ -18,7 +18,7 @@ connected to this repository, so pushing to `main` redeploys it.
 
 ```
 Tutor picks session + track, types a code
-        │  POST /api/teacher/code   (teacher key)
+        │  POST /api/teacher/code   (tutor key)
         ▼
 Firestore /codes/{CODE}  →  session, track, expiry
         │
@@ -47,7 +47,7 @@ Short version:
 
 1. **Firebase** — create a project, Firestore in production mode, publish
    `firestore.rules`, generate a service account key and base64 it.
-2. **Vercel** — import this repository, set `TEACHER_KEY` and
+2. **Vercel** — import this repository, set `TUTOR_KEY` and
    `FIREBASE_SERVICE_ACCOUNT_BASE64`, deploy.
 3. **First run** — `/tutor` → tutor password → Roster → paste or upload the
    list → Import. Then press Generate code per track and share it.
@@ -83,14 +83,14 @@ database level instead of relying on a read-then-write race.
   be read aloud in a live class.
 - A code is bound to one track and one session, and the API rejects a student
   whose roster track does not match.
-- The teacher key is the only secret in the UI. It is kept in `sessionStorage`
+- The tutor key is the only secret in the UI. It is kept in `sessionStorage`
   and never written to Firestore.
 
 ## Working locally
 
 ```bash
 npm install
-TEACHER_KEY=dev npm run dev:api        # http://localhost:3000, file store
+TUTOR_KEY=dev npm run dev:api        # http://localhost:3000, file store
 python -m http.server 8123             # static pages
 
 # open http://localhost:8123/leaderboard.html?api=http://localhost:3000
@@ -127,7 +127,7 @@ data/config.json           optional external API URL (Render)
 
 ## Troubleshooting
 
-- **"Wrong teacher key"** — the key in the console must match `TEACHER_KEY` on
+- **"Wrong tutor key"** — the key in the console must match `TUTOR_KEY` on
   Vercel exactly.
 - **"That code is not active"** — it was closed, replaced by a newer code for
   the same track, or it expired.
