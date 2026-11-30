@@ -7,6 +7,7 @@ updates immediately. No ticking names off a list, no student accounts.
 - **Live:** https://mts-bootcamp.vercel.app
 - **Landing page:** `index.html` (registration closed)
 - **Leaderboard + check-in:** `leaderboard.html` → https://mts-bootcamp.vercel.app/leaderboard
+- **Tutor console:** `tutor.html` → https://mts-bootcamp.vercel.app/tutor
 - **API:** `api/` (Vercel functions)
 - **Preview with sample builders:** `leaderboard.html?demo=1`
 
@@ -48,8 +49,8 @@ Short version:
    `firestore.rules`, generate a service account key and base64 it.
 2. **Vercel** — import this repository, set `TEACHER_KEY` and
    `FIREBASE_SERVICE_ACCOUNT_BASE64`, deploy.
-3. **First run** — `/leaderboard` → Tutor console → Roster → paste the
-   admissions CSV → Import. Then set a code per track and share it.
+3. **First run** — `/tutor` → tutor password → Roster → paste or upload the
+   list → Import. Then press Generate code per track and share it.
 
 ## Scoring
 
@@ -78,7 +79,7 @@ database level instead of relying on a read-then-write race.
 
 - Emails are hashed to a 16-character id before storage; the public API only
   ever returns names, tracks and points.
-- Codes are 4–8 characters and expire (3 hours by default). They are meant to
+- Codes are six digits, generated in the console, and expire (3 hours by default). They are meant to
   be read aloud in a live class.
 - A code is bound to one track and one session, and the API rejects a student
   whose roster track does not match.
@@ -103,7 +104,8 @@ Vercel it is same-origin and needs nothing.
 
 ```
 index.html                 bootcamp page
-leaderboard.html           standings, student check-in, tutor console
+leaderboard.html           standings and student check-in
+tutor.html                 tutor console (codes, roster, marks)
 DEPLOY.md                  the full Firebase + Vercel + Render runbook
 server.mjs                 standalone API server (Render / local)
 render.yaml                Render blueprint

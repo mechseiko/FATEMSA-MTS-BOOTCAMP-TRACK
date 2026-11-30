@@ -10,6 +10,7 @@ site actually works.
 | --- | --- |
 | Site | https://mts-bootcamp.vercel.app |
 | Leaderboard | https://mts-bootcamp.vercel.app/leaderboard |
+| Tutor console | https://mts-bootcamp.vercel.app/tutor |
 | Vercel project | `mts-bootcamp` (team `amuda-abdulqoyum-s-projects`) |
 | API | same project, under `/api` |
 | Database | Firebase Firestore (needs the env var below) |
@@ -29,8 +30,8 @@ is **not** used.
 3. **Vercel** → `mts-bootcamp` → **Settings → Environment Variables** → add
    `FIREBASE_SERVICE_ACCOUNT_BASE64` with that string (Production) → Save.
 4. **Deployments** → latest → **⋯ → Redeploy** (or push any commit).
-5. **Roster** → `/leaderboard` → Tutor console → teacher key → Roster tab →
-   paste the CSV → **Import roster**.
+5. **Roster** → `/tutor` → tutor password → Roster tab → paste or upload the
+   list → **Import roster**.
 
 Then set a code per track and the site is live. Sections 1 and 2 below are the
 full version of these steps with screenshots-in-words; section 4 (Render) can
@@ -193,17 +194,16 @@ Everything below happens on the live site; no code changes.
 
 ### 3.1 Open the tutor console
 
-1. Go to `https://<project>.vercel.app/leaderboard`.
-2. Press **Tutor console** (top right).
-3. Enter the `TEACHER_KEY` value and press **Unlock**.
+1. Go to `https://<project>.vercel.app/tutor`.
+2. Enter the tutor password (`TEACHER_KEY`) and press **Unlock**.
 
 You should see the session picker and "0 builders on the roster".
 
 ### 3.2 Import the roster
 
 1. Switch to the **Roster** tab.
-2. Paste the admissions CSV. Header row optional; columns are
-   `email,name,track` in that order (or any order if the header is present).
+2. Paste or upload the list. CSV columns are `email,name,track`; JSON can be a
+   list of `{ "email", "name", "track" }` objects. Name is optional.
 
 ```
 email,name,track
@@ -214,8 +214,8 @@ ifeoma@example.com,Ifeoma Obi,Product Design
 ```
 
 3. Press **Import roster**.
-4. Expected: **"N builders imported. X AI/ML · Y Hardware · …"** and the table
-   behind the dialog shows the builders with 0 points.
+4. Expected: **"N builders imported. X AI/ML · Y Hardware · …"** and the status
+   pill shows the new roster size.
 
 Track names can be `Hardware`, `AI/ML`, `Product Design`, `Web`; common
 variants (`AI`, `ML`, `CAD`, `IoT`, `Software`) are normalised.
@@ -226,10 +226,9 @@ If the import fails, see Troubleshooting.
 
 1. **Check-in codes** tab.
 2. Pick the session (the next one is preselected).
-3. Pick the track, type a code (4–8 letters/numbers, e.g. `AI2026`), press
-   **Set code**.
+3. Pick the track and press **Generate 6-digit code**.
 4. Repeat for the other tracks that meet today. Four codes can be open at once.
-5. Read the codes in the Meet chat, or press **Copy message** / **Copy link**.
+5. Press **Copy message** and paste it in the Meet chat, or use **Copy link**.
 
 Each new code replaces the previous code for that session + track. Codes
 expire after 3 hours or when you press **Close**.
@@ -351,7 +350,7 @@ build). Change both if the calendar moves.
 
 ## 7. Security checklist
 
-- [ ] `TEACHER_KEY` is long and only the tutors know it.
+- [ ] The tutor password is only shared with tutors; change it if it leaks.
 - [ ] `service-account.json` is not in the repository or in chat.
 - [ ] Firestore rules deny all client reads and writes.
 - [ ] Codes are closed or expire after class.

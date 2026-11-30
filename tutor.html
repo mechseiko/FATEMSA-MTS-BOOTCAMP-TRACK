@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutor Console | MTS Bootcamp '26</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0a1128;
+      --navy-light: #162447;
+      --yellow: #facc15;
+      --green: #0d9488;
+      --green-dark: #0f766e;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --soft: #f1f5f9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    [hidden] { display: none !important; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 { font-family: 'Outfit', sans-serif; letter-spacing: -0.015em; }
+
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+    .top-bar {
+      background: #050914;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      padding: 0.5rem 1rem;
+      text-align: center;
+    }
+
+    .top-bar span { color: var(--yellow); font-weight: 700; }
+
+    header.masthead {
+      background: radial-gradient(circle at 85% 10%, #1e293b, var(--navy) 60%);
+      color: #fff;
+      padding: 1.5rem 1.25rem 2.5rem;
+    }
+
+    .wrap { max-width: 980px; margin: 0 auto; }
+
+    .back {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .back:hover { color: #fff; }
+
+    header h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 900; margin-top: 0.9rem; }
+
+    header p { color: #cbd5e1; font-size: 0.95rem; margin-top: 0.25rem; max-width: 60ch; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; }
+    .dot.live { background: #34d399; box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18); }
+
+    main { padding: 0 1.25rem 3rem; margin-top: -1.5rem; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 18px 40px -30px rgba(10, 17, 40, 0.5);
+      margin-bottom: 1.25rem;
+    }
+
+    .card h2 { font-size: 1.25rem; font-weight: 800; }
+    .card h3 { font-size: 0.95rem; font-weight: 800; margin: 1.5rem 0 0.6rem; }
+
+    .lede { color: #475569; font-size: 0.9rem; margin: 0.35rem 0 1.1rem; max-width: 70ch; }
+
+    .field-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    input[type="text"], input[type="password"], input[type="file"], select, textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      font: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.62rem 1rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-light); }
+    .btn-accent { background: var(--yellow); color: var(--navy); }
+    .btn-accent:hover { background: #eab308; }
+    .btn-quiet { background: #fff; color: var(--navy); border-color: var(--line); }
+    .btn-quiet:hover { background: var(--soft); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .form-row { display: flex; gap: 0.75rem; align-items: end; flex-wrap: wrap; }
+    .form-row label { flex: 1 1 180px; }
+    .form-row .btn { flex: 0 0 auto; }
+
+    .unlock-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .unlock-row input { flex: 1 1 220px; width: auto; }
+
+    .msg { margin-top: 0.75rem; font-size: 0.86rem; }
+    .msg.error { color: #b91c1c; font-weight: 600; }
+    .msg.ok { color: var(--green-dark); font-weight: 700; }
+
+    .tabs {
+      display: flex;
+      gap: 0.2rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+    }
+
+    .tab {
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 0.8rem 0.9rem;
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab[aria-selected="true"] { color: var(--navy); border-bottom-color: var(--yellow); }
+
+    .code-display {
+      margin-top: 1.25rem;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .code-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    .code-value {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      color: var(--yellow);
+      line-height: 1.1;
+      margin-top: 0.2rem;
+    }
+
+    .code-expiry { color: #cbd5e1; font-size: 0.8rem; margin-top: 0.2rem; }
+    .code-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    .code-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin-bottom: 0.4rem;
+      background: #fff;
+    }
+
+    .code-row strong { color: var(--navy); font-size: 0.92rem; }
+    .code-row .sub { display: block; color: var(--muted); font-size: 0.76rem; }
+    .code-row .right { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: #115e59;
+      white-space: nowrap;
+    }
+
+    .notice {
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.85rem;
+      margin-top: 0.9rem;
+    }
+
+    .notice.info { background: #f0fdfa; color: #115e59; border: 1px solid #99f6e4; }
+    .notice.warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+    .notice.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    .hint { color: var(--muted); font-size: 0.78rem; }
+    .muted { color: var(--muted); }
+
+    .file-row {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    .file-row input[type="file"] { flex: 1 1 260px; padding: 0.45rem; background: #fff; }
+
+    .marks-table {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      max-height: 420px;
+      overflow-y: auto;
+      margin-bottom: 1rem;
+    }
+
+    .marks-head, .marks-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px 110px;
+      gap: 0.75rem;
+      align-items: center;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    .marks-head {
+      position: sticky;
+      top: 0;
+      background: var(--soft);
+      border-bottom: 1px solid var(--line);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      z-index: 1;
+    }
+
+    .marks-row { border-bottom: 1px solid var(--soft); }
+    .marks-row:last-child { border-bottom: 0; }
+    .marks-row .name { font-weight: 700; color: var(--navy); }
+    .marks-row .track { color: var(--muted); font-size: 0.74rem; font-weight: 600; margin-left: 0.3rem; }
+    .marks-row input { text-align: right; padding: 0.35rem 0.5rem; }
+
+    .empty { padding: 1.5rem; text-align: center; color: var(--muted); font-size: 0.88rem; }
+
+    footer {
+      background: var(--green);
+      color: #fff;
+      padding: 1.5rem 1.25rem;
+      font-size: 0.82rem;
+    }
+
+    footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    footer a { color: #fff; }
+
+    @media (max-width: 640px) {
+      .form-row { flex-direction: column; align-items: stretch; }
+      .form-row .btn { width: 100%; }
+      .marks-head, .marks-row { grid-template-columns: minmax(0, 1fr) 76px 76px; gap: 0.4rem; }
+      .code-display { align-items: flex-start; }
+      .code-actions { width: 100%; }
+      .code-actions .btn { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">FATEMSA • <span>MTS 3.0 INCUBATOR</span> • TUTOR CONSOLE</div>
+
+  <header class="masthead">
+    <div class="wrap">
+      <a class="back" href="/leaderboard">← Back to the leaderboard</a>
+      <h1>Tutor console</h1>
+      <p>Generate a check-in code for each track, import the roster, and save project marks. Students only ever see the leaderboard.</p>
+      <div class="status-pill"><span class="dot" id="statusDot"></span><span id="statusText">Checking the service…</span></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" id="unlockCard">
+      <h2>Unlock</h2>
+      <p class="lede">Enter the tutor password. It stays in this browser and is never saved to the database.</p>
+      <form id="unlockForm" class="unlock-row">
+        <input type="password" id="keyInput" placeholder="Tutor password" autocomplete="off" required />
+        <button class="btn btn-primary" type="submit" id="unlockBtn">Unlock</button>
+      </form>
+      <div id="unlockMsg" class="msg"></div>
+    </section>
+
+    <div id="console" hidden>
+      <div class="tabs" role="tablist" aria-label="Tutor console sections">
+        <button class="tab" type="button" id="tab-codes" role="tab" aria-selected="true" aria-controls="panel-codes">Check-in codes</button>
+        <button class="tab" type="button" id="tab-roster" role="tab" aria-selected="false" aria-controls="panel-roster">Roster</button>
+        <button class="tab" type="button" id="tab-marks" role="tab" aria-selected="false" aria-controls="panel-marks">Projects &amp; activeness</button>
+      </div>
+
+      <section class="card" id="panel-codes" role="tabpanel" aria-labelledby="tab-codes">
+        <h2>Check-in codes</h2>
+        <p class="lede">Pick the session and track, generate a code, and read it in the Meet chat. Four tracks can be open at once.</p>
+        <div class="form-row">
+          <label>
+            <span class="field-label">Session</span>
+            <select id="sessionSelect"></select>
+          </label>
+          <label>
+            <span class="field-label">Track</span>
+            <select id="trackSelect"></select>
+          </label>
+          <button class="btn btn-primary" type="button" id="generateBtn">Generate 6-digit code</button>
+        </div>
+        <div id="codeResult"></div>
+
+        <h3>Open codes</h3>
+        <div id="openCodes"><div class="empty">No code is open.</div></div>
+      </section>
+
+      <section class="card" id="panel-roster" role="tabpanel" aria-labelledby="tab-roster" hidden>
+        <h2>Roster</h2>
+        <p class="lede">Upload or paste the admitted list. Email and track are required; name is optional (it is made from the email if missing). CSV and JSON both work.</p>
+
+        <div class="file-row">
+          <input type="file" id="rosterFile" accept=".csv,.json,application/json,text/csv" />
+          <span class="hint">CSV: email,name,track · JSON: a list of students</span>
+        </div>
+
+        <textarea id="rosterText" rows="8" placeholder='[
+  { "email": "aisha@example.com", "name": "Aisha Ibrahim", "track": "AI/ML" },
+  { "email": "musa@example.com", "track": "Hardware" }
+]'></textarea>
+
+        <div class="form-row" style="margin-top:0.75rem">
+          <button class="btn btn-primary" type="button" id="importBtn">Import roster</button>
+          <button class="btn btn-quiet" type="button" id="clearRosterBtn">Clear</button>
+        </div>
+        <div id="rosterResult"></div>
+        <div id="rosterStats" class="hint" style="margin-top:0.6rem"></div>
+      </section>
+
+      <section class="card" id="panel-marks" role="tabpanel" aria-labelledby="tab-marks" hidden>
+        <h2>Projects &amp; activeness</h2>
+        <p class="lede">Points are saved to the database immediately. Leave a field at 0 if nothing has been marked yet.</p>
+        <div id="marksTable"><div class="empty">Loading students…</div></div>
+        <div class="form-row">
+          <button class="btn btn-primary" type="button" id="saveMarksBtn">Save marks</button>
+        </div>
+        <div id="marksResult"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>MTS Bootcamp '26 · tutor console</span>
+      <span><a href="/leaderboard">Leaderboard</a> · <a href="/">Bootcamp page</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const state = {
+        apiBase: '',
+        key: sessionStorage.getItem('mts-teacher-key') || '',
+        sessions: [],
+        tracks: [],
+        admin: null,
+        students: [],
+      };
+
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+      const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      }[char]));
+
+      const fmtDate = (iso) => {
+        try {
+          return new Date(iso).toLocaleString('en-GB', {
+            day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
+          });
+        } catch (error) {
+          return '';
+        }
+      };
+
+      const fmtSessionDate = (date) => new Date(`${date}T12:00:00`).toLocaleDateString('en-GB', {
+        day: 'numeric', month: 'short',
+      });
+
+      function studentUrl() {
+        const isHtml = location.pathname.endsWith('.html');
+        const dir = location.pathname.replace(/[^/]*$/, '');
+        return `${location.origin}${dir}${isHtml ? 'leaderboard.html' : 'leaderboard'}`;
+      }
+
+      async function apiFetch(path, options = {}) {
+        const response = await fetch(`${state.apiBase}${path}`, {
+          ...options,
+          headers: { 'content-type': 'application/json', ...(options.headers || {}) },
+        });
+
+        let data = null;
+        try {
+          data = await response.json();
+        } catch (error) {
+          data = null;
+        }
+
+        if (!response.ok) {
+          const error = new Error(data?.error || data?.message || `Request failed (${response.status}).`);
+          error.status = response.status;
+          throw error;
+        }
+        return data || {};
+      }
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (error) {
+          return false;
+        }
+      }
+
+      function setStatus(online, text) {
+        $('#statusDot').classList.toggle('live', online);
+        $('#statusText').textContent = text;
+      }
+
+      function switchTab(name) {
+        $$('.tab').forEach((tab) => tab.setAttribute('aria-selected', String(tab.id === `tab-${name}`)));
+        ['codes', 'roster', 'marks'].forEach((key) => {
+          $(`#panel-${key}`).hidden = key !== name;
+        });
+      }
+
+      async function loadConfig() {
+        const override = new URLSearchParams(location.search).get('api');
+        if (override) {
+          state.apiBase = override.replace(/\/+$/, '');
+          return;
+        }
+        try {
+          const response = await fetch(`data/config.json?v=${Date.now()}`, { cache: 'no-store' });
+          if (response.ok) state.apiBase = ((await response.json()).apiBase || '').replace(/\/+$/, '');
+        } catch (error) {
+          state.apiBase = '';
+        }
+      }
+
+      async function loadSessions() {
+        const data = await apiFetch('/api/sessions');
+        state.sessions = data.sessions || [];
+        state.tracks = data.tracks || [];
+
+        $('#sessionSelect').innerHTML = state.sessions.map((session) => `
+          <option value="${esc(session.id)}">${esc(session.label)} · ${fmtSessionDate(session.date)}</option>
+        `).join('');
+
+        const now = Date.now();
+        const next = state.sessions.find((session) => new Date(`${session.date}T23:59:59`).getTime() >= now);
+        if (next) $('#sessionSelect').value = next.id;
+
+        $('#trackSelect').innerHTML = state.tracks.map((track) => `
+          <option value="${esc(track)}">${esc(track)}</option>
+        `).join('');
+      }
+
+      async function unlock(key, { silent = false } = {}) {
+        const message = $('#unlockMsg');
+        if (!silent) message.className = 'msg';
+        if (!silent) message.textContent = 'Checking…';
+
+        try {
+          const data = await apiFetch('/api/teacher/state', { headers: { 'x-teacher-key': key } });
+          state.key = key;
+          state.admin = data;
+          sessionStorage.setItem('mts-teacher-key', key);
+          $('#unlockCard').hidden = true;
+          $('#console').hidden = false;
+          setStatus(true, `${data.students} builder${data.students === 1 ? '' : 's'} · ${data.codes.length} code${data.codes.length === 1 ? '' : 's'} open`);
+          renderCodes();
+          await loadMarks();
+        } catch (error) {
+          state.key = '';
+          sessionStorage.removeItem('mts-teacher-key');
+          $('#unlockCard').hidden = false;
+          $('#console').hidden = true;
+          setStatus(false, 'Locked');
+          if (!silent) {
+            message.className = 'msg error';
+            message.textContent = error.message;
+          }
+        }
+      }
+
+      async function refreshState() {
+        if (!state.key) return;
+        state.admin = await apiFetch('/api/teacher/state', { headers: { 'x-teacher-key': state.key } });
+        setStatus(true, `${state.admin.students} builder${state.admin.students === 1 ? '' : 's'} · ${state.admin.codes.length} code${state.admin.codes.length === 1 ? '' : 's'} open`);
+        renderCodes();
+        $('#rosterStats').textContent = `${state.admin.students} builders on the roster.`;
+      }
+
+      function renderCodes() {
+        const codes = state.admin?.codes || [];
+        const list = $('#openCodes');
+
+        if (!codes.length) {
+          list.innerHTML = '<div class="empty">No code is open. Generate one above.</div>';
+          return;
+        }
+
+        list.innerHTML = codes.map((record) => `
+          <div class="code-row">
+            <div>
+              <strong>${esc(record.code)}</strong>
+              <span class="sub">${esc(record.track)} · ${esc(record.label)} · ${record.checkins} checked in · until ${fmtDate(record.expiresAt)}</span>
+            </div>
+            <div class="right">
+              <span class="badge">open</span>
+              <button class="btn btn-quiet" type="button" data-close="${esc(record.code)}">Close</button>
+            </div>
+          </div>`).join('');
+
+        list.onclick = (event) => {
+          const button = event.target.closest('[data-close]');
+          if (button) closeCode(button.dataset.close);
+        };
+      }
+
+      async function generateCode() {
+        const button = $('#generateBtn');
+        const result = $('#codeResult');
+        button.disabled = true;
+        result.innerHTML = '<div class="notice info">Generating…</div>';
+
+        try {
+          const data = await apiFetch('/api/teacher/code', {
+            method: 'POST',
+            headers: { 'x-teacher-key': state.key },
+            body: JSON.stringify({
+              sessionId: $('#sessionSelect').value,
+              track: $('#trackSelect').value,
+            }),
+          });
+
+          const link = `${studentUrl()}?code=${data.code}`;
+          const message = `MTS Bootcamp '26 check-in — ${data.track} · ${data.label}. Open ${link} and enter your registration email. Code: ${data.code}`;
+
+          result.innerHTML = `
+            <div class="code-display">
+              <div>
+                <div class="code-label">${esc(data.track)} code</div>
+                <div class="code-value">${esc(data.code)}</div>
+                <div class="code-expiry">${esc(data.label)} · until ${fmtDate(data.expiresAt)}</div>
+              </div>
+              <div class="code-actions">
+                <button class="btn btn-accent" type="button" data-copy="${esc(message)}">Copy message</button>
+                <button class="btn btn-quiet" type="button" data-copy="${esc(link)}">Copy link</button>
+              </div>
+            </div>`;
+
+          result.querySelectorAll('[data-copy]').forEach((copyButton) => {
+            copyButton.addEventListener('click', async () => {
+              const ok = await copyText(copyButton.dataset.copy);
+              if (!ok) return;
+              const original = copyButton.textContent;
+              copyButton.textContent = 'Copied';
+              setTimeout(() => { copyButton.textContent = original; }, 1500);
+            });
+          });
+
+          await refreshState();
+        } catch (error) {
+          result.innerHTML = `<div class="notice error">${esc(error.message)}</div>`;
+        } finally {
+          button.disabled = false;
+        }
+      }
+
+      async function closeCode(code) {
+        try {
+          await apiFetch('/api/teacher/close', {
+            method: 'POST',
+            headers: { 'x-teacher-key': state.key },
+            body: JSON.stringify({ code }),
+          });
+          $('#codeResult').innerHTML = '<div class="notice info">Code closed.</div>';
+          await refreshState();
+        } catch (error) {
+          $('#codeResult').innerHTML = `<div class="notice error">${esc(error.message)}</div>`;
+        }
+      }
+
+      function parseJsonList(text) {
+        if (!/^\s*[[{]/.test(text)) return null;
+        try {
+          const parsed = JSON.parse(text);
+          const list = Array.isArray(parsed) ? parsed : parsed?.students;
+          return Array.isArray(list) ? list : null;
+        } catch (error) {
+          return null;
+        }
+      }
+
+      async function importRoster() {
+        const text = $('#rosterText').value.trim();
+        const result = $('#rosterResult');
+        const button = $('#importBtn');
+
+        if (!text) {
+          result.innerHTML = '<div class="notice warn">Upload a file or paste the list first.</div>';
+          return;
+        }
+
+        button.disabled = true;
+        result.innerHTML = '<div class="notice info">Importing…</div>';
+
+        try {
+          const list = parseJsonList(text);
+          let imported = 0;
+          const tracks = {};
+          const problems = [];
+
+          if (list) {
+            const chunkSize = 400;
+            for (let index = 0; index < list.length; index += chunkSize) {
+              const chunk = list.slice(index, index + chunkSize);
+              result.innerHTML = `<div class="notice info">Importing ${Math.min(index + chunk.length, list.length)} of ${list.length}…</div>`;
+              const data = await apiFetch('/api/teacher/roster', {
+                method: 'POST',
+                headers: { 'x-teacher-key': state.key },
+                body: JSON.stringify({ students: chunk }),
+              });
+              imported += data.imported;
+              for (const [track, count] of Object.entries(data.tracks || {})) {
+                tracks[track] = (tracks[track] || 0) + count;
+              }
+              problems.push(...(data.problems || []));
+            }
+          } else {
+            const data = await apiFetch('/api/teacher/roster', {
+              method: 'POST',
+              headers: { 'x-teacher-key': state.key },
+              body: JSON.stringify({ csv: text }),
+            });
+            imported = data.imported;
+            Object.assign(tracks, data.tracks || {});
+            problems.push(...(data.problems || []));
+          }
+
+          const summary = Object.entries(tracks)
+            .map(([track, count]) => `${count} ${esc(track)}`)
+            .join(' · ');
+          const issueList = problems.length
+            ? `<ul class="hint" style="margin-top:.4rem;padding-left:1.1rem">${problems.slice(0, 8).map((problem) => `<li>${esc(problem)}</li>`).join('')}</ul>`
+            : '';
+
+          result.innerHTML = `<div class="notice info"><strong>${imported} builder${imported === 1 ? '' : 's'} imported.</strong> ${summary}.${issueList}</div>`;
+          await refreshState();
+          await loadMarks();
+        } catch (error) {
+          result.innerHTML = `<div class="notice error">${esc(error.message)}</div>`;
+        } finally {
+          button.disabled = false;
+        }
+      }
+
+      async function loadMarks() {
+        const table = $('#marksTable');
+        try {
+          const data = await apiFetch('/api/leaderboard');
+          state.students = data.students || [];
+        } catch (error) {
+          table.innerHTML = `<div class="empty">Could not load students: ${esc(error.message)}</div>`;
+          return;
+        }
+
+        if (!state.students.length) {
+          table.innerHTML = '<div class="empty">No builders yet. Import the roster first.</div>';
+          return;
+        }
+
+        table.innerHTML = `
+          <div class="marks-table">
+            <div class="marks-head"><span>Builder</span><span style="text-align:right">Projects</span><span style="text-align:right">Activeness</span></div>
+            ${state.students.map((student) => `
+              <div class="marks-row">
+                <span><span class="name">${esc(student.name)}</span><span class="track">${esc(student.track)}</span></span>
+                <input type="number" min="0" step="1" inputmode="numeric" value="${student.projectPts}" data-id="${esc(student.id)}" data-field="projects" aria-label="Project points for ${esc(student.name)}" />
+                <input type="number" min="0" step="1" inputmode="numeric" value="${student.activenessPts}" data-id="${esc(student.id)}" data-field="activeness" aria-label="Activeness points for ${esc(student.name)}" />
+              </div>`).join('')}
+          </div>`;
+      }
+
+      async function saveMarks() {
+        const result = $('#marksResult');
+        const button = $('#saveMarksBtn');
+        const inputs = $$('#marksTable input');
+
+        if (!inputs.length) {
+          result.innerHTML = '<div class="notice warn">No students to save.</div>';
+          return;
+        }
+
+        const byId = new Map();
+        for (const input of inputs) {
+          const id = input.dataset.id;
+          if (!byId.has(id)) byId.set(id, { id, projects: 0, activeness: 0 });
+          const value = Math.max(0, Math.min(999, Number(input.value) || 0));
+          byId.get(id)[input.dataset.field] = Math.round(value * 10) / 10;
+        }
+
+        const entries = [...byId.values()];
+        button.disabled = true;
+        result.innerHTML = '<div class="notice info">Saving…</div>';
+
+        try {
+          let saved = 0;
+          for (let index = 0; index < entries.length; index += 400) {
+            const data = await apiFetch('/api/teacher/marks', {
+              method: 'POST',
+              headers: { 'x-teacher-key': state.key },
+              body: JSON.stringify({ entries: entries.slice(index, index + 400) }),
+            });
+            saved += data.saved;
+          }
+          result.innerHTML = `<div class="notice info">Saved marks for ${saved} builder${saved === 1 ? '' : 's'}.</div>`;
+        } catch (error) {
+          result.innerHTML = `<div class="notice error">${esc(error.message)}</div>`;
+        } finally {
+          button.disabled = false;
+        }
+      }
+
+      async function boot() {
+        // Local preview uses .html paths; Vercel uses clean URLs.
+        if (location.pathname.endsWith('.html')) {
+          $$('a[href="/leaderboard"]').forEach((link) => { link.href = 'leaderboard.html'; });
+          $$('a[href="/"]').forEach((link) => { link.href = 'index.html'; });
+        }
+
+        await loadConfig();
+        try {
+          await loadSessions();
+          setStatus(true, 'Ready');
+        } catch (error) {
+          setStatus(false, 'API unreachable');
+        }
+
+        $('#unlockForm').addEventListener('submit', (event) => {
+          event.preventDefault();
+          unlock($('#keyInput').value.trim());
+        });
+
+        $$('.tab').forEach((tab) => {
+          tab.addEventListener('click', () => switchTab(tab.id.replace('tab-', '')));
+        });
+
+        $('#generateBtn').addEventListener('click', generateCode);
+        $('#importBtn').addEventListener('click', importRoster);
+        $('#clearRosterBtn').addEventListener('click', () => {
+          $('#rosterText').value = '';
+          $('#rosterFile').value = '';
+          $('#rosterResult').innerHTML = '';
+        });
+        $('#saveMarksBtn').addEventListener('click', saveMarks);
+
+        $('#rosterFile').addEventListener('change', async (event) => {
+          const file = event.target.files?.[0];
+          if (!file) return;
+          $('#rosterText').value = await file.text();
+        });
+
+        if (state.key) {
+          $('#keyInput').value = state.key;
+          await unlock(state.key, { silent: true });
+        }
+        if (!state.key) setStatus(false, 'Locked');
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

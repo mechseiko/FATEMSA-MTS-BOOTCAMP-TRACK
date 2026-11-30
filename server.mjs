@@ -13,6 +13,7 @@ import http from 'node:http';
 import checkin from './api/checkin.js';
 import status from './api/status.js';
 import leaderboard from './api/leaderboard.js';
+import sessions from './api/sessions.js';
 import teacherCode from './api/teacher/code.js';
 import teacherClose from './api/teacher/close.js';
 import teacherState from './api/teacher/state.js';
@@ -26,6 +27,7 @@ const routes = new Map([
   ['/api/checkin', checkin],
   ['/api/status', status],
   ['/api/leaderboard', leaderboard],
+  ['/api/sessions', sessions],
   ['/api/teacher/code', teacherCode],
   ['/api/teacher/close', teacherClose],
   ['/api/teacher/state', teacherState],

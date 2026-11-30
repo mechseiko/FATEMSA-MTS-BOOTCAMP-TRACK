@@ -1410,7 +1410,7 @@
         </div>
         <div class="masthead-actions">
           <button class="btn btn-accent" id="standingBtn" type="button">Find my standing</button>
-          <button class="btn btn-ghost" id="taBtn" type="button">Tutor console</button>
+          <a class="btn btn-ghost" href="/tutor">Tutor console</a>
         </div>
       </div>
 
@@ -1566,89 +1566,6 @@
     </div>
   </dialog>
 
-  <!-- TA console -->
-  <dialog id="taDialog" class="wide" aria-labelledby="taTitle">
-    <div class="dialog-head">
-      <div>
-        <h2 id="taTitle">Tutor console</h2>
-        <p id="repoLine">Connected to the attendance service.</p>
-      </div>
-      <button class="icon-btn" type="button" data-close aria-label="Close">&times;</button>
-    </div>
-
-    <div class="tabs" role="tablist" aria-label="Tutor console sections">
-      <button class="tab" type="button" role="tab" id="tab-codes" aria-controls="panel-codes" aria-selected="true">Check-in codes</button>
-      <button class="tab" type="button" role="tab" id="tab-roster" aria-controls="panel-roster" aria-selected="false">Roster</button>
-      <button class="tab" type="button" role="tab" id="tab-marks" aria-controls="panel-marks" aria-selected="false">Projects &amp; activeness</button>
-    </div>
-
-    <div class="dialog-body">
-      <section id="panel-codes" role="tabpanel" aria-labelledby="tab-codes">
-        <p class="panel-lede">When class starts, set a code for each track and read it in the Meet chat. Students enter their email and that code — nothing to tick.</p>
-
-        <div id="adminLock">
-          <label class="field-label" for="adminKeyInput">Teacher key</label>
-          <div class="row-actions">
-            <input type="password" id="adminKeyInput" placeholder="TEACHER_KEY from Vercel" autocomplete="off" />
-            <button class="btn btn-primary" type="button" id="unlockBtn">Unlock</button>
-          </div>
-          <p class="hint">Only the tutor needs this. It stays in this browser.</p>
-        </div>
-
-        <div id="adminMessage" aria-live="polite"></div>
-
-        <div id="codesBody" hidden>
-          <div class="code-form">
-            <label class="code-field">Session
-              <select id="codeSession"></select>
-            </label>
-            <label class="code-field">Track
-              <select id="codeTrack">
-                <option>Hardware</option>
-                <option>AI/ML</option>
-                <option>Product Design</option>
-                <option>Web</option>
-                <option value="ALL">All tracks</option>
-              </select>
-            </label>
-            <label class="code-field">Code
-              <input type="text" id="codeValue" maxlength="8" placeholder="AI2026" autocomplete="off" spellcheck="false" />
-            </label>
-            <button class="btn btn-primary" type="button" id="setCodeBtn">Set code</button>
-          </div>
-          <p class="hint">Each track can be open at the same time. Setting a new code replaces that track's current one.</p>
-
-          <div class="codes-head">
-            <span id="codesRoster" class="code-meta"></span>
-          </div>
-          <div class="code-list" id="codeSessions"></div>
-          <div id="codeResult"></div>
-        </div>
-      </section>
-
-      <section id="panel-roster" role="tabpanel" aria-labelledby="tab-roster" hidden>
-        <p class="panel-lede">Paste the admitted list once — <b>email, name, track</b> per row. The server stores only a hash of each email, so addresses never appear on the leaderboard.</p>
-        <label class="field-label" for="rosterInput">Admissions CSV</label>
-        <textarea id="rosterInput" rows="6" spellcheck="false" placeholder="aisha@example.com, Aisha Ibrahim, AI/ML"></textarea>
-        <div class="row-actions">
-          <button class="btn btn-primary" type="button" id="rosterImportBtn">Import roster</button>
-          <span class="preview-line">A header row is optional. Commas or tabs both work.</span>
-        </div>
-        <div id="rosterResult"></div>
-      </section>
-
-      <section id="panel-marks" role="tabpanel" aria-labelledby="tab-marks" hidden>
-        <p class="panel-lede">Enter the points each builder earned for projects and weekly activeness, then save. Leave a field at 0 if nothing has been marked yet.</p>
-        <div id="marksTable" class="marks-table"></div>
-        <div class="row-actions">
-          <button class="btn btn-primary" type="button" id="marksSave">Save marks</button>
-          <span class="preview-line">Saves every builder at once.</span>
-        </div>
-        <div id="marksResult"></div>
-      </section>
-    </div>
-  </dialog>
-
   <script>
     (() => {
       'use strict';
@@ -1662,8 +1579,6 @@
         query: '',
         sort: { key: 'rank', dir: 1 },
         highlight: null,
-        consoleOpened: false,
-        admin: { key: '', state: null },
       };
 
       const $ = (selector, root = document) => root.querySelector(selector);
@@ -1804,11 +1719,10 @@
             </div>
             <div class="state-actions">
               <button class="btn btn-primary" type="button" id="errorRetry">Try again</button>
-              <button class="btn btn-quiet" type="button" data-open-console>Open tutor console</button>
+              <a class="btn btn-quiet" href="/tutor">Open tutor console</a>
             </div>
           </div>`;
         $('#errorRetry').addEventListener('click', load);
-        wireConsoleButtons(panel);
       }
 
       function render() {
@@ -1835,11 +1749,6 @@
 
         const guide = $('#guideLink');
         if (guide) guide.href = 'https://github.com/quantum888914/FATEMSA-MTS-BOOTCAMP-TRACK/blob/main/README.md';
-
-        if (!state.consoleOpened && new URLSearchParams(location.search).get('console') === '1' && !$('#taDialog').open) {
-          state.consoleOpened = true;
-          openConsole();
-        }
       }
 
       function renderChips() {
@@ -1979,23 +1888,16 @@
               <li><span class="step-num">3</span><span><b>Let the table rebuild.</b> GitHub rebuilds it after every commit, usually inside a minute.</span></li>
             </ol>
             <div class="state-actions">
-              <button class="btn btn-primary" type="button" data-open-console>Open tutor console</button>
+              <a class="btn btn-primary" href="/tutor">Open tutor console</a>
               <a class="btn btn-quiet" href="?demo=1">Preview with sample data</a>
             </div>
             <p class="state-foot small muted">Tutors can read the <a href="https://github.com/quantum888914/FATEMSA-MTS-BOOTCAMP-TRACK/blob/main/README.md">setup notes</a> before they start.</p>
           </div>`;
-        wireConsoleButtons(panel);
       }
 
       /* -------------------------------------------------------------- */
       /* Events                                                         */
       /* -------------------------------------------------------------- */
-
-      function wireConsoleButtons(root = document) {
-        $$('[data-open-console]', root).forEach((button) => {
-          button.addEventListener('click', openConsole);
-        });
-      }
 
       function bindEvents() {
         $('#searchInput').addEventListener('input', (event) => {
@@ -2037,7 +1939,6 @@
           if (!dialog.open) dialog.showModal();
           setTimeout(() => $('#standingEmail').focus(), 50);
         });
-        $('#taBtn').addEventListener('click', openConsole);
 
         $('#standingForm').addEventListener('submit', submitStanding);
         $('#standingResult').addEventListener('click', (event) => {
@@ -2051,42 +1952,11 @@
           button.addEventListener('click', () => button.closest('dialog').close());
         });
 
-        $$('#taDialog .tab').forEach((tab) => {
-          tab.addEventListener('click', () => switchTab(tab.id.replace('tab-', '')));
-        });
-
-        $('#rosterImportBtn').addEventListener('click', importRoster);
-        $('#marksSave').addEventListener('click', saveMarksToServer);
-
         $('#checkinForm').addEventListener('submit', submitCheckin);
         $('#checkinCode').addEventListener('input', (event) => {
           event.target.value = event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
         });
-        $('#unlockBtn').addEventListener('click', unlockAdmin);
-        $('#adminKeyInput').addEventListener('keydown', (event) => {
-          if (event.key === 'Enter') unlockAdmin();
-        });
-        $('#setCodeBtn').addEventListener('click', setSessionCode);
-        $('#codeValue').addEventListener('input', (event) => {
-          event.target.value = event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-        });
-        $('#codeSessions').addEventListener('click', (event) => {
-          const close = event.target.closest('[data-close-code]');
-          if (close) closeCode(close.dataset.closeCode);
-        });
-        $('#codeResult').addEventListener('click', (event) => {
-          const button = event.target.closest('[data-copy-message], [data-copy-link]');
-          if (!button) return;
-          copyText(button.dataset.copyMessage || button.dataset.copyLink).then((ok) => {
-            if (!ok) return;
-            const original = button.textContent;
-            button.textContent = 'Copied';
-            setTimeout(() => { button.textContent = original; }, 1600);
-          });
-        });
-
         updateSortMarks();
-        wireConsoleButtons(document);
       }
 
       function updateSortMarks() {
@@ -2192,67 +2062,6 @@
       /* TA console                                                     */
       /* -------------------------------------------------------------- */
 
-      function openConsole() {
-        if (!state.data) return;
-        const dialog = $('#taDialog');
-        $('#repoLine').textContent = 'Connected to the attendance service.';
-        renderMarksTable();
-        renderCodesTab();
-        if (!dialog.open) dialog.showModal();
-        switchTab('codes');
-      }
-
-      function switchTab(name) {
-        $$('#taDialog .tab').forEach((tab) => {
-          const active = tab.id === `tab-${name}`;
-          tab.setAttribute('aria-selected', String(active));
-        });
-        ['roster', 'codes', 'marks'].forEach((key) => {
-          $(`#panel-${key}`).hidden = key !== name;
-        });
-      }
-
-      /* Roster ------------------------------------------------------- */
-
-      async function importRoster() {
-        const csv = $('#rosterInput').value;
-        const result = $('#rosterResult');
-
-        if (!needsTeacherKey(result)) return;
-        if (!csv.trim()) {
-          result.innerHTML = '<div class="notice notice-warn">Paste the admissions list first.</div>';
-          return;
-        }
-
-        const button = $('#rosterImportBtn');
-        button.disabled = true;
-        result.innerHTML = '<div class="notice notice-info">Importing…</div>';
-
-        try {
-          const data = await apiFetch('/api/teacher/roster', {
-            method: 'POST',
-            headers: { 'x-teacher-key': state.admin.key },
-            body: JSON.stringify({ csv }),
-          });
-
-          const tracks = Object.entries(data.tracks || {})
-            .map(([track, count]) => `${count} ${esc(track)}`)
-            .join(' &middot; ');
-          const problems = (data.problems || []).length
-            ? `<ul class="problems">${data.problems.map((problem) => `<li>${esc(problem)}</li>`).join('')}</ul>`
-            : '';
-
-          result.innerHTML = `<div class="notice notice-info"><b>${data.imported} builder${data.imported === 1 ? '' : 's'} imported.</b> ${tracks}.${problems}</div>`;
-          await load();
-          renderMarksTable();
-          if (state.admin.key) refreshAdminState().catch(() => {});
-        } catch (error) {
-          result.innerHTML = `<div class="notice notice-error">${esc(error.message)}</div>`;
-        } finally {
-          button.disabled = false;
-        }
-      }
-
       /* Check-in service (students) ---------------------------------- */
 
       async function apiFetch(path, options = {}) {
@@ -2345,252 +2154,18 @@
         }
       }
 
-      /* TA console: session codes ------------------------------------ */
-
-      function needsTeacherKey(target) {
-        if (state.admin.key) return true;
-        if (target) {
-          target.innerHTML = '<div class="notice notice-warn">Unlock with the teacher key on the Check-in codes tab first.</div>';
-        }
-        switchTab('codes');
-        return false;
-      }
-
-      function renderCodesTab() {
-        const select = $('#codeSession');
-        const sessions = state.data.sessions || [];
-
-        if (select.options.length !== sessions.length) {
-          select.innerHTML = sessions.map((session) => `
-            <option value="${esc(session.id)}">${esc(session.label)} · ${fmtSessionDate(session.date)}</option>
-          `).join('');
-
-          const now = Date.now();
-          const upcoming = sessions.find((session) => new Date(`${session.date}T23:59:59`).getTime() >= now);
-          select.value = (upcoming || sessions[sessions.length - 1]).id;
-        }
-
-        if (state.admin.key) {
-          $('#adminKeyInput').value = state.admin.key;
-          unlockAdmin(true);
-        } else {
-          $('#adminLock').hidden = false;
-          $('#codesBody').hidden = true;
-        }
-      }
-
-      async function unlockAdmin(silent = false) {
-        const input = $('#adminKeyInput');
-        const key = (input.value || '').trim() || state.admin.key;
-        const message = $('#adminMessage');
-
-        if (!key) {
-          if (!silent) message.innerHTML = '<div class="notice notice-warn">Enter the teacher key.</div>';
-          return;
-        }
-
-        if (!silent) message.innerHTML = '<div class="notice notice-info">Unlocking…</div>';
-
-        try {
-          const data = await apiFetch('/api/teacher/state', { headers: { 'x-teacher-key': key } });
-          state.admin.key = key;
-          state.admin.state = data;
-          sessionStorage.setItem('mts-teacher-key', key);
-          input.value = key;
-          $('#adminLock').hidden = true;
-          $('#codesBody').hidden = false;
-          message.innerHTML = '';
-          renderCodeSessions();
-        } catch (error) {
-          state.admin.key = '';
-          sessionStorage.removeItem('mts-teacher-key');
-          $('#adminLock').hidden = false;
-          $('#codesBody').hidden = true;
-          message.innerHTML = `<div class="notice notice-error">${esc(error.message)}</div>`;
-        }
-      }
-
-      function renderCodeSessions() {
-        const data = state.admin.state;
-        const list = $('#codeSessions');
-        if (!data) {
-          list.innerHTML = '';
-          return;
-        }
-
-        $('#codesRoster').textContent = data.students
-          ? `${data.students} builder${data.students === 1 ? '' : 's'} on the roster`
-          : 'Roster is empty — import it from the Roster tab.';
-
-        if (!data.codes.length) {
-          list.innerHTML = '<div class="empty-inline">No code is open. Set one above when class starts.</div>';
-          return;
-        }
-
-        list.innerHTML = data.codes.map((record) => `
-          <div class="code-row is-open">
-            <div>
-              <span class="code-name">${esc(record.track)} &middot; ${esc(record.label)}</span>
-              <span class="code-sub">Code <b>${esc(record.code)}</b> &middot; ${record.checkins} checked in &middot; until ${fmtDate(record.expiresAt)}</span>
-            </div>
-            <div class="code-row-actions">
-              <span class="code-pill is-open">Open</span>
-              <button class="btn btn-quiet" type="button" data-close-code="${esc(record.code)}">Close</button>
-            </div>
-          </div>`).join('');
-      }
-
-      async function refreshAdminState() {
-        const data = await apiFetch('/api/teacher/state', { headers: { 'x-teacher-key': state.admin.key } });
-        state.admin.state = data;
-        renderCodeSessions();
-      }
-
-      async function setSessionCode() {
-        if (!needsTeacherKey($('#adminMessage'))) return;
-
-        const sessionId = $('#codeSession').value;
-        const track = $('#codeTrack').value;
-        const code = $('#codeValue').value.trim().toUpperCase();
-        const result = $('#codeResult');
-
-        if (!/^[A-Z0-9]{4,8}$/.test(code)) {
-          result.innerHTML = '<div class="notice notice-warn">Use 4 to 8 letters or numbers, for example AI2026.</div>';
-          return;
-        }
-
-        const button = $('#setCodeBtn');
-        button.disabled = true;
-        result.innerHTML = '<div class="notice notice-info">Setting the code…</div>';
-
-        try {
-          const data = await apiFetch('/api/teacher/code', {
-            method: 'POST',
-            headers: { 'x-teacher-key': state.admin.key },
-            body: JSON.stringify({ sessionId, track, code }),
-          });
-          await refreshAdminState();
-
-          const link = `${location.origin}${location.pathname}?code=${data.code}`;
-          const message = `MTS check-in is open for ${data.track} · ${data.label}. Open ${location.origin}${location.pathname} and enter code ${data.code} with your registration email.`;
-
-          result.innerHTML = `
-            <div class="code-display">
-              <div>
-                <div class="code-label">${esc(data.track)} code</div>
-                <div class="code-value">${esc(data.code)}</div>
-                <div class="code-expiry">${esc(data.label)} &middot; until ${fmtDate(data.expiresAt)}</div>
-              </div>
-              <div class="code-display-actions">
-                <button class="btn btn-accent" type="button" data-copy-message="${esc(message)}">Copy message</button>
-                <button class="btn btn-quiet" type="button" data-copy-link="${esc(link)}">Copy link</button>
-              </div>
-            </div>`;
-          $('#codeValue').value = '';
-          $('#checkinMessage').textContent = '';
-          refreshCheckinStatus();
-        } catch (error) {
-          result.innerHTML = `<div class="notice notice-error">${esc(error.message)}</div>`;
-        } finally {
-          button.disabled = false;
-        }
-      }
-
-      async function closeCode(code) {
-        const result = $('#codeResult');
-        try {
-          await apiFetch('/api/teacher/close', {
-            method: 'POST',
-            headers: { 'x-teacher-key': state.admin.key },
-            body: JSON.stringify({ code }),
-          });
-          result.innerHTML = '<div class="notice notice-info">Code closed. It stops working immediately.</div>';
-          await refreshAdminState();
-          refreshCheckinStatus();
-        } catch (error) {
-          result.innerHTML = `<div class="notice notice-error">${esc(error.message)}</div>`;
-        }
-      }
-
-      /* Marks -------------------------------------------------------- */
-
-      function renderMarksTable() {
-        const table = $('#marksTable');
-        const students = (state.data.students || []).slice()
-          .sort((a, b) => a.name.localeCompare(b.name));
-
-        if (!students.length) {
-          table.innerHTML = '<div class="empty-inline">Import the roster first.</div>';
-          return;
-        }
-
-        table.innerHTML = `
-          <div class="marks-head">
-            <span>Builder</span><span style="text-align:right">Projects</span><span style="text-align:right">Activeness</span>
-          </div>
-          ${students.map((student) => `
-            <div class="marks-row">
-              <span>
-                <span class="b-name">${esc(student.name)}</span>
-                <span class="b-track"> ${esc(student.track)}</span>
-              </span>
-              <input type="number" min="0" step="1" inputmode="numeric" value="${student.projectPts}"
-                data-id="${esc(student.id)}" data-field="projects" aria-label="Project points for ${esc(student.name)}" />
-              <input type="number" min="0" step="1" inputmode="numeric" value="${student.activenessPts}"
-                data-id="${esc(student.id)}" data-field="activeness" aria-label="Activeness points for ${esc(student.name)}" />
-            </div>`).join('')}`;
-      }
-
-      async function saveMarksToServer() {
-        const result = $('#marksResult');
-        if (!needsTeacherKey(result)) return;
-
-        const inputs = $$('#marksTable input');
-        if (!inputs.length) {
-          result.innerHTML = '<div class="notice notice-warn">Import the roster first.</div>';
-          return;
-        }
-
-        const entries = [];
-        const byId = new Map();
-
-        for (const input of inputs) {
-          const id = input.dataset.id;
-          if (!byId.has(id)) {
-            byId.set(id, { id, projects: 0, activeness: 0 });
-            entries.push(byId.get(id));
-          }
-          const value = Math.max(0, Math.min(999, Number(input.value) || 0));
-          byId.get(id)[input.dataset.field] = Math.round(value * 10) / 10;
-        }
-
-        const button = $('#marksSave');
-        button.disabled = true;
-        result.innerHTML = '<div class="notice notice-info">Saving…</div>';
-
-        try {
-          const data = await apiFetch('/api/teacher/marks', {
-            method: 'POST',
-            headers: { 'x-teacher-key': state.admin.key },
-            body: JSON.stringify({ entries }),
-          });
-          result.innerHTML = `<div class="notice notice-info">Saved marks for ${data.saved} builder${data.saved === 1 ? '' : 's'}.</div>`;
-          await load();
-        } catch (error) {
-          result.innerHTML = `<div class="notice notice-error">${esc(error.message)}</div>`;
-        } finally {
-          button.disabled = false;
-        }
-      }
-
-      /* -------------------------------------------------------------- */
       /* Boot                                                           */
       /* -------------------------------------------------------------- */
 
       document.addEventListener('DOMContentLoaded', () => {
         state.demo = new URLSearchParams(location.search).get('demo') === '1';
-        state.admin.key = sessionStorage.getItem('mts-teacher-key') || '';
         if (state.demo) $('#demoBar').hidden = false;
+
+        // Local preview uses .html paths; Vercel uses clean URLs.
+        if (location.pathname.endsWith('.html')) {
+          $$('a[href="/tutor"]').forEach((link) => { link.href = 'tutor.html'; });
+        }
+
         bindEvents();
         load();
       });
