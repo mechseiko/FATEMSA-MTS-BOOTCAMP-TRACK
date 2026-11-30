@@ -359,11 +359,14 @@
 
     @media (max-width: 640px) {
       .form-row { flex-direction: column; align-items: stretch; }
+      .form-row label { flex: 0 0 auto; }
       .form-row .btn { width: 100%; }
       .marks-head, .marks-row { grid-template-columns: minmax(0, 1fr) 76px 76px; gap: 0.4rem; }
       .code-display { align-items: flex-start; }
       .code-actions { width: 100%; }
       .code-actions .btn { flex: 1 1 auto; }
+      .code-row { flex-direction: column; align-items: flex-start; }
+      .code-row .right { width: 100%; justify-content: space-between; }
     }
   </style>
 </head>
@@ -394,7 +397,7 @@
       <div class="tabs" role="tablist" aria-label="Tutor console sections">
         <button class="tab" type="button" id="tab-codes" role="tab" aria-selected="true" aria-controls="panel-codes">Check-in codes</button>
         <button class="tab" type="button" id="tab-roster" role="tab" aria-selected="false" aria-controls="panel-roster">Roster</button>
-        <button class="tab" type="button" id="tab-marks" role="tab" aria-selected="false" aria-controls="panel-marks">Projects &amp; activeness</button>
+        <button class="tab" type="button" id="tab-marks" role="tab" aria-selected="false" aria-controls="panel-marks">Marks</button>
       </div>
 
       <section class="card" id="panel-codes" role="tabpanel" aria-labelledby="tab-codes">

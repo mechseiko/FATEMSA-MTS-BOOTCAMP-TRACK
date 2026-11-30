@@ -1410,7 +1410,6 @@
         </div>
         <div class="masthead-actions">
           <button class="btn btn-accent" id="standingBtn" type="button">Find my standing</button>
-          <a class="btn btn-ghost" href="/tutor">Tutor console</a>
         </div>
       </div>
 
@@ -1539,7 +1538,6 @@
         <a href="tel:+2347063517865">Coordinator &middot; 0706 351 7865</a>
         <a href="tel:+2348142335693">Technical lead &middot; 0814 233 5693</a>
         <a href="index.html">Bootcamp home</a>
-        <a href="https://github.com/mechseiko/FATEMSA-MTS-BOOTCAMP-TRACK/blob/main/README.md" id="guideLink">TA setup guide</a>
       </div>
     </div>
   </footer>
@@ -1703,23 +1701,17 @@
       }
 
       function renderLoadError(error) {
-        $('#countLine').textContent = 'The data file did not load.';
+        $('#countLine').textContent = 'The table could not load.';
         $('#boardBody').innerHTML = '';
         $('#tableWrap').hidden = true;
         const panel = $('#statePanel');
         panel.hidden = false;
         panel.innerHTML = `
           <div class="state-panel">
-            <h3>The standings file could not be loaded</h3>
-            <p>The page asked for <code>${esc(state.demo ? 'data/demo/leaderboard.demo.json' : 'data/leaderboard.json')}</code> and got ${esc(error.message)}.</p>
-            <div class="notice notice-warn">
-              If you opened this file straight from disk, serve the folder over HTTP instead
-              (for example <code>python -m http.server</code>). On GitHub Pages this normally
-              means the first build has not run yet.
-            </div>
+            <h3>The table could not load</h3>
+            <p>Check your connection and try again. If it keeps failing, ask your track lead.</p>
             <div class="state-actions">
               <button class="btn btn-primary" type="button" id="errorRetry">Try again</button>
-              <a class="btn btn-quiet" href="/tutor">Open tutor console</a>
             </div>
           </div>`;
         $('#errorRetry').addEventListener('click', load);
@@ -1746,9 +1738,6 @@
         $('#statePanel').hidden = students.length !== 0;
         $('.sheet').classList.toggle('is-empty', students.length === 0);
         if (!students.length) renderEmptyState();
-
-        const guide = $('#guideLink');
-        if (guide) guide.href = 'https://github.com/quantum888914/FATEMSA-MTS-BOOTCAMP-TRACK/blob/main/README.md';
       }
 
       function renderChips() {
@@ -1880,18 +1869,9 @@
         const panel = $('#statePanel');
         panel.innerHTML = `
           <div class="state-panel">
-            <h3>The roster has not been imported yet</h3>
-            <p>This table reads from the attendance service, so it fills as soon as the roster is imported.</p>
-            <ol class="steps">
-              <li><span class="step-num">1</span><span><b>Import the admitted list.</b> Tutor console &rarr; Roster. Emails are hashed in the browser, so nothing personal is published.</span></li>
-              <li><span class="step-num">2</span><span><b>Set a code per track.</b> Tutor console &rarr; Check-in codes. Students check themselves in from their phones in under a minute.</span></li>
-              <li><span class="step-num">3</span><span><b>Let the table rebuild.</b> GitHub rebuilds it after every commit, usually inside a minute.</span></li>
-            </ol>
-            <div class="state-actions">
-              <a class="btn btn-primary" href="/tutor">Open tutor console</a>
-              <a class="btn btn-quiet" href="?demo=1">Preview with sample data</a>
-            </div>
-            <p class="state-foot small muted">Tutors can read the <a href="https://github.com/quantum888914/FATEMSA-MTS-BOOTCAMP-TRACK/blob/main/README.md">setup notes</a> before they start.</p>
+            <h3>The cohort table is not published yet</h3>
+            <p>Your tutors are preparing the roster. As soon as it is published, attendance, points and ranks appear here automatically.</p>
+            <p class="state-foot small muted">Check back after the first class, or ask your track lead.</p>
           </div>`;
       }
 
@@ -2110,7 +2090,10 @@
             const labels = [...new Set(open.map((entry) => entry.label))];
             const tracks = [...new Set(open.map((entry) => entry.track))];
             strip.classList.add('is-live');
-            $('#checkinStatus').textContent = `Check-in open · ${tracks.join(', ')} · ${labels.join(', ')}`;
+            const trackLabel = tracks.length > 2
+              ? `${tracks.length} tracks`
+              : tracks.join(', ');
+            $('#checkinStatus').textContent = `Check-in open · ${trackLabel} · ${labels.join(', ')}`;
           } else {
             strip.classList.remove('is-live');
             $('#checkinStatus').textContent = 'No session open right now · your tutor shares a code in class';
@@ -2160,11 +2143,6 @@
       document.addEventListener('DOMContentLoaded', () => {
         state.demo = new URLSearchParams(location.search).get('demo') === '1';
         if (state.demo) $('#demoBar').hidden = false;
-
-        // Local preview uses .html paths; Vercel uses clean URLs.
-        if (location.pathname.endsWith('.html')) {
-          $$('a[href="/tutor"]').forEach((link) => { link.href = 'tutor.html'; });
-        }
 
         bindEvents();
         load();
