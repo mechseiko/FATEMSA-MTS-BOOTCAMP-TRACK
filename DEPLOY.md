@@ -336,7 +336,8 @@ build). Change both if the calendar moves.
 | `Wrong teacher key` | The console key and `TEACHER_KEY` differ. Update the env var and redeploy, or retype the key. |
 | `Server error` / 500 on import | Usually Firebase is not configured: check `FIREBASE_SERVICE_ACCOUNT_BASE64` in Vercel → Settings → Environment Variables, then redeploy. Check Functions logs. |
 | `/api/leaderboard` returns 500 | Same as above, or the service account belongs to another project. Regenerate the key from the correct Firebase project. |
-| `5 NOT_FOUND` or `permission denied` in logs | Firestore database was not created, or the service account is from a different project. |
+| `5 NOT_FOUND` or `permission denied` in logs | Firestore database was not created, or the service account is from a different project. Open the service-account JSON, read `project_id`, and make sure **that** project has a Firestore **Native mode** database named `(default)`. |
+| "Firestore database not found" on the page | Same cause: a Realtime Database is not a Firestore database. Create Firestore, not Realtime Database. |
 | `That email is not on the admitted list` | Re-import the roster with the exact address; emails are lowercased and trimmed. |
 | `That code is for the X track` | Student is using another track's code. Use the code for their roster track. |
 | `That code is not active` / `expired` | The code was closed, replaced, or is older than 3 hours. Set a new code. |
