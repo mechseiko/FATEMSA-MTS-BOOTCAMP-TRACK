@@ -182,6 +182,7 @@
     .roster-item {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 0.75rem;
       padding: 0.5rem 0.8rem;
       border-bottom: 1px solid var(--soft);
@@ -191,6 +192,23 @@
     .roster-item:last-child { border-bottom: 0; }
     .roster-item strong { color: var(--navy); }
     .roster-item .track { color: var(--muted); font-size: 0.75rem; font-weight: 600; }
+    .roster-item .who { display: flex; flex-direction: column; min-width: 0; }
+
+    .roster-item .remove {
+      background: none;
+      border: 0;
+      color: #b91c1c;
+      font: inherit;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.2rem 0.4rem;
+      border-radius: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .roster-item .remove:hover { background: #fef2f2; }
+    .roster-item .remove:disabled { opacity: 0.45; cursor: not-allowed; }
 
     @media (max-width: 640px) {
       .add-grid { grid-template-columns: 1fr; }
@@ -463,6 +481,7 @@
         <div id="rosterResult"></div>
 
         <h3>Current roster <span id="rosterCount" class="hint"></span></h3>
+        <div id="rosterMessage"></div>
         <div id="rosterList" class="roster-list"><div class="empty">No students yet.</div></div>
       </section>
 
@@ -816,9 +835,40 @@
 
         list.innerHTML = students.map((student) => `
           <div class="roster-item">
-            <strong>${esc(student.name)}</strong>
-            <span class="track">${esc(student.track)}</span>
+            <span class="who">
+              <strong>${esc(student.name)}</strong>
+              <span class="track">${esc(student.track)}</span>
+            </span>
+            <button class="remove" type="button" data-remove="${esc(student.id)}" data-name="${esc(student.name)}">Remove</button>
           </div>`).join('');
+      }
+
+      async function removeStudentFromRoster(event) {
+        const button = event.target.closest('[data-remove]');
+        if (!button) return;
+
+        const name = button.dataset.name || 'this student';
+        const confirmed = window.confirm(
+          `Remove ${name} from the roster?\n\nTheir attendance and marks will be deleted too. This cannot be undone.`,
+        );
+        if (!confirmed) return;
+
+        button.disabled = true;
+        $('#rosterMessage').innerHTML = '<div class="notice info">Removing…</div>';
+
+        try {
+          const data = await apiFetch('/api/teacher/remove-student', {
+            method: 'POST',
+            headers: { 'x-tutor-key': state.key },
+            body: JSON.stringify({ id: button.dataset.remove }),
+          });
+          $('#rosterMessage').innerHTML = `<div class="notice info"><strong>${esc(data.name)}</strong> removed. ${data.attendance} check-in${data.attendance === 1 ? '' : 's'} deleted.</div>`;
+          await refreshState();
+          await loadMarks();
+        } catch (error) {
+          button.disabled = false;
+          $('#rosterMessage').innerHTML = `<div class="notice error">${esc(error.message)}</div>`;
+        }
       }
 
       async function addStudent() {
@@ -950,6 +1000,7 @@
 
         $('#generateBtn').addEventListener('click', generateCode);
         $('#addStudentBtn').addEventListener('click', addStudent);
+        $('#rosterList').addEventListener('click', removeStudentFromRoster);
         $('#importBtn').addEventListener('click', importRoster);
         $('#clearRosterBtn').addEventListener('click', () => {
           $('#rosterText').value = '';

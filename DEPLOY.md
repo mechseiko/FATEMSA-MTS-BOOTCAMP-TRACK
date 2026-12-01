@@ -220,6 +220,10 @@ ifeoma@example.com,Ifeoma Obi,Product Design
 Track names can be `Hardware`, `AI/ML`, `Product Design`, `Web`; common
 variants (`AI`, `ML`, `CAD`, `IoT`, `Software`) are normalised.
 
+To remove someone, press **Remove** next to their name under **Current roster**.
+Their attendance records and marks are deleted with them; the action cannot be
+undone.
+
 If the import fails, see Troubleshooting.
 
 ### 3.3 Set the code for each track
