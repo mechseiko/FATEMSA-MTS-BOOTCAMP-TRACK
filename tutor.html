@@ -117,7 +117,7 @@
       margin-bottom: 0.3rem;
     }
 
-    input[type="text"], input[type="email"], input[type="password"], input[type="file"], select, textarea {
+    input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="file"], select, textarea {
       width: 100%;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
@@ -177,6 +177,20 @@
       border-radius: 10px;
       max-height: 240px;
       overflow-y: auto;
+    }
+
+    .roster-tools {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.6rem;
+    }
+
+    .roster-tools input { flex: 1 1 220px; }
+    .roster-tools select { flex: 0 0 170px; }
+
+    @media (max-width: 640px) {
+      .roster-tools select { flex: 1 1 100%; }
     }
 
     .roster-item {
@@ -481,6 +495,12 @@
         <div id="rosterResult"></div>
 
         <h3>Current roster <span id="rosterCount" class="hint"></span></h3>
+        <div class="roster-tools">
+          <input type="search" id="rosterSearch" placeholder="Search by name" autocomplete="off" aria-label="Search students by name" />
+          <select id="rosterTrackFilter" aria-label="Filter by track">
+            <option value="ALL">All tracks</option>
+          </select>
+        </div>
         <div id="rosterMessage"></div>
         <div id="rosterList" class="roster-list"><div class="empty">No students yet.</div></div>
       </section>
@@ -515,6 +535,8 @@
         tracks: [],
         admin: null,
         students: [],
+        rosterQuery: '',
+        rosterTrack: 'ALL',
       };
 
       const $ = (selector, root = document) => root.querySelector(selector);
@@ -620,6 +642,10 @@
         $('#addTrack').innerHTML = state.tracks.map((track) => `
           <option value="${esc(track)}">${esc(track)}</option>
         `).join('');
+
+        $('#rosterTrackFilter').innerHTML = ['<option value="ALL">All tracks</option>']
+          .concat(state.tracks.map((track) => `<option value="${esc(track)}">${esc(track)}</option>`))
+          .join('');
       }
 
       async function unlock(key, { silent = false } = {}) {
@@ -825,11 +851,27 @@
 
       function renderRoster() {
         const list = $('#rosterList');
-        const students = state.students.slice().sort((a, b) => a.name.localeCompare(b.name));
-        $('#rosterCount').textContent = `${students.length} student${students.length === 1 ? '' : 's'}`;
+        const all = state.students;
+        const needle = state.rosterQuery.trim().toLowerCase();
+
+        const filtered = all.filter((student) => {
+          if (state.rosterTrack !== 'ALL' && student.track !== state.rosterTrack) return false;
+          if (needle && !student.name.toLowerCase().includes(needle)) return false;
+          return true;
+        });
+
+        const students = filtered.slice().sort((a, b) => a.name.localeCompare(b.name));
+        $('#rosterCount').textContent = filtered.length === all.length
+          ? `${all.length} student${all.length === 1 ? '' : 's'}`
+          : `${filtered.length} of ${all.length} students`;
+
+        if (!all.length) {
+          list.innerHTML = '<div class="empty">No students yet. Add one above or import the list.</div>';
+          return;
+        }
 
         if (!students.length) {
-          list.innerHTML = '<div class="empty">No students yet. Add one above or import the list.</div>';
+          list.innerHTML = '<div class="empty">No student matches this search or track filter.</div>';
           return;
         }
 
@@ -1001,6 +1043,14 @@
         $('#generateBtn').addEventListener('click', generateCode);
         $('#addStudentBtn').addEventListener('click', addStudent);
         $('#rosterList').addEventListener('click', removeStudentFromRoster);
+        $('#rosterSearch').addEventListener('input', (event) => {
+          state.rosterQuery = event.target.value;
+          renderRoster();
+        });
+        $('#rosterTrackFilter').addEventListener('change', (event) => {
+          state.rosterTrack = event.target.value;
+          renderRoster();
+        });
         $('#importBtn').addEventListener('click', importRoster);
         $('#clearRosterBtn').addEventListener('click', () => {
           $('#rosterText').value = '';
