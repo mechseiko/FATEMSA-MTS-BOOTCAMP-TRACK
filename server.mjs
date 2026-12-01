@@ -20,6 +20,7 @@ import teacherState from './api/teacher/state.js';
 import teacherRoster from './api/teacher/roster.js';
 import teacherMarks from './api/teacher/marks.js';
 import teacherRemoveStudent from './api/teacher/remove-student.js';
+import teacherClearRoster from './api/teacher/clear-roster.js';
 import { storeMode } from './lib/store.js';
 
 const PORT = Number(process.env.PORT || 3000);
@@ -35,6 +36,7 @@ const routes = new Map([
   ['/api/teacher/roster', teacherRoster],
   ['/api/teacher/marks', teacherMarks],
   ['/api/teacher/remove-student', teacherRemoveStudent],
+  ['/api/teacher/clear-roster', teacherClearRoster],
   ['/api/health', async (req, res) => {
     res.statusCode = 200;
     res.setHeader('content-type', 'application/json');

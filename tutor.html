@@ -224,6 +224,25 @@
     .roster-item .remove:hover { background: #fef2f2; }
     .roster-item .remove:disabled { opacity: 0.45; cursor: not-allowed; }
 
+    .danger-zone {
+      margin-top: 1.25rem;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .danger-zone strong { color: #991b1b; font-size: 0.92rem; }
+    .danger-zone .hint { margin-top: 0.15rem; max-width: 52ch; }
+
+    .btn-danger { background: #b91c1c; color: #ffffff; border: 1px solid #b91c1c; }
+    .btn-danger:hover { background: #991b1b; }
+
     @media (max-width: 640px) {
       .add-grid { grid-template-columns: 1fr; }
       .add-grid .btn { width: 100%; }
@@ -503,6 +522,15 @@
         </div>
         <div id="rosterMessage"></div>
         <div id="rosterList" class="roster-list"><div class="empty">No students yet.</div></div>
+
+        <div class="danger-zone">
+          <div>
+            <strong>Delete all students</strong>
+            <p class="hint">Removes every student, their attendance and marks. This cannot be undone.</p>
+          </div>
+          <button class="btn btn-danger" type="button" id="deleteAllBtn">Delete all students</button>
+        </div>
+        <div id="deleteAllResult"></div>
       </section>
 
       <section class="card" id="panel-marks" role="tabpanel" aria-labelledby="tab-marks" hidden>
@@ -913,6 +941,44 @@
         }
       }
 
+      async function deleteAllStudents() {
+        const total = state.students.length;
+        const result = $('#deleteAllResult');
+
+        if (!total) {
+          result.innerHTML = '<div class="notice warn">The roster is already empty.</div>';
+          return;
+        }
+
+        const answer = window.prompt(
+          `This removes all ${total} students, their attendance and marks.\n\nType DELETE to confirm.`,
+        );
+        if (answer !== 'DELETE') {
+          result.innerHTML = '<div class="notice warn">Cancelled. Nothing was deleted.</div>';
+          return;
+        }
+
+        const button = $('#deleteAllBtn');
+        button.disabled = true;
+        result.innerHTML = '<div class="notice info">Deleting…</div>';
+
+        try {
+          const data = await apiFetch('/api/teacher/clear-roster', {
+            method: 'POST',
+            headers: { 'x-tutor-key': state.key },
+            body: JSON.stringify({ confirm: 'DELETE' }),
+          });
+          result.innerHTML = `<div class="notice info">Deleted <strong>${data.students}</strong> student${data.students === 1 ? '' : 's'}, ${data.attendance} check-in${data.attendance === 1 ? '' : 's'} and ${data.marks} mark row${data.marks === 1 ? '' : 's'}.</div>`;
+          $('#rosterMessage').innerHTML = '';
+          await refreshState();
+          await loadMarks();
+        } catch (error) {
+          result.innerHTML = `<div class="notice error">${esc(error.message)}</div>`;
+        } finally {
+          button.disabled = false;
+        }
+      }
+
       async function addStudent() {
         const email = $('#addEmail').value.trim();
         const name = $('#addName').value.trim();
@@ -1051,6 +1117,7 @@
           state.rosterTrack = event.target.value;
           renderRoster();
         });
+        $('#deleteAllBtn').addEventListener('click', deleteAllStudents);
         $('#importBtn').addEventListener('click', importRoster);
         $('#clearRosterBtn').addEventListener('click', () => {
           $('#rosterText').value = '';
