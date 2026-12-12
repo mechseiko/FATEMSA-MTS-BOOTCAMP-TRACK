@@ -7,7 +7,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="theme-color" content="#0a1128" />
   <title>Cohort Standings | MTS Bootcamp '26</title>
-  <meta name="description" content="Live attendance, project and activeness standings for the FATEMSA MTS Bootcamp 2026 cohort." />
+  <meta name="description" content="Live attendance, projects/assignments and standings for the FATEMSA MTS Bootcamp 2026 cohort." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -474,7 +474,7 @@
     .c-rank { width: 64px; }
     .c-track { width: 132px; }
     .c-sessions { width: 132px; }
-    .c-num { width: 92px; text-align: right; }
+    .c-num { width: 175px; text-align: right; }
     .c-total { width: 132px; text-align: right; }
 
     .rank {
@@ -731,7 +731,7 @@
       border: 1px solid var(--line);
       border-radius: 14px;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       overflow: hidden;
       box-shadow: var(--shadow-sm);
     }
@@ -1409,7 +1409,7 @@
         <div>
           <p class="kicker">MTS Bootcamp '26</p>
           <h1>Cohort standings</h1>
-          <p class="lede">Attendance, weekly projects and activeness for every builder in the 2026 cohort. Students check in with a class code; the table scores itself.</p>
+          <p class="lede">Attendance and projects/assignments for every builder in the 2026 cohort. Students check in with a class code; the table scores itself.</p>
         </div>
         <div class="masthead-actions">
           <button class="btn btn-accent" id="standingBtn" type="button">Find my standing</button>
@@ -1482,13 +1482,12 @@
               <th><button type="button" data-sort="name">Builder<span class="sort-mark" aria-hidden="true"></span></button></th>
               <th class="c-track"><button type="button" data-sort="track">Track<span class="sort-mark" aria-hidden="true"></span></button></th>
               <th class="c-sessions"><button type="button" data-sort="attendanceCount">Sessions<span class="sort-mark" aria-hidden="true"></span></button></th>
-              <th class="c-num"><button type="button" data-sort="projectPts">Projects<span class="sort-mark" aria-hidden="true"></span></button></th>
-              <th class="c-num"><button type="button" data-sort="activenessPts">Activeness<span class="sort-mark" aria-hidden="true"></span></button></th>
+              <th class="c-num"><button type="button" data-sort="projectPts">Projects/Assignments<span class="sort-mark" aria-hidden="true"></span></button></th>
               <th class="c-total"><button type="button" data-sort="total">Total<span class="sort-mark" aria-hidden="true"></span></button></th>
             </tr>
           </thead>
           <tbody id="boardBody">
-            <tr><td colspan="7" class="empty-inline">Loading the table&hellip;</td></tr>
+            <tr><td colspan="6" class="empty-inline">Loading the table&hellip;</td></tr>
           </tbody>
         </table>
       </div>
@@ -1496,8 +1495,8 @@
       <div id="statePanel" hidden></div>
 
       <p class="table-note">
-        Students check in during class with the code their tutor shares. Projects and activeness are entered after reviews. The table updates as soon as someone checks in.
-        <span class="mobile-only">Under each name: proj = project points, act = activeness points.</span>
+        Students check in during class with the code their tutor shares. Projects/assignments are entered after reviews. The table updates as soon as someone checks in.
+        <span class="mobile-only">Under each name: proj = projects/assignments points.</span>
       </p>
     </section>
 
@@ -1520,12 +1519,8 @@
           <p>Every Saturday and Sunday session counts. The code is shared in the Meet and closes after class.</p>
         </div>
         <div class="how-cell">
-          <h3>Weekly project <span>TA</span></h3>
+          <h3>Projects/Assignments <span>TA</span></h3>
           <p>Milestones and the capstone, marked by the track lead after each review.</p>
-        </div>
-        <div class="how-cell">
-          <h3>Activeness <span>+5</span></h3>
-          <p>Weekly participation: questions, build logs, helping others in the track group.</p>
         </div>
       </div>
     </section>
@@ -1787,7 +1782,7 @@
         const body = $('#boardBody');
 
         if (!students.length) {
-          body.innerHTML = `<tr><td colspan="7" class="empty-inline">
+          body.innerHTML = `<tr><td colspan="6" class="empty-inline">
             No builder matches this filter. <button class="linkish" type="button" id="resetFilters">Clear filters</button>
           </td></tr>`;
           const reset = $('#resetFilters');
@@ -1810,7 +1805,7 @@
       function rowHtml(student, index, maxTotal) {
         const width = Math.max(3, Math.round((student.total / maxTotal) * 100));
         const rankClass = student.rank <= 3 ? ` r${student.rank}` : '';
-        const mobileMeta = `${esc(student.track)} &middot; ${fmt(student.projectPts)} proj &middot; ${fmt(student.activenessPts)} act`;
+        const mobileMeta = `${esc(student.track)} &middot; ${fmt(student.projectPts)} proj/assign`;
         return `
           <tr class="rank-row${rankClass}" data-id="${esc(student.id)}" style="--i:${Math.min(index, 12)}">
             <td class="c-rank"><span class="rank">${student.rank}</span></td>
@@ -1826,7 +1821,6 @@
               </span>
             </td>
             <td class="c-num"><span class="num-cell${student.projectPts ? '' : ' is-zero'}">${fmt(student.projectPts)}</span></td>
-            <td class="c-num"><span class="num-cell${student.activenessPts ? '' : ' is-zero'}">${fmt(student.activenessPts)}</span></td>
             <td class="c-total">
               <span class="total">${fmt(student.total)}</span>
               <span class="bar"><i style="width:${width}%"></i></span>
@@ -2030,8 +2024,7 @@
             </div>
             <table class="breakdown">
               <tr><td>Attendance &middot; ${student.attendanceCount} of ${state.data.totalSessions} sessions</td><td>+${fmt(student.attendancePts)}</td></tr>
-              <tr><td>Projects</td><td>${fmt(student.projectPts)}</td></tr>
-              <tr><td>Activeness</td><td>${fmt(student.activenessPts)}</td></tr>
+              <tr><td>Projects/Assignments</td><td>${fmt(student.projectPts)}</td></tr>
               <tr><td><strong>Total</strong></td><td><strong>${fmt(student.total)}</strong></td></tr>
             </table>
             <div class="result-foot">

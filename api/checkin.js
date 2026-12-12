@@ -82,7 +82,6 @@ export default async function handler(req, res) {
   const total = Math.round((
     attendance.length * ATTENDANCE_POINTS
     + (Number(mark.projects) || 0)
-    + (Number(mark.activeness) || 0)
   ) * 10) / 10;
 
   return send(res, 200, {

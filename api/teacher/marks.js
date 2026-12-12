@@ -1,4 +1,4 @@
-﻿import { checkTeacher, cors, readBody, send } from '../../lib/http.js';
+import { checkTeacher, cors, readBody, send } from '../../lib/http.js';
 import { saveMarks } from '../../lib/store.js';
 
 const clamp = (value) => {
@@ -28,7 +28,6 @@ export default async function handler(req, res) {
     .map((entry) => ({
       id: entry.id.toLowerCase(),
       projects: clamp(entry.projects),
-      activeness: clamp(entry.activeness),
     }));
 
   if (!clean.length) return send(res, 400, { error: 'No valid student ids in that save.' });

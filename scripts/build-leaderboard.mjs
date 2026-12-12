@@ -7,7 +7,7 @@
  *
  *   data/roster.csv          id,name,track
  *   data/attendance/*.csv    one builder id per line, file name = session id
- *   data/marks.csv           id,projects,activeness
+ *   data/marks.csv           id,projects
  *   data/sessions.json       session calendar + points rules
  *
  * Run with:  node scripts/build-leaderboard.mjs
@@ -166,7 +166,7 @@ function loadConfig() {
 function loadRoster() {
   const { rows, missing, badHeader } = readTable(join(DATA, 'roster.csv'), ['id', 'name', 'track']);
   if (missing) {
-    warnings.push('data/roster.csv does not exist yet. Import the roster from the TA console.');
+    warnings.push('data/roster.csv does not exist yet. Import the roster from the tutor console.');
     return [];
   }
   if (badHeader) return [];
@@ -179,7 +179,7 @@ function loadRoster() {
     const name = row.name.trim();
     if (!id) { warnings.push(`data/roster.csv line ${i + 2}: empty id, row skipped.`); continue; }
     if (!/^[a-f0-9]{8,64}$/.test(id)) {
-      warnings.push(`data/roster.csv line ${i + 2}: id "${row.id}" is not a hash. Use the TA console to add builders.`);
+      warnings.push(`data/roster.csv line ${i + 2}: id "${row.id}" is not a hash. Use the tutor console to add builders.`);
       continue;
     }
     if (seen.has(id)) { warnings.push(`data/roster.csv: duplicate id ${id}, row skipped.`); continue; }
@@ -193,7 +193,7 @@ function loadRoster() {
     });
   }
 
-  if (!roster.length) warnings.push('The roster is empty. Add builders from the TA console.');
+  if (!roster.length) warnings.push('The roster is empty. Add builders from the tutor console.');
   return roster;
 }
 
@@ -218,8 +218,8 @@ function loadAttendance(sessionIds) {
 }
 
 function loadMarks() {
-  const { rows, missing } = readTable(join(DATA, 'marks.csv'), ['id', 'projects', 'activeness']);
-  if (missing) warnings.push('data/marks.csv does not exist yet; projects and activeness are 0.');
+  const { rows, missing } = readTable(join(DATA, 'marks.csv'), ['id', 'projects']);
+  if (missing) warnings.push('data/marks.csv does not exist yet; projects/assignments are 0.');
 
   const marks = new Map();
   for (const [i, row] of rows.entries()) {
@@ -228,7 +228,6 @@ function loadMarks() {
     if (marks.has(id)) warnings.push(`data/marks.csv line ${i + 2}: duplicate row for ${id}, last one wins.`);
     marks.set(id, {
       projects: toPoints(row.projects, `data/marks.csv line ${i + 2}`, 'projects'),
-      activeness: toPoints(row.activeness, `data/marks.csv line ${i + 2}`, 'activeness'),
     });
   }
   return marks;
@@ -251,7 +250,6 @@ function computePayload(config, roster, attendance, marks, { demo = false } = {}
       attendanceCount: 0,
       attendancePts: 0,
       projectPts: 0,
-      activenessPts: 0,
       total: 0,
       rank: 0,
     };
@@ -279,7 +277,6 @@ function computePayload(config, roster, attendance, marks, { demo = false } = {}
       continue;
     }
     student.projectPts = mark.projects;
-    student.activenessPts = mark.activeness;
   }
 
   for (const student of students) {
@@ -289,7 +286,7 @@ function computePayload(config, roster, attendance, marks, { demo = false } = {}
     student.attendanceCount = student.sessions.length;
     student.attendancePts = student.attendanceCount * config.attendancePoints;
     student.total = Math.round(
-      (student.attendancePts + student.projectPts + student.activenessPts) * 10,
+      (student.attendancePts + student.projectPts) * 10,
     ) / 10;
   }
 
@@ -409,7 +406,6 @@ function buildDemo(config) {
   for (const builder of roster) {
     marks.set(builder.id, {
       projects: Math.round(random() * 18),
-      activeness: 5 * Math.round(random() * 4),
     });
   }
 
@@ -446,3 +442,4 @@ if (process.argv.includes('--strict') && payload.warnings.length) {
   console.error(`FATAL: ${payload.warnings.length} validation warning(s) with --strict.`);
   process.exit(1);
 }
+

@@ -250,8 +250,8 @@ track returns "That code is for the X track". A wrong or closed code returns
 
 ### 3.5 Marks
 
-**Projects & activeness** → type points → **Save marks**. Totals and ranks
-update immediately.
+**Projects/Assignments** → search by name or registration email → type the points
+→ **Save marks**. Totals and ranks update immediately.
 
 ### 3.6 What students see
 
