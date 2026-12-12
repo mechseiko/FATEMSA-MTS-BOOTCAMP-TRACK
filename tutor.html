@@ -548,6 +548,7 @@
         rosterTrack: 'ALL',
         marksQuery: '',
         marksHash: '',
+        marksOriginal: new Map(),
       };
 
       const $ = (selector, root = document) => root.querySelector(selector);
@@ -961,6 +962,12 @@
         try {
           const data = await apiFetch('/api/leaderboard');
           state.students = data.students || [];
+          state.marksOriginal = new Map(
+            state.students.map((student) => [
+              student.id,
+              Math.round((Number(student.projectPts) || 0) * 10) / 10,
+            ]),
+          );
         } catch (error) {
           $('#marksTable').innerHTML = `<div class="empty">Could not load students: ${esc(error.message)}</div>`;
           renderRoster();
@@ -1056,10 +1063,17 @@
           return;
         }
 
-        const entries = state.students.map((student) => ({
-          id: student.id,
-          projects: Math.max(0, Math.min(999, Number(student.projectPts) || 0)),
-        }));
+        const entries = state.students
+          .map((student) => ({
+            id: student.id,
+            projects: Math.max(0, Math.min(999, Number(student.projectPts) || 0)),
+          }))
+          .filter((entry) => entry.projects !== (state.marksOriginal.get(entry.id) ?? 0));
+
+        if (!entries.length) {
+          result.innerHTML = '<div class="notice warn">No changes to save — edit a projects/assignments mark first.</div>';
+          return;
+        }
 
         button.disabled = true;
         result.innerHTML = '<div class="notice info">Saving…</div>';
@@ -1074,7 +1088,10 @@
             });
             saved += data.saved;
           }
-          result.innerHTML = `<div class="notice info">Saved projects/assignments for ${saved} student${saved === 1 ? '' : 's'}.</div>`;
+
+          for (const entry of entries) state.marksOriginal.set(entry.id, entry.projects);
+
+          result.innerHTML = `<div class="notice info">Saved marks for ${saved} student${saved === 1 ? '' : 's'}.</div>`;
         } catch (error) {
           result.innerHTML = `<div class="notice error">${esc(error.message)}</div>`;
         } finally {
