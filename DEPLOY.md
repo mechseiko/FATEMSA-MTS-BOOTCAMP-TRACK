@@ -251,7 +251,11 @@ track returns "That code is for the X track". A wrong or closed code returns
 ### 3.5 Marks
 
 **Projects/Assignments** → search by name or registration email → type the points
-→ **Save marks**. Totals and ranks update immediately.
+→ **Save marks**.
+
+**Activeness** → same search → type the participation points → **Save activeness**.
+
+Only changed students are written. Totals and ranks update immediately.
 
 ### 3.6 What students see
 

@@ -58,9 +58,10 @@ Short version:
 | --- | --- |
 | Live session check-in | +3 per session, 12 sessions (36 available) |
 | Projects/Assignments | Set by the tutor |
+| Activeness | Set by the tutor |
 
-`total = attendance + projects/assignments`. Ties break on attendance, then
-projects/assignments, then name.
+`total = attendance + projects/assignments + activeness`. Ties break on attendance,
+then projects/assignments, then name.
 
 ## Data model
 
@@ -68,7 +69,7 @@ projects/assignments, then name.
 students/{emailHash}                 name, track
 codes/{CODE}                         sessionId, track, label, date, expiresAt
 attendance/{session}__{track}__{id}  studentId, sessionId, track, at
-marks/{emailHash}                    projects
+marks/{emailHash}                    projects, activeness
 ```
 
 The attendance document id is deterministic, so a second check-in fails at the
@@ -116,7 +117,7 @@ api/teacher/code.js        set a code for session + track
 api/teacher/close.js       close a code
 api/teacher/state.js       open codes and counts
 api/teacher/roster.js      import admissions CSV
-api/teacher/marks.js       save projects/assignments
+api/teacher/marks.js       save projects/assignments + activeness
 lib/store.js               Firestore, or a JSON file for local runs
 lib/score.js               points, ranks, track summaries
 lib/sessions.js            the 12 sessions and the four tracks

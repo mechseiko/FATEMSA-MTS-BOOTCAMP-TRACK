@@ -417,7 +417,7 @@
     <div class="wrap">
       <a class="back" href="/leaderboard">← Back to the leaderboard</a>
       <h1>Tutor console</h1>
-      <p>Generate a check-in code for each track, import the roster, and save projects/assignments marks. Students only ever see the leaderboard.</p>
+      <p>Generate a check-in code for each track, import the roster, and save projects/assignments and activeness marks. Students only ever see the leaderboard.</p>
       <div class="status-pill"><span class="dot" id="statusDot"></span><span id="statusText">Checking the service…</span></div>
     </div>
   </header>
@@ -438,6 +438,7 @@
         <button class="tab" type="button" id="tab-codes" role="tab" aria-selected="true" aria-controls="panel-codes">Check-in codes</button>
         <button class="tab" type="button" id="tab-roster" role="tab" aria-selected="false" aria-controls="panel-roster">Roster</button>
         <button class="tab" type="button" id="tab-marks" role="tab" aria-selected="false" aria-controls="panel-marks">Marks</button>
+        <button class="tab" type="button" id="tab-activeness" role="tab" aria-selected="false" aria-controls="panel-activeness">Activeness</button>
       </div>
 
       <section class="card" id="panel-codes" role="tabpanel" aria-labelledby="tab-codes">
@@ -523,6 +524,20 @@
         </div>
         <div id="marksResult"></div>
       </section>
+
+      <section class="card" id="panel-activeness" role="tabpanel" aria-labelledby="tab-activeness" hidden>
+        <h2>Activeness</h2>
+        <p class="lede">Search by name or registration email, enter the activeness points, then save. Leave a field at 0 if nothing has been awarded yet.</p>
+        <div class="marks-tools">
+          <input type="search" id="actSearch" placeholder="Search by name or email" autocomplete="off" aria-label="Search students by name or email" />
+        </div>
+        <div id="actCount" class="hint" style="margin-bottom:0.4rem"></div>
+        <div id="actTable"><div class="empty">Loading students…</div></div>
+        <div class="form-row">
+          <button class="btn btn-primary" type="button" id="saveActBtn">Save activeness</button>
+        </div>
+        <div id="actResult"></div>
+      </section>
     </div>
   </main>
 
@@ -549,6 +564,9 @@
         marksQuery: '',
         marksHash: '',
         marksOriginal: new Map(),
+        actQuery: '',
+        actHash: '',
+        actOriginal: new Map(),
       };
 
       const $ = (selector, root = document) => root.querySelector(selector);
@@ -615,7 +633,7 @@
 
       function switchTab(name) {
         $$('.tab').forEach((tab) => tab.setAttribute('aria-selected', String(tab.id === `tab-${name}`)));
-        ['codes', 'roster', 'marks'].forEach((key) => {
+        ['codes', 'roster', 'marks', 'activeness'].forEach((key) => {
           $(`#panel-${key}`).hidden = key !== name;
         });
       }
@@ -968,14 +986,22 @@
               Math.round((Number(student.projectPts) || 0) * 10) / 10,
             ]),
           );
+          state.actOriginal = new Map(
+            state.students.map((student) => [
+              student.id,
+              Math.round((Number(student.activenessPts) || 0) * 10) / 10,
+            ]),
+          );
         } catch (error) {
           $('#marksTable').innerHTML = `<div class="empty">Could not load students: ${esc(error.message)}</div>`;
+          $('#actTable').innerHTML = `<div class="empty">Could not load students: ${esc(error.message)}</div>`;
           renderRoster();
           return;
         }
 
         renderRoster();
         renderMarks();
+        renderActiveness();
       }
 
       function captureMarks() {
@@ -1099,6 +1125,117 @@
         }
       }
 
+      function captureActiveness() {
+        $$('#actTable input[data-id]').forEach((input) => {
+          const student = state.students.find((entry) => entry.id === input.dataset.id);
+          if (!student) return;
+          const value = Math.max(0, Math.min(999, Number(input.value) || 0));
+          student.activenessPts = Math.round(value * 10) / 10;
+        });
+      }
+
+      async function filterActiveness() {
+        captureActiveness();
+        const query = state.actQuery.trim();
+        if (query.includes('@')) {
+          try {
+            state.actHash = await hashEmail(query);
+          } catch (error) {
+            state.actHash = '';
+          }
+        } else {
+          state.actHash = '';
+        }
+        renderActiveness();
+      }
+
+      function renderActiveness() {
+        const table = $('#actTable');
+        const count = $('#actCount');
+
+        if (!state.students.length) {
+          count.textContent = '';
+          table.innerHTML = '<div class="empty">No students yet. Import or add one on the Roster tab.</div>';
+          return;
+        }
+
+        const query = state.actQuery.trim().toLowerCase();
+        let list = state.students;
+
+        if (state.actHash) {
+          list = list.filter((student) => student.id === state.actHash);
+        } else if (query) {
+          list = list.filter((student) => student.name.toLowerCase().includes(query));
+        }
+
+        list = list.slice().sort((a, b) => a.name.localeCompare(b.name));
+
+        count.textContent = list.length === state.students.length
+          ? `${state.students.length} student${state.students.length === 1 ? '' : 's'}`
+          : `${list.length} of ${state.students.length} students`;
+
+        if (!list.length) {
+          table.innerHTML = '<div class="empty">No student matches that name or email.</div>';
+          return;
+        }
+
+        table.innerHTML = `
+          <div class="marks-table">
+            <div class="marks-head"><span>Builder</span><span style="text-align:right">Activeness</span></div>
+            ${list.map((student) => `
+              <div class="marks-row">
+                <span><span class="name">${esc(student.name)}</span><span class="track">${esc(student.track)}</span></span>
+                <input type="number" min="0" step="1" inputmode="numeric" value="${student.activenessPts}" data-id="${esc(student.id)}" data-field="activeness" aria-label="Activeness points for ${esc(student.name)}" />
+              </div>`).join('')}
+          </div>`;
+      }
+
+      async function saveActiveness() {
+        captureActiveness();
+        const result = $('#actResult');
+        const button = $('#saveActBtn');
+
+        if (!state.students.length) {
+          result.innerHTML = '<div class="notice warn">No students to save.</div>';
+          return;
+        }
+
+        const entries = state.students
+          .map((student) => ({
+            id: student.id,
+            activeness: Math.max(0, Math.min(999, Number(student.activenessPts) || 0)),
+          }))
+          .filter((entry) => entry.activeness !== (state.actOriginal.get(entry.id) ?? 0));
+
+        if (!entries.length) {
+          result.innerHTML = '<div class="notice warn">No changes to save — edit an activeness mark first.</div>';
+          return;
+        }
+
+        button.disabled = true;
+        result.innerHTML = '<div class="notice info">Saving…</div>';
+
+        try {
+          let saved = 0;
+          for (let index = 0; index < entries.length; index += 400) {
+            const data = await apiFetch('/api/teacher/marks', {
+              method: 'POST',
+              headers: { 'x-tutor-key': state.key },
+              body: JSON.stringify({ entries: entries.slice(index, index + 400) }),
+            });
+            saved += data.saved;
+          }
+
+          for (const entry of entries) state.actOriginal.set(entry.id, entry.activeness);
+
+          result.innerHTML = `<div class="notice info">Saved activeness for ${saved} student${saved === 1 ? '' : 's'}.</div>`;
+        } catch (error) {
+          result.innerHTML = `<div class="notice error">${esc(error.message)}</div>`;
+        } finally {
+          button.disabled = false;
+        }
+      }
+
       async function boot() {
         // Local preview uses .html paths; Vercel uses clean URLs.
         if (location.pathname.endsWith('.html')) {
@@ -1147,6 +1284,15 @@
           state.marksQuery = event.target.value;
           clearTimeout(marksTimer);
           marksTimer = setTimeout(filterMarks, 180);
+        });
+
+        $('#saveActBtn').addEventListener('click', saveActiveness);
+
+        let actTimer = null;
+        $('#actSearch').addEventListener('input', (event) => {
+          state.actQuery = event.target.value;
+          clearTimeout(actTimer);
+          actTimer = setTimeout(filterActiveness, 180);
         });
 
         $('#rosterFile').addEventListener('change', async (event) => {

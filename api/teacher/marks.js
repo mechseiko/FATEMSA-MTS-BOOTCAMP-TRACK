@@ -25,12 +25,15 @@ export default async function handler(req, res) {
 
   const clean = entries
     .filter((entry) => entry && typeof entry.id === 'string' && /^[a-f0-9]{8,64}$/.test(entry.id.toLowerCase()))
-    .map((entry) => ({
-      id: entry.id.toLowerCase(),
-      projects: clamp(entry.projects),
-    }));
+    .map((entry) => {
+      const fields = { id: entry.id.toLowerCase() };
+      if ('projects' in entry) fields.projects = clamp(entry.projects);
+      if ('activeness' in entry) fields.activeness = clamp(entry.activeness);
+      return fields;
+    })
+    .filter((entry) => 'projects' in entry || 'activeness' in entry);
 
-  if (!clean.length) return send(res, 400, { error: 'No valid student ids in that save.' });
+  if (!clean.length) return send(res, 400, { error: 'No valid student ids or marks in that save.' });
 
   const written = await saveMarks(clean);
   return send(res, 200, { saved: written });
